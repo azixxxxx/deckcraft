@@ -1,10 +1,13 @@
 import fs from 'node:fs/promises';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 import { resolveStageSpec } from './stage-spec.mjs';
 
 export const CHROME_EXECUTABLE = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 export async function resolveChromeExecutable() {
+  const localAppData = process.env.LOCALAPPDATA || '';
   const candidates = [
     process.env.DECKCRAFT_CHROME,
     process.env.CHROME_PATH,
@@ -15,6 +18,10 @@ export async function resolveChromeExecutable() {
     '/usr/bin/chromium',
     '/usr/bin/chromium-browser',
     'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',
+    'C:\\Program Files (x86)\\Google\\Chrome\\Application\\chrome.exe',
+    localAppData ? path.join(localAppData, 'Google', 'Chrome', 'Application', 'chrome.exe') : '',
+    'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe',
+    'C:\\Program Files\\Microsoft\\Edge\\Application\\msedge.exe',
   ].filter(Boolean);
 
   for (const p of candidates) {
@@ -33,7 +40,7 @@ async function launchChrome() {
   const baseGpu = [
     '--headless=new',
     '--use-gl=angle',
-    '--use-angle=metal',
+    ...(process.platform === 'darwin' ? ['--use-angle=metal'] : []),
     '--enable-webgl',
     '--ignore-gpu-blocklist',
     '--allow-file-access-from-files',
@@ -110,7 +117,7 @@ export async function withCapturePage(captureHtmlPathOrAssembled, fnOrOpts, mayb
       window.__DECKCRAFT_CAPTURE__ = true;
     });
 
-    await page.goto(`file://${captureHtmlPath}?export=1`, {
+    await page.goto(`${pathToFileURL(path.resolve(captureHtmlPath)).href}?export=1`, {
       waitUntil: 'load',
       timeout: 30000,
     });

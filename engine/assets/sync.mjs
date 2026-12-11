@@ -4,6 +4,7 @@
  * Never invoked automatically during `deckcraft build`.
  */
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { planAssets } from './plan.mjs';
 import { inspectAndCutout } from './cutout.mjs';
@@ -12,7 +13,7 @@ async function loadKey(names, secretPaths) {
   for (const n of names) {
     if (process.env[n]) return process.env[n].trim();
   }
-  const home = process.env.HOME || '';
+  const home = os.homedir() || process.env.HOME || process.env.USERPROFILE || '';
   const candidates = [
     path.join(home, '.config', 'deckcraft', '.env'),
     ...secretPaths.map((p) => (p.startsWith('~') ? path.join(home, p.slice(1)) : p)),

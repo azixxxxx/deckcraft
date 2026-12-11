@@ -6,6 +6,7 @@ import crypto from 'node:crypto';
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { fileUrlToDiskPath } from './assemble.mjs';
 import { resolveStageSpec } from './stage-spec.mjs';
 
 function rgbToHex(cssColor) {
@@ -323,7 +324,7 @@ async function readLocalOrDataSvgBuffer(imgSrc) {
     return Buffer.from(imgSrc.slice('data:image/svg+xml;base64,'.length), 'base64');
   }
   if (imgSrc.startsWith('file://')) {
-    const diskPath = decodeURIComponent(imgSrc.replace('file://', '')).split(/[?#]/)[0];
+    const diskPath = fileUrlToDiskPath(imgSrc);
     return fs.readFile(diskPath);
   }
   return null;
@@ -1262,7 +1263,7 @@ export async function extractSceneIR(page, assembled) {
               const b64 = item.imgSrc.split(',')[1];
               if (b64) inputArg = Buffer.from(b64, 'base64');
             } else {
-              inputArg = decodeURIComponent(item.imgSrc.replace('file://', '')).split(/[?#]/)[0];
+              inputArg = fileUrlToDiskPath(item.imgSrc);
             }
             if (inputArg) {
               const meta = await sharp(inputArg).metadata();

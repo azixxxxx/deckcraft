@@ -1,11 +1,25 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import esbuild from 'esbuild';
 import { injectBrandChrome, loadBrandForPack } from './brand-chrome.mjs';
 import { resolveStageSpec } from './stage-spec.mjs';
 
 export const ENGINE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
+
+export function dirToBaseHref(dirPath) {
+  const href = pathToFileURL(path.resolve(dirPath)).href;
+  return href.endsWith('/') ? href : `${href}/`;
+}
+
+export function fileUrlToDiskPath(rawUrl) {
+  const clean = String(rawUrl || '').split(/[?#]/)[0];
+  try {
+    return fileURLToPath(clean);
+  } catch {
+    return decodeURIComponent(clean.replace(/^file:\/\//i, ''));
+  }
+}
 
 export async function loadDeckConfig(deckDir) {
   const cfgPath = path.join(deckDir, 'deck.config.json');
@@ -15,7 +29,7 @@ export async function loadDeckConfig(deckDir) {
 
 export async function loadPack(packId) {
   let packDir = path.join(ENGINE_ROOT, 'packs', packId);
-  if (path.isAbsolute(packId) || String(packId).includes('/')) {
+  if (path.isAbsolute(packId) || String(packId).includes('/') || String(packId).includes('\\')) {
     const candidate = path.isAbsolute(packId) ? packId : path.resolve(ENGINE_ROOT, packId);
     try {
       await fs.access(path.join(candidate, 'world.tokens.json'));
@@ -164,10 +178,10 @@ export async function assembleCaptureHtml(deckDir, opts = {}) {
     .filter(Boolean)
     .join(' ');
 
-  const baseHref = `file://${deckDir.replace(/\/$/, '')}/`;
+  const baseHref = dirToBaseHref(deckDir);
   const packLibraryPayload = pack.library
     ? {
-        baseUrl: `file://${pack.packDir.replace(/\/$/, '')}/`,
+        baseUrl: dirToBaseHref(pack.packDir),
         logos: pack.library.logos || {},
         icons: pack.library.icons || {},
       }

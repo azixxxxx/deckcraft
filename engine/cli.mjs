@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
+import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import { inspectAndCutout } from './assets/cutout.mjs';
@@ -470,10 +471,11 @@ async function cmdDoctor() {
   checks.chrome = chromeBin ? `OK (${chromeBin})` : 'PLAYWRIGHT BUNDLED FALLBACK';
   const sofficeBin = await resolveSofficePath();
   checks.libreoffice = sofficeBin ? `OK (${sofficeBin})` : 'MISSING';
+  const locator = process.platform === 'win32' ? 'where' : 'which';
   for (const bin of ['pdftoppm', 'magick', 'ffmpeg']) {
     try {
-      const { stdout } = await execFileAsync('which', [bin]);
-      checks[bin] = `OK (${stdout.trim()})`;
+      const { stdout } = await execFileAsync(locator, [bin]);
+      checks[bin] = `OK (${stdout.trim().split(/\r?\n/)[0].trim()})`;
     } catch {
       checks[bin] = 'MISSING';
     }
@@ -490,10 +492,26 @@ async function cmdDoctor() {
     checks.fonts = 'fc-list unavailable';
   }
 
-  const home = process.env.HOME || '';
+  const home = os.homedir() || process.env.HOME || process.env.USERPROFILE || '';
   checks.symlinks = {};
+  if (process.platform === 'win32') {
+    const cmdBin = path.join(home, '.local/bin/deckcraft.cmd');
+    try {
+      await fs.access(cmdBin);
+      checks.symlinks[cmdBin] = `OK -> ${path.join(ENGINE_ROOT, 'engine/cli.mjs')}`;
+    } catch {
+      checks.symlinks[cmdBin] = 'MISSING';
+    }
+  } else {
+    const posixBin = path.join(home, '.local/bin/deckcraft');
+    try {
+      const target = await fs.readlink(posixBin);
+      checks.symlinks[posixBin] = `OK -> ${target}`;
+    } catch {
+      checks.symlinks[posixBin] = 'NOT LINKED';
+    }
+  }
   for (const p of [
-    path.join(home, '.local/bin/deckcraft'),
     path.join(home, '.claude/skills/deckcraft'),
     path.join(home, '.codex/skills/deckcraft'),
     path.join(home, '.gemini/config/skills/deckcraft'),

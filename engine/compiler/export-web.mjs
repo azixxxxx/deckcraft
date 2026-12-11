@@ -6,7 +6,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { escapeHtml } from './assemble.mjs';
+import { escapeHtml, fileUrlToDiskPath } from './assemble.mjs';
 import { resolveStageSpec } from './stage-spec.mjs';
 
 async function inlineLocalFonts(cssText) {
@@ -17,7 +17,7 @@ async function inlineLocalFonts(cssText) {
   for (const m of matches) {
     const fileUrl = m[1];
     if (seen.has(fileUrl)) continue;
-    const diskPath = decodeURIComponent(fileUrl.replace('file://', ''));
+    const diskPath = fileUrlToDiskPath(fileUrl);
     try {
       const buf = await fs.readFile(diskPath);
       const ext = path.extname(diskPath).toLowerCase();
@@ -61,7 +61,7 @@ async function inlineSlideAssets(htmlText, deckDir) {
     }
     if (cache.has(relOrUrl)) continue;
     const absPath = relOrUrl.startsWith('file://')
-      ? decodeURIComponent(relOrUrl.replace('file://', ''))
+      ? fileUrlToDiskPath(relOrUrl)
       : path.resolve(deckDir, relOrUrl);
     try {
       cache.set(relOrUrl, await buildInlineDataUri(absPath));

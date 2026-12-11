@@ -6,16 +6,23 @@ import { execFile } from 'node:child_process';
 import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import sharp from 'sharp';
 
 const execFileAsync = promisify(execFile);
-export const SOFFICE_PATH = '/Applications/LibreOffice.app/Contents/MacOS/soffice';
+export const SOFFICE_PATH =
+  process.platform === 'win32'
+    ? 'C:\\Program Files\\LibreOffice\\program\\soffice.exe'
+    : '/Applications/LibreOffice.app/Contents/MacOS/soffice';
 
 export async function resolveSofficePath() {
   const candidates = [
     process.env.DECKCRAFT_SOFFICE,
     SOFFICE_PATH,
+    'C:\\Program Files\\LibreOffice\\program\\soffice.exe',
+    'C:\\Program Files (x86)\\LibreOffice\\program\\soffice.exe',
+    '/Applications/LibreOffice.app/Contents/MacOS/soffice',
     '/opt/homebrew/bin/soffice',
     '/usr/local/bin/soffice',
     '/usr/bin/soffice',
@@ -29,10 +36,11 @@ export async function resolveSofficePath() {
       // Try next
     }
   }
+  const locator = process.platform === 'win32' ? 'where' : 'which';
   for (const cmd of ['soffice', 'libreoffice']) {
     try {
-      const { stdout } = await execFileAsync('which', [cmd]);
-      const found = stdout.trim();
+      const { stdout } = await execFileAsync(locator, [cmd]);
+      const found = stdout.trim().split(/\r?\n/)[0]?.trim();
       if (found) return found;
     } catch {
       // Not in PATH
@@ -314,7 +322,7 @@ async function runSofficeConvert(pptxPath, outDir, sofficePath) {
     await execFileAsync(
       sofficePath,
       [
-        `-env:UserInstallation=file://${tmpProfile}`,
+        `-env:UserInstallation=${pathToFileURL(tmpProfile).href}`,
         '--headless',
         '--norestore',
         '--nofirststartwizard',
@@ -329,7 +337,10 @@ async function runSofficeConvert(pptxPath, outDir, sofficePath) {
         env: {
           ...process.env,
           HOME: tmpProfile,
+          USERPROFILE: tmpProfile,
           TMPDIR: tmpProfile,
+          TEMP: tmpProfile,
+          TMP: tmpProfile,
         },
       }
     );
