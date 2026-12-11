@@ -24,7 +24,7 @@
 
 ## Showcase Gallery
 
-All five showcase decks below live in [`examples/showcase/`](examples/showcase) and were authored cold from [`skills/deckcraft/SKILL.md`](skills/deckcraft/SKILL.md), built across **Web + PDF + PPTX**, and verified with `--auto-fit --qa --sheet --grid-overlay --verify-pptx` (0 DOM/PDF/OOXML QA errors).
+All seven showcase decks below live in [`examples/showcase/`](examples/showcase) and were authored cold from [`skills/deckcraft/SKILL.md`](skills/deckcraft/SKILL.md), built across **Web + PDF + PPTX**, and verified with `--auto-fit --qa --sheet --grid-overlay --verify-pptx` (0 DOM/PDF/OOXML QA errors).
 
 ### 1. Spatial Dark 3D — Series B Keynote (`16x9`, `present` / `showcase`)
 **Helios Orbital: Photonic LEO Data Relays** ([`examples/showcase/01-orbital-keynote`](examples/showcase/01-orbital-keynote)) — Interactive Three.js orbital geometry (`<fx-3d-stage>` + `<fx-shader-bg>`), quadrant KPI belt (`<dc-kpi-strip>`), unit BOM `<dc-formula-chain>`, native `<dc-chart>` & `<dc-table>`, and Series B allocation board.
@@ -50,6 +50,16 @@ All five showcase decks below live in [`examples/showcase/`](examples/showcase) 
 **Veridian BioCompute: Clinical Enzyme Discovery Platform** ([`examples/showcase/05-veridian-onepager-a4`](examples/showcase/05-veridian-onepager-a4)) — Two-page vertical `1191x1684` A4 Portrait executive brief & architecture sheet combining frosted translucent `<fx-glass>` planes, hero KPI strip, native selectivity `<dc-chart>`, and 5-candidate assay benchmark `<dc-table>`.
 
 ![Veridian BioCompute A4 Portrait Showcase](examples/showcase/05-veridian-onepager-a4/preview.png)
+
+### 6. Editorial Swiss — Industrial Engineering Operations (`16x9`, `present` / `boardroom`)
+**NordSteel Pipeworks: FY 2026 Gas-Trunkline Mill Performance** ([`examples/showcase/06-nordsteel-swiss-ops`](examples/showcase/06-nordsteel-swiss-ops)) — Low-prose, numbers-first engineering deck authored in isolated cold start on the `editorial-swiss` light archive aesthetic (`412 kt` output, `Q1–Q4` OEE trajectory, `<dc-chart type="donut">` grade mix + 5-column NDT spec `<dc-table>`, `<dc-chart type="waterfall">` unit cost bridge, stacked defect telemetry, and 3-tranche capex board).
+
+![NordSteel Swiss Engineering Operations Showcase](examples/showcase/06-nordsteel-swiss-ops/preview.png)
+
+### 7. Spatial Dark — Precision Mill Telemetry (`16x9`, `present` / `boardroom`)
+**NordSteel Pipeworks: FY 2026 Gas-Trunkline Mill Performance (Dark Telemetry)** ([`examples/showcase/07-nordsteel-dark-ops`](examples/showcase/07-nordsteel-dark-ops)) — Identical engineering dataset authored independently in isolated cold start using `spatial-dark-3d` obsidian-cobalt telemetry styling, precision SVG pipe cross-section cover graphic (`<asvg:svgBlip>` in PPTX), paired bar/line telemetry, cost bridge, defect matrix, and capex authorization table.
+
+![NordSteel Dark Mill Telemetry Showcase](examples/showcase/07-nordsteel-dark-ops/preview.png)
 
 ---
 

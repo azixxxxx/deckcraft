@@ -1,0 +1,71 @@
+<section class="dc-slide" data-slide-kind="content" data-topology="table-editorial" data-archetype="share-bar-100" data-density="structured" data-scale="T3" data-section="Product Mix">
+  <style>
+    .mix-deck { margin:14px 0 0; font-size:24px; line-height:1.35; color:var(--dc-muted); }
+    .mix-field { grid-template-rows:minmax(0,1fr); gap:32px; }
+    .mix-visual { min-height:0; display:flex; flex-direction:column; }
+    .mix-visual dc-chart { flex:1; min-height:0; }
+    .mix-legend { display:grid; gap:10px; padding-top:18px; border-top:1px solid var(--dc-border); }
+    .mix-legend-row { display:grid; grid-template-columns:12px 1fr auto; align-items:baseline; gap:12px; font-size:20px; line-height:1.25; }
+    .mix-swatch { width:10px; height:10px; display:inline-block; }
+    .mix-legend-value { font-family:var(--dc-font-mono); font-size:18px; color:var(--dc-muted); }
+    .mix-table { min-height:0; }
+    .mix-table dc-table { height:100%; }
+  </style>
+  <header class="dc-header">
+    <h2 class="dc-title">X80 Ø1420 trunkline orders drove 51% of total mill tonnage</h2>
+    <p class="mix-deck">The flagship specification combined scale with the highest NDT pass rate.</p>
+  </header>
+  <div class="dc-field dc-field--full mix-field">
+    <div class="mix-visual" data-span="5">
+      <dc-chart data-stretch="chart" style="width:100%;">
+        <script type="application/json">
+          {
+            "type": "donut",
+            "title": "Tonnage by specification",
+            "unit": "kt",
+            "format": "int",
+            "palette": ["#D9381E", "#1D4ED8", "#5C5B55", "#9CA3AF"],
+            "ruLocale": false,
+            "categories": ["Ø1420 X80", "Ø1220 X70", "Ø1067 X70", "Ø1420 X70 Sour"],
+            "series": [{
+              "name": "Volume",
+              "values": [210, 118, 54, 30]
+            }],
+            "showLegend": false
+          }
+        </script>
+      </dc-chart>
+      <div class="mix-legend">
+        <div class="mix-legend-row"><span class="mix-swatch" style="background:#D9381E;"></span><span>Ø1420 X80</span><span class="mix-legend-value tabular">210 kt · 51.0%</span></div>
+        <div class="mix-legend-row"><span class="mix-swatch" style="background:#1D4ED8;"></span><span>Ø1220 X70</span><span class="mix-legend-value tabular">118 kt · 28.6%</span></div>
+        <div class="mix-legend-row"><span class="mix-swatch" style="background:#5C5B55;"></span><span>Ø1067 X70</span><span class="mix-legend-value tabular">54 kt · 13.1%</span></div>
+        <div class="mix-legend-row"><span class="mix-swatch" style="background:#9CA3AF;"></span><span>Ø1420 X70 Sour</span><span class="mix-legend-value tabular">30 kt · 7.3%</span></div>
+      </div>
+    </div>
+    <div class="mix-table" data-span="7" data-stretch="rows">
+      <dc-table variant="editorial" data-stretch="rows" style="width:100%;">
+        <script type="application/json">
+          {
+            "variant": "editorial",
+            "columns": [
+              { "key": "spec", "label": "Pipe Spec", "width": "34%", "bold": true },
+              { "key": "wall", "label": "Wall (mm)", "width": "13%" },
+              { "key": "volume", "label": "Volume (kt)", "width": "15%" },
+              { "key": "ndt", "label": "NDT Pass (%)", "width": "18%" },
+              { "key": "hydro", "label": "Hydrotest (MPa)", "width": "20%" }
+            ],
+            "rows": [
+              { "spec": "Ø1420 API 5L X80", "wall": "27.7", "volume": "210", "ndt": "98.6%", "hydro": "15.4" },
+              { "spec": "Ø1220 API 5L X70", "wall": "22.0", "volume": "118", "ndt": "98.4%", "hydro": "13.2" },
+              { "spec": "Ø1067 API 5L X70", "wall": "18.5", "volume": "54", "ndt": "98.1%", "hydro": "12.6" },
+              { "spec": "Ø1420 X70 Sour", "wall": "32.0", "volume": "30", "ndt": "97.5%", "hydro": "16.8" },
+              { "spec": "Total / Wtd Avg", "wall": "25.1", "volume": "412", "ndt": "98.4%", "hydro": "14.5" }
+            ]
+          }
+        </script>
+      </dc-table>
+    </div>
+  </div>
+  <footer class="dc-footer" data-role="footnote">Source: NORDSTEEL fictional engineering benchmark, FY 2026.</footer>
+  <aside data-notes>X80 Ø1420 contributed 210 kt and led NDT pass rate at 98.6%; total tonnage was 412 kt.</aside>
+</section>

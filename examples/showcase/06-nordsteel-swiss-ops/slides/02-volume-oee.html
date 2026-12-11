@@ -1,0 +1,67 @@
+<section class="dc-slide" data-slide-kind="content" data-topology="chart-split" data-archetype="canvas-data-split" data-density="editorial" data-scale="T3" data-section="Operating Performance">
+  <style>
+    .volume-deck { margin:14px 0 0; font-size:24px; line-height:1.35; color:var(--dc-muted); }
+    .volume-field { grid-template-rows:minmax(0,1fr) auto; gap:28px; }
+    .volume-chart { min-height:0; display:flex; flex-direction:column; }
+    .volume-chart dc-chart { flex:1; min-height:0; }
+    .volume-rail { grid-column:1/-1; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; padding-top:20px; }
+    .volume-rail-item { display:grid; grid-template-columns:auto 1fr; align-items:baseline; column-gap:18px; }
+    .volume-rail-value { font-size:42px; line-height:1; font-weight:600; letter-spacing:-.02em; }
+    .volume-rail-label { font-size:20px; line-height:1.25; color:var(--dc-muted); }
+  </style>
+  <header class="dc-header">
+    <h2 class="dc-title">Output reached 412 kt (+8.4% YoY) as Q4 OEE hit 86.1%</h2>
+    <p class="volume-deck">Q4 paired record volume with the year's highest equipment effectiveness.</p>
+  </header>
+  <div class="dc-field volume-field">
+    <div class="volume-chart" data-span="6" data-stretch="chart">
+      <dc-chart style="width:100%;">
+        <script type="application/json">
+          {
+            "type": "bar",
+            "title": "Shipped Volume",
+            "unit": "kt",
+            "format": "int",
+            "ruLocale": false,
+            "categories": ["Q1", "Q2", "Q3", "Q4"],
+            "series": [{ "name": "Volume", "values": [94, 101, 105, 112] }],
+            "highlightIndices": [3],
+            "showLegend": false
+          }
+        </script>
+      </dc-chart>
+    </div>
+    <div class="volume-chart" data-span="6" data-stretch="chart">
+      <dc-chart style="width:100%;">
+        <script type="application/json">
+          {
+            "type": "line",
+            "title": "Mill OEE",
+            "unit": "%",
+            "ruLocale": false,
+            "categories": ["Q1", "Q2", "Q3", "Q4"],
+            "series": [{ "name": "OEE", "values": [81.8, 83.6, 85.3, 86.1] }],
+            "highlightIndices": [3],
+            "showLegend": false
+          }
+        </script>
+      </dc-chart>
+    </div>
+    <div class="dc-rail-bottom volume-rail">
+      <div class="volume-rail-item">
+        <div class="volume-rail-value tabular">14,820</div>
+        <div class="volume-rail-label">coated pipes</div>
+      </div>
+      <div class="volume-rail-item">
+        <div class="volume-rail-value tabular">99.1%</div>
+        <div class="volume-rail-label">on-time dispatch</div>
+      </div>
+      <div class="volume-rail-item">
+        <div class="volume-rail-value tabular">+19.1%</div>
+        <div class="volume-rail-label">Q1 -&gt; Q4 run-rate</div>
+      </div>
+    </div>
+  </div>
+  <footer class="dc-footer" data-role="footnote">Source: NORDSTEEL fictional engineering benchmark, FY 2026.</footer>
+  <aside data-notes>Volume rose each quarter while OEE improved in step, reaching 112 kt and 86.1% in Q4.</aside>
+</section>

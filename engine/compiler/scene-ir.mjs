@@ -439,7 +439,7 @@ export async function extractSceneIR(page, assembled) {
         return true;
       }
       if (
-        ['DC-CHART', 'DC-TABLE', 'TABLE', 'SVG', 'IMG', 'CANVAS', 'FX-VECTOR', 'FX-3D-STAGE', 'FX-ASCII', 'FX-DITHER', 'FX-SHADER-BG'].includes(node.tagName)
+        ['DC-CHART', 'DC-TABLE', 'TABLE', 'SVG', 'IMG', 'CANVAS', 'FX-VECTOR', 'FX-3D-STAGE', 'FX-ASCII', 'FX-DITHER', 'FX-SHADER-BG'].includes((node.tagName || '').toUpperCase())
       ) {
         return true;
       }
@@ -752,10 +752,11 @@ export async function extractSceneIR(page, assembled) {
         }
 
         // 3. Vector SVG (checked BEFORE Plate so <img src="...svg" data-export="svg"> stays vector!)
-        if (exportHint === 'svg' || el.tagName === 'FX-VECTOR' || el.tagName === 'SVG') {
+        const tagUpper = (el.tagName || '').toUpperCase();
+        if (exportHint === 'svg' || tagUpper === 'FX-VECTOR' || tagUpper === 'SVG') {
           const sid = `dc-svg-${++svgSeq}`;
           el.setAttribute('data-dc-svg-id', sid);
-          if (el.tagName === 'IMG') {
+          if (tagUpper === 'IMG') {
             items.push({
               kind: 'svg',
               sid,
@@ -769,7 +770,7 @@ export async function extractSceneIR(page, assembled) {
               svgMarkup: '',
             });
           } else {
-            const svgNode = el.tagName === 'SVG' ? el : el.querySelector('svg');
+            const svgNode = tagUpper === 'SVG' ? el : el.querySelector('svg');
             items.push({
               kind: 'svg',
               sid,

@@ -1,0 +1,47 @@
+<section class="dc-slide" data-slide-kind="content" data-archetype="share-bar-100" data-topology="table-editorial" data-density="structured" data-scale="T3" data-section="Product Mix" style="--dc-accent:#4F8CFF;--dc-accent-2:#A78BFA;--dc-muted:#9AA6BA;">
+  <header class="dc-header">
+    <h2 class="dc-title">X80 Ø1420 trunkline orders drove 51% of total mill tonnage</h2>
+  </header>
+  <div class="dc-field dc-field--full">
+    <div data-span="5" data-stretch="chart" style="display:flex; min-height:0;">
+      <dc-chart style="width:100%; height:100%;">
+        <script type="application/json">
+          {
+            "type": "donut",
+            "title": "Tonnage by specification",
+            "unit": "kt",
+            "ruLocale": false,
+            "categories": ["Ø1420 X80", "Ø1220 X70", "Ø1067 X70", "Ø1420 X70 Sour"],
+            "series": [{ "name": "Volume", "values": [210, 118, 54, 30], "color": "#4F8CFF", "highlightIndices": [0] }],
+            "showLegend": true
+          }
+        </script>
+      </dc-chart>
+    </div>
+    <div data-span="7" data-stretch="rows" style="display:flex; min-height:0;">
+      <dc-table variant="editorial" style="width:100%; height:100%;">
+        <script type="application/json">
+          {
+            "variant": "editorial",
+            "columns": [
+              { "key": "spec", "label": "Pipe Spec", "width": "30%", "bold": true },
+              { "key": "wall", "label": "Wall (mm)", "width": "14%" },
+              { "key": "volume", "label": "Volume (kt)", "width": "17%" },
+              { "key": "ndt", "label": "NDT Pass (%)", "width": "19%" },
+              { "key": "hydro", "label": "Hydrotest (MPa)", "width": "20%" }
+            ],
+            "focusRows": [4],
+            "rows": [
+              { "spec": "Ø1420 API 5L X80", "wall": "27.7", "volume": "210", "ndt": "98.6%", "hydro": "15.4" },
+              { "spec": "Ø1220 API 5L X70", "wall": "22.0", "volume": "118", "ndt": "98.4%", "hydro": "13.2" },
+              { "spec": "Ø1067 API 5L X70", "wall": "18.5", "volume": "54", "ndt": "98.1%", "hydro": "12.6" },
+              { "spec": "Ø1420 X70 Sour", "wall": "32.0", "volume": "30", "ndt": "97.5%", "hydro": "16.8" },
+              { "spec": "Total / Wtd Avg", "wall": "25.1", "volume": "412", "ndt": "98.4%", "hydro": "14.5" }
+            ]
+          }
+        </script>
+      </dc-table>
+    </div>
+  </div>
+  <aside data-notes>Ø1420 X80 contributed 210 kt, or 51.0% of total tonnage. Its 98.6% NDT pass rate was the highest among the four product groups; weighted average NDT pass was 98.4%.</aside>
+</section>

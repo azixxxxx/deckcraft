@@ -1,0 +1,75 @@
+<section class="dc-slide" data-slide-kind="closing" data-closing-layout="board" data-archetype="open-matrix" data-topology="closing-board" data-density="structured" data-scale="T3" data-section="Decision" style="--dc-accent:#4F8CFF;--dc-accent-2:#A78BFA;--dc-muted:#9AA6BA;">
+  <style>
+    .closing-kpis { grid-column:1/-1; display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; }
+    .closing-kpi { padding-top:20px; border-top:1px solid var(--dc-border); }
+    .closing-kpi-value { font-family:var(--dc-font-mono); font-size:52px; line-height:1; letter-spacing:-.04em; color:var(--dc-fg); }
+    .closing-kpi-label { margin-top:12px; font-size:20px; line-height:1.3; color:var(--dc-muted); }
+    .capacity-path { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:32px; padding-top:24px; padding-bottom:12px; }
+    .path-value { font-family:var(--dc-font-mono); font-size:36px; line-height:1; letter-spacing:-.03em; color:var(--dc-fg); }
+    .path-label { margin-top:10px; font-size:20px; line-height:1.3; color:var(--dc-muted); }
+  </style>
+  <header class="dc-header">
+    <h2 class="dc-title">Approve $18.4M capex to unlock 460 kt capacity and 88% OEE</h2>
+  </header>
+  <div class="dc-field" style="grid-template-rows:auto minmax(0,1fr) auto; row-gap:24px;">
+    <div class="closing-kpis">
+      <div class="closing-kpi">
+        <div class="closing-kpi-value tabular">$18.4M</div>
+        <div class="closing-kpi-label">Total Capex</div>
+      </div>
+      <div class="closing-kpi">
+        <div class="closing-kpi-value tabular">+48 kt</div>
+        <div class="closing-kpi-label">412 → 460 kt</div>
+      </div>
+      <div class="closing-kpi">
+        <div class="closing-kpi-value tabular">1.7 yr</div>
+        <div class="closing-kpi-label">Simple Payback</div>
+      </div>
+      <div class="closing-kpi">
+        <div class="closing-kpi-value tabular">+$10.8M/yr</div>
+        <div class="closing-kpi-label">Incremental Profit</div>
+      </div>
+    </div>
+    <div data-span="12" data-stretch="rows" style="display:flex; min-height:0;">
+      <dc-table variant="editorial" style="width:100%; height:100%;">
+        <script type="application/json">
+          {
+            "variant": "editorial",
+            "columns": [
+              { "key": "element", "label": "Program Element", "width": "16%", "bold": true },
+              { "key": "t1", "label": "Tranche 1 · $8.2M (44.6%)", "width": "28%", "bold": true },
+              { "key": "t2", "label": "Tranche 2 · $6.4M (34.8%)", "width": "28%", "bold": true },
+              { "key": "t3", "label": "Tranche 3 · $3.8M (20.6%)", "width": "28%", "bold": true }
+            ],
+            "focusRows": [4],
+            "rows": [
+              { "element": "Scope", "t1": "JCOE Forming Press Hydraulics", "t2": "Inline Phased-Array UT Scanner", "t3": "3LPE Induction Oven Recovery" },
+              { "element": "Primary impact", "t1": "**+26 kt/yr** capacity", "t2": "**≤1.1%** NDT reject", "t3": "**+22 kt/yr** coating" },
+              { "element": "Secondary impact", "t1": "**-14%** cycle", "t2": "**-42%** rework hrs", "t3": "**-12%** gas kWh/t" },
+              { "element": "Target", "t1": "Q2 2027", "t2": "Q3 2027", "t3": "Q4 2027" }
+            ]
+          }
+        </script>
+      </dc-table>
+    </div>
+    <footer class="dc-rail-bottom capacity-path" style="grid-column:1/-1;">
+      <div>
+        <div class="path-value tabular">412 kt</div>
+        <div class="path-label">FY26 base</div>
+      </div>
+      <div>
+        <div class="path-value tabular">438 kt</div>
+        <div class="path-label">Q2 2027</div>
+      </div>
+      <div>
+        <div class="path-value tabular">≤1.1%</div>
+        <div class="path-label">Q3 2027 NDT</div>
+      </div>
+      <div>
+        <div class="path-value tabular">460 kt</div>
+        <div class="path-label">Q4 2027 · 88% OEE</div>
+      </div>
+    </footer>
+  </div>
+  <aside data-notes>Approve the $18.4M program in three tranches: $8.2M for forming hydraulics, $6.4M for inline phased-array UT, and $3.8M for 3LPE oven recovery. The program adds 48 kt, targets 88% OEE, and pays back in 1.7 years.</aside>
+</section>

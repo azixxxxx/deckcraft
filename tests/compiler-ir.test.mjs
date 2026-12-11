@@ -927,3 +927,49 @@ test('scene-ir preserves bare TEXT_NODE alongside block children without duplica
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('scene-ir extracts inline lowercase <svg> without data-export="svg" as vector svgBlip in PPTX', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'dc-inline-svg-'));
+  try {
+    const pack = await loadPack('spatial-dark-3d');
+    const baseCss = await fs.readFile(path.join(ENGINE_ROOT, 'engine/stage/base.css'), 'utf8');
+    const slideHtml = `
+      <section class="dc-slide" data-slide-index="1" data-slide-kind="cover">
+        <div style="width: 320px; height: 320px;">
+          <svg viewBox="0 0 200 200" width="200" height="200" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="100" cy="100" r="80" stroke="#4F8CFF" stroke-width="4" />
+            <circle cx="100" cy="100" r="40" stroke="#A78BFA" stroke-width="4" />
+          </svg>
+        </div>
+      </section>
+    `;
+    const captureHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8" /><style>${baseCss}</style><style>${pack.css}</style></head><body><main class="dc-deck">${slideHtml}</main></body></html>`;
+    const capturePath = path.join(tmpDir, 'stage-capture.html');
+    await fs.writeFile(capturePath, captureHtml, 'utf8');
+
+    const assembled = {
+      config: { title: 'Inline SVG', pack: 'spatial-dark-3d', format: '16x9', lang: 'en' },
+      pack,
+      slides: [{ index: 1, html: slideHtml, compiledHtml: slideHtml }],
+      capturePath,
+    };
+
+    let ir;
+    await withCapturePage(assembled, async (page) => {
+      ir = await extractSceneIR(page, assembled);
+    });
+
+    const svgItem = ir.slides[0].items.find((it) => it.kind === 'svg');
+    assert.ok(svgItem && svgItem.svgHash && svgItem.pngHash, 'Expected inline <svg> without data-export="svg" to extract as kind="svg" with svgHash and pngHash');
+
+    const pptxPath = path.join(tmpDir, 'inline-svg.pptx');
+    await exportPptx(ir, pptxPath, { scrub: true, metaProfile: 'blank' });
+    const zip = await JSZip.loadAsync(await fs.readFile(pptxPath));
+    const slideXml = await zip.file('ppt/slides/slide1.xml').async('string');
+    const svgMedia = Object.keys(zip.files).filter((f) => f.startsWith('ppt/media/') && f.endsWith('.svg'));
+    assert.ok(svgMedia.length >= 1, 'Expected embedded vector .svg in ppt/media/');
+    assert.ok(slideXml.includes('svgBlip'), 'Expected vector <asvg:svgBlip> on slide1.xml');
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});

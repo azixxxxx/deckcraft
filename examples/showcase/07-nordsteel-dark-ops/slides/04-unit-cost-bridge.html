@@ -1,0 +1,58 @@
+<section class="dc-slide" data-slide-kind="content" data-archetype="monument-kpi" data-topology="waterfall-split" data-density="editorial" data-scale="T3" data-section="Unit Cost" style="--dc-accent:#4F8CFF;--dc-accent-2:#A78BFA;--dc-muted:#9AA6BA;">
+  <style>
+    .telemetry-stack { display:grid; grid-template-rows:repeat(4,minmax(0,1fr)); height:100%; }
+    .telemetry-row { display:flex; flex-direction:column; justify-content:flex-end; padding:20px 0 24px; border-top:1px solid var(--dc-border); }
+    .telemetry-top { display:flex; align-items:baseline; justify-content:space-between; gap:16px; }
+    .telemetry-label { font-size:22px; line-height:1.25; color:var(--dc-fg); }
+    .telemetry-value { font-family:var(--dc-font-mono); font-size:34px; line-height:1; letter-spacing:-.03em; color:var(--dc-accent); white-space:nowrap; }
+    .telemetry-note { margin-top:10px; font-size:20px; line-height:1.35; color:var(--dc-muted); }
+    .savings-rail { display:flex; align-items:baseline; gap:24px; width:100%; }
+    .savings-value { font-family:var(--dc-font-mono); font-size:40px; line-height:1; letter-spacing:-.03em; color:var(--dc-fg); white-space:nowrap; }
+    .savings-label { font-size:22px; line-height:1.3; color:var(--dc-muted); }
+  </style>
+  <header class="dc-header">
+    <h2 class="dc-title">Four mill levers cut delivered pipe cost from $1,260/t to $1,185/t</h2>
+  </header>
+  <div class="dc-field">
+    <div data-span="8" data-stretch="chart" style="display:flex; min-height:0;">
+      <dc-chart style="width:100%; height:100%;">
+        <script type="application/json">
+          {
+            "type": "waterfall",
+            "title": "Delivered unit cost bridge",
+            "unit": "$/t",
+            "ruLocale": false,
+            "categories": ["FY25 Base", "Plate Yield", "SAW Flux/Wire", "3LPE Energy", "NDT Rework", "FY26 Delivered"],
+            "series": [{ "name": "Unit cost", "values": [1260, -32, -16, -11, -16, 1185], "totals": [0, 5], "color": "#4F8CFF" }],
+            "showLegend": false
+          }
+        </script>
+      </dc-chart>
+    </div>
+    <div data-span="4" class="telemetry-stack">
+      <div class="telemetry-row">
+        <div class="telemetry-top"><span class="telemetry-label">Plate yield</span><span class="telemetry-value tabular" data-export-exact-width="true">-32 $/t</span></div>
+        <div class="telemetry-note">Scrap rate down 4.8%.</div>
+      </div>
+      <div class="telemetry-row">
+        <div class="telemetry-top"><span class="telemetry-label">SAW flux/wire</span><span class="telemetry-value tabular" data-export-exact-width="true">-16 $/t</span></div>
+        <div class="telemetry-note">Consumption per pipe down 6.1%.</div>
+      </div>
+      <div class="telemetry-row">
+        <div class="telemetry-top"><span class="telemetry-label">3LPE energy</span><span class="telemetry-value tabular" data-export-exact-width="true">-11 $/t</span></div>
+        <div class="telemetry-note">Recovered heat cuts gas use.</div>
+      </div>
+      <div class="telemetry-row">
+        <div class="telemetry-top"><span class="telemetry-label">NDT rework</span><span class="telemetry-value tabular" data-export-exact-width="true">-16 $/t</span></div>
+        <div class="telemetry-note">Repair hours down 38%.</div>
+      </div>
+    </div>
+    <footer class="dc-rail-bottom" style="grid-column:1/-1;">
+      <div class="savings-rail">
+        <div class="savings-value tabular" data-export-exact-width="true">$30.9M</div>
+        <div class="savings-label">annual cost savings at 412 kt shipped volume</div>
+      </div>
+    </footer>
+  </div>
+  <aside data-notes>The $75/t reduction comprises $32/t from plate yield, $16/t from SAW flux and wire, $11/t from 3LPE energy, and $16/t from NDT rework. At 412 kt, the annual saving is $30.9M.</aside>
+</section>

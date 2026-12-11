@@ -1,0 +1,60 @@
+<section class="dc-slide" data-slide-kind="closing" data-closing-layout="board" data-topology="closing-board" data-archetype="open-matrix" data-density="structured" data-scale="T3" data-section="Capital Decision" style="display:grid; grid-template-rows:auto auto minmax(0,1fr) auto; gap:30px;">
+  <style>
+    .capex-kpis { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); border-top:1px solid var(--dc-border); border-bottom:1px solid var(--dc-border); padding:20px 0; }
+    .capex-kpi { padding:0 28px; border-left:1px solid var(--dc-border); }
+    .capex-kpi:first-child { padding-left:0; border-left:0; }
+    .capex-kpi:last-child { padding-right:0; }
+    .capex-kpi-value { font-size:50px; line-height:1.05; font-weight:600; letter-spacing:-.03em; }
+    .capex-kpi-label { margin-top:10px; font-size:20px; line-height:1.25; color:var(--dc-muted); }
+    .capex-kpi-note { margin-top:6px; font-family:var(--dc-font-mono); font-size:18px; line-height:1.25; color:var(--dc-muted); }
+    .capex-table { min-height:0; height:100%; }
+    .capex-table dc-table { height:100%; }
+    .capex-decision { display:grid; grid-template-columns:1fr auto; align-items:baseline; gap:18px; border-top:1px solid var(--dc-border); padding-top:16px; font-size:22px; line-height:1.25; }
+    .capex-decision-value { font-family:var(--dc-font-mono); font-size:20px; }
+  </style>
+  <header class="dc-header">
+    <h2 class="dc-title">Approve $18.4M capex to unlock 460 kt capacity and 88% OEE</h2>
+  </header>
+  <div class="capex-kpis">
+    <div class="capex-kpi">
+      <div class="capex-kpi-value tabular">$18.4M</div>
+      <div class="capex-kpi-label">Total Capex</div>
+    </div>
+    <div class="capex-kpi">
+      <div class="capex-kpi-value tabular">+48 kt</div>
+      <div class="capex-kpi-label">Capacity</div>
+      <div class="capex-kpi-note">412 -&gt; 460 kt</div>
+    </div>
+    <div class="capex-kpi">
+      <div class="capex-kpi-value tabular">1.7 yr</div>
+      <div class="capex-kpi-label">Simple Payback</div>
+    </div>
+    <div class="capex-kpi">
+      <div class="capex-kpi-value tabular">+$10.8M/yr</div>
+      <div class="capex-kpi-label">Incremental Profit</div>
+    </div>
+  </div>
+  <div class="capex-table">
+    <dc-table variant="editorial" data-stretch="rows" style="width:100%;">
+      <script type="application/json">
+        {
+          "variant": "editorial",
+          "columns": [
+            { "key": "scope", "label": "Scope", "width": "16%", "bold": true },
+            { "key": "t1", "label": "Tranche 1 · $8.2M (44.6%)", "width": "28%", "bold": true },
+            { "key": "t2", "label": "Tranche 2 · $6.4M (34.8%)", "width": "28%", "bold": true },
+            { "key": "t3", "label": "Tranche 3 · $3.8M (20.6%)", "width": "28%", "bold": true }
+          ],
+          "rows": [
+            { "scope": "Project", "t1": "JCOE Forming Press Hydraulics", "t2": "Inline Phased-Array UT Scanner", "t3": "3LPE Induction Oven Recovery" },
+            { "scope": "Primary", "t1": "**+26 kt/yr** forming capacity", "t2": "**<= 1.1%** NDT reject", "t3": "**+22 kt/yr** coating capacity" },
+            { "scope": "Efficiency", "t1": "**-14%** cycle time", "t2": "**-42%** rework hours", "t3": "**-12%** gas kWh/t" },
+            { "scope": "Target", "t1": "Q2 2027", "t2": "Q3 2027", "t3": "Q4 2027" }
+          ]
+        }
+      </script>
+    </dc-table>
+  </div>
+  <div class="capex-decision"><span>Decision requested</span><span class="capex-decision-value">Approve $18.4M capex</span></div>
+  <aside data-notes>Approval releases three staged investments in forming, inspection and coating capacity through Q4 2027.</aside>
+</section>

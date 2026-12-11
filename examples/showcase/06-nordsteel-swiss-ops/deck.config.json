@@ -1,0 +1,19 @@
+{
+  "title": "NORDSTEEL PIPEWORKS | FY 2026 Mill Performance & Quality Yield",
+  "slug": "nordsteel-pipeworks-fy2026",
+  "pack": "editorial-swiss",
+  "format": "16x9",
+  "visualRegister": "boardroom",
+  "readingMode": "present",
+  "autoFit": true,
+  "track": "fast",
+  "lang": "en",
+  "slides": [
+    "slides/01-cover.html",
+    "slides/02-volume-oee.html",
+    "slides/03-product-mix.html",
+    "slides/04-cost-bridge.html",
+    "slides/05-ndt-telemetry.html",
+    "slides/06-capex-close.html"
+  ]
+}

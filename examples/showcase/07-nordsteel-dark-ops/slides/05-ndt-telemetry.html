@@ -1,0 +1,63 @@
+<section class="dc-slide" data-slide-kind="content" data-archetype="canvas-data-split" data-topology="table-editorial" data-density="structured" data-scale="T3" data-section="Quality Yield" style="--dc-accent:#4F8CFF;--dc-accent-2:#A78BFA;--dc-muted:#9AA6BA;">
+  <style>
+    .quality-rail { display:flex; align-items:baseline; gap:24px; width:100%; }
+    .quality-rail-value { font-family:var(--dc-font-mono); font-size:38px; line-height:1; letter-spacing:-.03em; color:var(--dc-fg); white-space:nowrap; }
+    .quality-rail-label { font-size:22px; line-height:1.3; color:var(--dc-muted); }
+  </style>
+  <header class="dc-header">
+    <h2 class="dc-title">First-pass NDT rejection fell 50% to 1.6% after ultrasonic upgrade</h2>
+  </header>
+  <div class="dc-field">
+    <div data-span="5" data-stretch="chart" style="display:flex; min-height:0;">
+      <dc-chart style="width:100%; height:100%;">
+        <script type="application/json">
+          {
+            "type": "stacked-bar",
+            "title": "First-pass rejection by defect mode",
+            "unit": "%",
+            "ruLocale": false,
+            "categories": ["FY24", "FY25", "FY26"],
+            "series": [
+              { "name": "Weld Seam Slag/Porosity", "values": [1.8, 1.4, 0.7], "color": "#4F8CFF" },
+              { "name": "End Bevel/Ovality", "values": [0.9, 0.7, 0.4], "color": "#7C9DFF" },
+              { "name": "3LPE Holiday/Peel", "values": [0.8, 0.6, 0.3], "color": "#A78BFA" },
+              { "name": "Hydrotest/Plate Lam.", "values": [0.6, 0.5, 0.2], "color": "#52637F" }
+            ],
+            "showLegend": true
+          }
+        </script>
+      </dc-chart>
+    </div>
+    <div data-span="7" data-stretch="rows" style="display:flex; min-height:0;">
+      <dc-table variant="editorial" style="width:100%; height:100%;">
+        <script type="application/json">
+          {
+            "variant": "editorial",
+            "columns": [
+              { "key": "mode", "label": "Defect Mode", "width": "30%", "bold": true },
+              { "key": "fy25", "label": "FY25", "width": "11%" },
+              { "key": "fy26", "label": "FY26", "width": "11%" },
+              { "key": "target", "label": "FY27 Target", "width": "16%" },
+              { "key": "fix", "label": "Root Fix", "width": "32%" }
+            ],
+            "focusRows": [4],
+            "rows": [
+              { "mode": "Weld Seam Slag/Porosity", "fy25": "1.4%", "fy26": "0.7%", "target": "0.4%", "fix": "Closed-loop SAW parameter control" },
+              { "mode": "End Bevel/Ovality", "fy25": "0.7%", "fy26": "0.4%", "target": "0.2%", "fix": "Tool centering and springback compensation" },
+              { "mode": "3LPE Holiday/Peel", "fy25": "0.6%", "fy26": "0.3%", "target": "0.2%", "fix": "Inline holiday detection; adhesion control" },
+              { "mode": "Hydrotest/Plate Lam.", "fy25": "0.5%", "fy26": "0.2%", "target": "0.1%", "fix": "Plate mapping and hydrotest interlocks" },
+              { "mode": "Total / NDT reject", "fy25": "3.2%", "fy26": "1.6%", "target": "0.9%", "fix": "Sustain ≤1.0% first-pass rejection" }
+            ]
+          }
+        </script>
+      </dc-table>
+    </div>
+    <footer class="dc-rail-bottom" style="grid-column:1/-1;">
+      <div class="quality-rail">
+        <div class="quality-rail-value tabular" data-export-exact-width="true">-1.6 pp</div>
+        <div class="quality-rail-label">first-pass rejects removed; FY27 target ≤0.9%</div>
+      </div>
+    </footer>
+  </div>
+  <aside data-notes>First-pass NDT rejection fell from 3.2% in FY25 to 1.6% in FY26, a 50% reduction. Weld seam defects remain the largest category at 0.7%; the FY27 target is 0.9% total rejection.</aside>
+</section>
