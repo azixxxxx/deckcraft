@@ -1,0 +1,81 @@
+<section class="dc-slide" data-slide-kind="content" data-topology="split-65-35" data-density="editorial" data-archetype="object-narrative" data-scale="T4" data-section="Market Bottleneck" style="--dc-muted: #AEBACF;">
+  <style>
+    .hero-bottleneck-num {
+      font-family: var(--dc-font-display);
+      font-size: var(--dc-kpi-size, 80px);
+      line-height: 0.98;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      font-variant-numeric: tabular-nums;
+      color: #7BB4FF;
+    }
+    .compare-metric-num {
+      font-family: var(--dc-font-display);
+      font-size: 40px;
+      line-height: 1.08;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+  </style>
+  <header class="dc-header">
+    <h2 class="dc-title">94% of every LEO orbit flies dark behind congested 1.8 Gbps RF downlinks</h2>
+  </header>
+  <div class="dc-field dc-field--full">
+    <div data-span="5" class="dc-track-stack" style="gap: 24px;">
+      <div style="background: var(--dc-surface-solid); border: 1px solid var(--dc-border); border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 16px;">
+        <div class="dc-eyebrow" style="font-family: var(--dc-font-mono); color: var(--dc-muted);">ORBITAL BLIND TRANSIT WINDOW</div>
+        <div class="hero-bottleneck-num tabular">94%</div>
+        <p>Average share of each 95-minute LEO orbit spent <strong>outside commercial ground antenna cones</strong> over open oceans and polar ice caps, leaving imaging payloads waiting without real-time downlink.</p>
+      </div>
+      <div style="background: var(--dc-surface-solid); border: 1px solid var(--dc-border); border-radius: 14px; padding: 32px; display: flex; flex-direction: column; gap: 18px;">
+        <div class="dc-eyebrow" style="font-family: var(--dc-font-mono); color: var(--dc-muted);">PER-LINK CAPACITY & LATENCY CONTRAST</div>
+        <div class="dc-grid" data-cols="2" style="gap: 24px;">
+          <div>
+            <div class="dc-eyebrow" style="font-family: var(--dc-font-mono); color: var(--dc-muted);">RF KA-BAND</div>
+            <div class="compare-metric-num tabular" style="color: #AEBACF; margin-top: 8px;">1.8 Gbps</div>
+            <p style="margin-top: 8px;">540 ms store-and-forward delay with 16.8 kg gimbals.</p>
+          </div>
+          <div>
+            <div class="dc-eyebrow" style="font-family: var(--dc-font-mono); color: #7BB4FF;">HELIOS MESH</div>
+            <div class="compare-metric-num tabular" style="color: var(--dc-fg); margin-top: 8px;">100 Gbps</div>
+            <p style="margin-top: 8px;"><strong>55x link capacity</strong> at 47 ms real-time vacuum transit.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-span="7" style="display: flex; flex-direction: column; min-height: 0;">
+      <dc-findings-grid variant="hairline-top" cols="1">
+        <script type="application/json">
+          {
+            "variant": "hairline-top",
+            "items": [
+              {
+                "num": "01",
+                "title": "Store-and-Forward Telemetry Bottleneck",
+                "body": "Only **5.7 minutes per 95-minute orbit** overlaps a ground gateway cone. Synthetic-aperture radar and imaging fleets buffer terabytes onboard for **45 to 180 minutes** over oceans before reaching a coastal dish."
+              },
+              {
+                "num": "02",
+                "title": "Ka-Band Spectrum & Rain-Fade Ceiling",
+                "body": "Conventional RF relays endure **3 to 5 year ITU spectrum filings**, 14 dB atmospheric rain-fade margins, and heavy **145 W mechanical dishes** that crowd smallsat mass and power envelopes."
+              },
+              {
+                "num": "03",
+                "title": "Continuous 1550 nm Photonic Mesh Routing",
+                "body": "Helios vacuum laser cross-links forward live sensor streams horizontally at **100 Gbps per link** across orbital planes, routing around weather to whichever node overlooks an active optical gateway."
+              },
+              {
+                "num": "04",
+                "title": "Zero Onboard Buffer Penalty for Customer Fleets",
+                "body": "Client spacecraft offload raw frames immediately upon capture, cutting onboard solid-state recorder capacity requirements by **80%** and delivering actionable maritime or defense alerts in **47 ms**."
+              }
+            ]
+          }
+        </script>
+      </dc-findings-grid>
+    </div>
+  </div>
+  <footer class="dc-footer" data-role="footnote">Source: Helios Orbital orbital mechanics simulation (540 km inclination shell) and RF Ka-band benchmark model.</footer>
+  <aside data-notes>Establish the structural orbital bottleneck: 94% of each 95-minute orbit occurs out of sight of ground stations. Helios turns blind transit into live 100 Gbps mesh capacity.</aside>
+</section>

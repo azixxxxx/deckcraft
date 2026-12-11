@@ -1,0 +1,243 @@
+{
+  "schemaVersion": 1,
+  "brandId": "nova",
+  "name": "Nova Systems Corporate Chrome",
+  "allowOptOut": false,
+  "defaultCoverFirst": true,
+  "defaultMode": "standard",
+  "baseCanvas": {
+    "widthPx": 1920,
+    "heightPx": 1080
+  },
+  "pptx": {
+    "integerFontSizes": true,
+    "minFontSizePt": 9,
+    "svgPngFallbackScale": 3,
+    "zeroFauxBold": true,
+    "noBoldFontPattern": "Medium$"
+  },
+  "typography": {
+    "banCjk": true,
+    "banEmDash": true
+  },
+  "metadata": {
+    "profileName": "corporate",
+    "creator": "brand@nova.example",
+    "author": "brand@nova.example"
+  },
+  "surfaceClasses": {
+    "brand": "is-red",
+    "slate": "is-slate",
+    "dark": "is-dark",
+    "light": "is-light",
+    "glass": "is-glass-bg"
+  },
+  "variants": {
+    "editorial-light": {
+      "contentSurface": "light",
+      "dividerSurface": "slate",
+      "closingSurface": "slate"
+    },
+    "slate-ir": {
+      "contentSurface": "slate",
+      "dividerSurface": "slate",
+      "closingSurface": "slate"
+    },
+    "liquid-glass": {
+      "contentSurface": "glass",
+      "dividerSurface": "slate",
+      "closingSurface": "slate"
+    }
+  },
+  "modes": {
+    "standard": {
+      "runningHeader": true,
+      "slideNumber": true,
+      "bottomNav": false
+    },
+    "az": {
+      "runningHeader": false,
+      "slideNumber": false,
+      "bottomNav": true
+    }
+  },
+  "kinds": {
+    "cover": {
+      "defaultSurface": "brand",
+      "defaultClass": "is-red",
+      "pptxMasterKey": "DC_CHROME_NOVA_COVER",
+      "showSlideNumber": false,
+      "showRunningHeader": false,
+      "showBottomNav": false,
+      "marks": [
+        {
+          "id": "nova-cover-a",
+          "part": "corner-mark",
+          "asset": "assets/nova-corner-a.svg",
+          "rect": { "x": 30, "y": 26, "w": 96, "h": 76 },
+          "a4Rect": { "x": 24, "y": 22, "w": 64, "h": 51 },
+          "pptxLayer": "layout",
+          "safeZone": { "id": "cover-a", "x1": 16, "y1": 14, "x2": 144, "y2": 116 },
+          "a4SafeZone": { "id": "cover-a", "x1": 14, "y1": 12, "x2": 102, "y2": 84 }
+        },
+        {
+          "id": "nova-cover-b",
+          "part": "corner-mark",
+          "asset": "assets/nova-corner-b.svg",
+          "rect": { "x": 1804, "y": 26, "w": 84, "h": 76 },
+          "a4Rect": { "x": 1110, "y": 22, "w": 56, "h": 51 },
+          "pptxLayer": "layout",
+          "safeZone": { "id": "cover-b", "x1": 1788, "y1": 14, "x2": 1906, "y2": 116 },
+          "a4SafeZone": { "id": "cover-b", "x1": 1098, "y1": 12, "x2": 1179, "y2": 84 }
+        }
+      ]
+    },
+    "divider": {
+      "defaultSurface": "slate",
+      "defaultClass": "is-slate",
+      "pptxMasterKey": "DC_CHROME_NOVA_DIVIDER",
+      "showSlideNumber": true,
+      "showRunningHeader": true,
+      "showBottomNav": false,
+      "marks": [
+        {
+          "id": "nova-logo-square",
+          "part": "corner-mark",
+          "asset": "assets/nova-logo-square.svg",
+          "rect": { "x": 1798.72, "y": 0, "w": 121.28, "h": 121.34 },
+          "a4Rect": { "x": 1110, "y": 0, "w": 81, "h": 81 },
+          "pptxLayer": "layout",
+          "safeZone": { "id": "logo-top-right", "x1": 1775, "y1": 0, "x2": 1920, "y2": 135 },
+          "a4SafeZone": { "id": "logo-top-right", "x1": 1094, "y1": 0, "x2": 1191, "y2": 95 }
+        }
+      ]
+    },
+    "content": {
+      "defaultSurface": "light",
+      "defaultClass": "",
+      "pptxMasterKey": "DC_CHROME_NOVA_CONTENT",
+      "showSlideNumber": true,
+      "showRunningHeader": true,
+      "showBottomNav": true,
+      "marks": [
+        {
+          "id": "nova-logo-square",
+          "part": "corner-mark",
+          "asset": "assets/nova-logo-square.svg",
+          "rect": { "x": 1798.72, "y": 0, "w": 121.28, "h": 121.34 },
+          "a4Rect": { "x": 1110, "y": 0, "w": 81, "h": 81 },
+          "pptxLayer": "layout",
+          "safeZone": { "id": "logo-top-right", "x1": 1775, "y1": 0, "x2": 1920, "y2": 135 },
+          "a4SafeZone": { "id": "logo-top-right", "x1": 1094, "y1": 0, "x2": 1191, "y2": 95 }
+        }
+      ]
+    },
+    "closing": {
+      "defaultSurface": "slate",
+      "defaultClass": "is-slate",
+      "pptxMasterKey": "DC_CHROME_NOVA_CLOSING",
+      "showSlideNumber": true,
+      "showRunningHeader": false,
+      "showBottomNav": false,
+      "marks": [
+        {
+          "id": "nova-logo-square",
+          "part": "corner-mark",
+          "asset": "assets/nova-logo-square.svg",
+          "rect": { "x": 1798.72, "y": 0, "w": 121.28, "h": 121.34 },
+          "a4Rect": { "x": 1110, "y": 0, "w": 81, "h": 81 },
+          "pptxLayer": "layout",
+          "safeZone": { "id": "logo-top-right", "x1": 1775, "y1": 0, "x2": 1920, "y2": 135 },
+          "a4SafeZone": { "id": "logo-top-right", "x1": 1094, "y1": 0, "x2": 1191, "y2": 95 }
+        }
+      ]
+    },
+    "sheet": {
+      "defaultSurface": "light",
+      "defaultClass": "",
+      "pptxMasterKey": "DC_CHROME_NOVA_SHEET",
+      "showSlideNumber": false,
+      "showRunningHeader": false,
+      "showBottomNav": false,
+      "marks": [
+        {
+          "id": "nova-logo-square",
+          "part": "corner-mark",
+          "asset": "assets/nova-logo-square.svg",
+          "rect": { "x": 1798.72, "y": 0, "w": 121.28, "h": 121.34 },
+          "a4Rect": { "x": 1110, "y": 0, "w": 81, "h": 81 },
+          "pptxLayer": "layout",
+          "safeZone": { "id": "logo-top-right", "x1": 1775, "y1": 0, "x2": 1920, "y2": 135 },
+          "a4SafeZone": { "id": "logo-top-right", "x1": 1094, "y1": 0, "x2": 1191, "y2": 95 }
+        }
+      ]
+    }
+  },
+  "components": {
+    "slideNumber": {
+      "x": 30.2,
+      "y": 28.9,
+      "w": 84,
+      "h": 26,
+      "a4Rect": { "x": 24, "y": 22, "w": 64, "h": 22 },
+      "fontFamily": "Onest",
+      "fontSizePx": 18,
+      "colors": {
+        "light": "#5C6470",
+        "glass": "#5C6470",
+        "slate": "#B7BCD3",
+        "dark": "#B8BEC9",
+        "brand": "#FFFFFF"
+      }
+    },
+    "runningHeader": {
+      "x": 493.3,
+      "y": 28.9,
+      "maxW": 1260,
+      "a4Rect": { "x": 300, "y": 22, "maxW": 770 },
+      "fontFamily": "Onest",
+      "fontSizePx": 18,
+      "lineHeight": 1.22,
+      "uppercase": true,
+      "nextPrefix": "NEXT: ",
+      "safeZone": { "id": "running-header", "x1": 485, "y1": 18, "x2": 1765, "y2": 80 },
+      "a4SafeZone": { "id": "running-header", "x1": 292, "y1": 14, "x2": 1080, "y2": 66 },
+      "colors": {
+        "light": { "primary": "#1D2023", "secondary": "#5C6470" },
+        "glass": { "primary": "#1D2023", "secondary": "#5C6470" },
+        "slate": { "primary": "#FFFFFF", "secondary": "#B7BCD3" },
+        "dark": { "primary": "#FFFFFF", "secondary": "#B8BEC9" },
+        "brand": { "primary": "#FFFFFF", "secondary": "rgba(255, 255, 255, 0.84)" }
+      }
+    },
+    "bottomNav": {
+      "x": 69.1,
+      "y": 1016.6,
+      "w": 1779.8,
+      "h": 40.3,
+      "a4Rect": { "x": 44, "y": 1624, "w": 1103, "h": 36 },
+      "fontFamily": "Onest",
+      "fontSizePx": 18,
+      "numFontSizePx": 20,
+      "arrowFontSizePx": 22,
+      "colors": {
+        "idle": "#525965",
+        "active": "#B80020",
+        "number": "#555A62",
+        "slateIdle": "#B7BCD3",
+        "slateActive": "#FF5C77",
+        "slateNumber": "#B7BCD3"
+      },
+      "safeZone": { "id": "az-bottom-nav", "x1": 52, "y1": 1004, "x2": 1868, "y2": 1080 },
+      "a4SafeZone": { "id": "az-bottom-nav", "x1": 36, "y1": 1612, "x2": 1155, "y2": 1684 }
+    }
+  },
+  "lint": {
+    "requireSvgPathsOnly": true,
+    "enforceSafeZones": true,
+    "coordTolerancePx": 2,
+    "emuTolerance": 1000,
+    "forbiddenSelectors": [".nova-corner-mark", "[data-fake-logo]"],
+    "fakeLogoTextRegex": "^\\s*(?:N\\s*O\\s*V\\s*A)\\s*$"
+  }
+}

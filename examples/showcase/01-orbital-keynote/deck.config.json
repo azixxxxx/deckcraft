@@ -1,0 +1,19 @@
+{
+  "title": "Helios Orbital: Photonic LEO Data Relays",
+  "slug": "01-orbital-keynote",
+  "pack": "spatial-dark-3d",
+  "format": "16x9",
+  "visualRegister": "showcase",
+  "readingMode": "present",
+  "autoFit": true,
+  "track": "fast",
+  "lang": "en",
+  "slides": [
+    "slides/01-cover.html",
+    "slides/02-bottleneck.html",
+    "slides/03-kpis.html",
+    "slides/04-trajectory.html",
+    "slides/05-architecture.html",
+    "slides/06-closing.html"
+  ]
+}

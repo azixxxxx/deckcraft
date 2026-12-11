@@ -1,0 +1,77 @@
+<section class="dc-slide" data-slide-kind="content" data-topology="table-editorial" data-density="structured" data-archetype="table-synthesis" data-scale="T3" data-section="Architecture & Link Budget" style="--dc-muted: #AEBACF;">
+  <header class="dc-header">
+    <h2 class="dc-title">1550 nm optical meshing outperforms Ka-band RF across capacity, latency, SWaP, and cost</h2>
+  </header>
+  <div class="dc-field dc-field--full">
+    <div data-span="7" style="display: flex; flex-direction: column; min-height: 0;">
+      <dc-table variant="editorial" data-stretch="rows" style="width: 100%; height: 100%;">
+        <script type="application/json">
+          {
+            "variant": "editorial",
+            "columns": [
+              { "key": "metric", "label": "Link Dimension", "width": "28%", "bold": true },
+              { "key": "rf", "label": "Conventional RF Ka-Band", "width": "34%" },
+              { "key": "helios", "label": "Helios 1550 nm Optical Mesh", "width": "38%" }
+            ],
+            "rows": [
+              {
+                "metric": "Peak Per-Link Rate",
+                "rf": "1.8 Gbps ground burst",
+                "helios": "**100 Gbps** continuous duplex (55x)"
+              },
+              {
+                "metric": "End-to-End Latency",
+                "rf": "420–540 ms store / GEO hop",
+                "helios": "**47 ms** real-time cross-link transit"
+              },
+              {
+                "metric": "Terminal Mass & Draw",
+                "rf": "16.8 kg / 145 W gimbal dish",
+                "helios": "**6.4 kg / 38 W** solid-state MEMS"
+              },
+              {
+                "metric": "Beamwidth & Security",
+                "rf": "1.2 deg cone; RF sidelobes",
+                "helios": "**14 urad** (0.0008 deg) LPI/LPD beam"
+              },
+              {
+                "metric": "Licensing & Fade",
+                "rf": "3–5 yr ITU filing; 14 dB rain fade",
+                "helios": "**Unlicensed** vacuum cross-link"
+              },
+              {
+                "metric": "2028 Unit Cost",
+                "rf": "$11.40 / TB amortized downlink",
+                "helios": "**$2.15 / TB** mesh transport (-81%)"
+              }
+            ]
+          }
+        </script>
+      </dc-table>
+    </div>
+    <div data-span="5" class="dc-hairline-stack" style="--dc-stack-gap: 18px;">
+      <div>
+        <div class="dc-eyebrow" style="font-family: var(--dc-font-mono); color: #7BB4FF;">LINK BUDGET MARGIN</div>
+        <h3 style="margin-top: 6px;">+3.4 dB at 3,200 km Range</h3>
+        <p style="margin-top: 8px;">A <strong>12 W EDFA amplifier</strong> and 135 mm telescope close 100 Gbps DP-QPSK cross-links with error-free <strong>BER < 1e-12</strong>.</p>
+      </div>
+      <div>
+        <div class="dc-eyebrow" style="font-family: var(--dc-font-mono); color: var(--dc-muted);">POINTING & TRACKING</div>
+        <h3 style="margin-top: 6px;">4 kHz Closed-Loop Steering</h3>
+        <p style="margin-top: 8px;">Coarse star-tracker acquisition hands off in <strong>0.8 s</strong> while fine piezo-MEMS mirrors hold <strong>0.9 urad</strong> RMS jitter under reaction-wheel loads.</p>
+      </div>
+      <div>
+        <div class="dc-eyebrow" style="font-family: var(--dc-font-mono); color: var(--dc-muted);">SPECTRUM & INTERCEPT</div>
+        <h3 style="margin-top: 6px;">Zero RF Jamming Footprint</h3>
+        <p style="margin-top: 8px;">Pencil-thin <strong>14 urad</strong> laser beams eliminate adjacent-satellite interference and bypass crowded <strong>Ka-band ITU coordination queues</strong>.</p>
+      </div>
+      <div>
+        <div class="dc-eyebrow" style="font-family: var(--dc-font-mono); color: var(--dc-muted);">GATEWAY DIVERSITY</div>
+        <h3 style="margin-top: 6px;">99.95% Optical SLA</h3>
+        <p style="margin-top: 8px;">Mesh routing steers traffic around regional cloud cells across <strong>8 arid optical ground stations</strong> backed by E-band RF failover.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="dc-footer" data-role="footnote">Source: Helios Orbital link budget rev 4.2 (1550 nm coherent DP-QPSK, 540 km shell) vs public Ka-band transponder benchmarks.</footer>
+  <aside data-notes>Contrast RF Ka-Band against Helios 1550 nm optical cross-links on the 7:5 grid, pairing the native comparison table with our +3.4 dB link budget, 4 kHz pointing, and gateway failover.</aside>
+</section>

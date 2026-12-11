@@ -1,0 +1,123 @@
+<section class="dc-slide" data-slide-kind="content" data-topology="table-editorial" data-archetype="table-synthesis" data-density="structured" data-scale="T3" data-section="Quorum Matrix">
+  <style>
+    .dc-table-el.is-editorial tr.is-focus td,
+    .dc-table-el.is-editorial tr.is-highlight td {
+      background: rgba(0, 229, 160, 0.09);
+    }
+    .dc-table-el.is-editorial tr.is-focus td:first-child,
+    .dc-table-el.is-editorial tr.is-highlight td:first-child,
+    .dc-table-el.is-editorial tr.is-focus td:last-child,
+    .dc-table-el.is-editorial tr.is-highlight td:last-child {
+      border-radius: 0px;
+    }
+    .dc-table-el.is-editorial td {
+      color: #B4C0D2;
+    }
+    .dc-slide[data-scale] .dc-table-el.is-editorial td strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .kb-rail-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+    .kb-rail-3-k {
+      font-family: var(--dc-font-mono);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dc-muted);
+    }
+    .kb-rail-3-v {
+      font-family: var(--dc-font-display);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--dc-fg);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .dc-slide[data-scale] .kb-rail-3-v strong {
+      color: var(--dc-accent);
+      font-weight: 700;
+    }
+  </style>
+  <header class="dc-header">
+    <div class="dc-eyebrow">04 // CONSENSUS QUORUM &amp; FAULT TOLERANCE</div>
+    <h2 class="dc-title">NVMe-oF witness quorums cut commit RTT by 72% vs 5-node geo-Raft while guaranteeing RPO=0</h2>
+  </header>
+  <div class="dc-field">
+    <div data-span="12" data-stretch="rows" style="display:flex; flex-direction:column; min-height:0;">
+      <dc-table variant="editorial" data-stretch="rows" style="width: 100%;">
+        <script type="application/json">
+          {
+            "variant": "editorial",
+            "columns": [
+              { "key": "mode", "label": "CONSENSUS MODE", "width": "20%", "bold": true },
+              { "key": "quorum", "label": "QUORUM & TOPOLOGY", "width": "22%" },
+              { "key": "tolerance", "label": "FAULT BUDGET", "width": "16%" },
+              { "key": "latency", "label": "MEDIAN / P99", "width": "16%" },
+              { "key": "fencing", "label": "FENCING & FAILOVER MECHANISM", "width": "26%" }
+            ],
+            "focusRows": [2],
+            "rows": [
+              {
+                "mode": "Classic Raft (3-Node)",
+                "quorum": "2 of 3 full replicas (1 AZ)",
+                "tolerance": "1 node failure",
+                "latency": "184 us / 360 us",
+                "fencing": "**Epoch lease timers** resolve leader election in 4.2 ms without disk reservations."
+              },
+              {
+                "mode": "Geo-Raft (5-Node)",
+                "quorum": "3 of 5 replicas (3 AZs)",
+                "tolerance": "2 nodes or 1 AZ",
+                "latency": "610 us / 1,140 us",
+                "fencing": "**Cross-zone majority** survives rack loss; tail gated by third replica WAN hop."
+              },
+              {
+                "mode": "Kestrel Witness (2D+1W)",
+                "quorum": "2 data + 1 NVMe-oF witness",
+                "tolerance": "1 AZ + 1 disk",
+                "latency": "168 us / 380 us",
+                "fencing": "**NVMe PR hardware keys** fence stale leaders in 1.8 ms with zero third-copy IOPS."
+              },
+              {
+                "mode": "Flexible Paxos (FPaxos)",
+                "quorum": "2-node P2 / 4-node P1",
+                "tolerance": "1 node (steady P2)",
+                "latency": "152 us / 330 us",
+                "fencing": "**Asymmetric quorum intersection** cuts steady-state write fanout while keeping P1 safety."
+              },
+              {
+                "mode": "Read-Lease Follower",
+                "quorum": "Local NVMe + leader lease",
+                "tolerance": "Zero stale reads",
+                "latency": "48 us / 110 us",
+                "fencing": "**PTP clock bound (<12 us)** serves linearizable reads locally without leader round-trip."
+              }
+            ]
+          }
+        </script>
+      </dc-table>
+    </div>
+    <div class="dc-rail-bottom">
+      <div class="kb-rail-3">
+        <div>
+          <div class="kb-rail-3-k">SPLIT-BRAIN PROTECTION</div>
+          <div class="kb-rail-3-v"><strong>NVMe PR Keys</strong> + Monotonic Epoch</div>
+        </div>
+        <div>
+          <div class="kb-rail-3-k">WITNESS FAILOVER P99</div>
+          <div class="kb-rail-3-v tabular"><strong>1.8 ms</strong> deterministic fencing</div>
+        </div>
+        <div>
+          <div class="kb-rail-3-k">RAW NVME FOOTPRINT</div>
+          <div class="kb-rail-3-v tabular"><strong>-33% capacity</strong> vs 3-copy Raft</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="dc-footer" data-role="footnote">Highlighted mode (2D+1W): recommended tier-0 production topology using Persistent Reservation fencing across shared NVMe-oF fabrics.</footer>
+  <aside data-notes>Kestrel Witness pairs two synchronous data replicas with a lightweight NVMe-oF reservation witness, capturing 168 us commit speed while cutting storage footprint by 33% compared to 3-replica Raft.</aside>
+</section>

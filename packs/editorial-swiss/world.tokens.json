@@ -1,0 +1,42 @@
+{
+  "id": "editorial-swiss",
+  "name": "Editorial Swiss Paper",
+  "visualRegister": "pitch",
+  "pptxPolicy": "strict-corporate",
+  "palette": {
+    "bg": "#F6F4EE",
+    "surface": "#FFFFFF",
+    "surfaceSolid": "#EDE9DF",
+    "fg": "#141413",
+    "muted": "#5C5B55",
+    "accent": "#D9381E",
+    "accent2": "#1D4ED8",
+    "border": "rgba(20, 20, 19, 0.14)"
+  },
+  "lighting": {
+    "keyAngle": "top-left soft daylight",
+    "rimColor": "warm gallery daylight",
+    "temperature": "5200K warm architectural",
+    "nb3PromptSuffix": "Architectural ceramic, matte travertine, brushed aluminum and subtle vermilion #D9381E detail, soft diffused daylight, clean editorial composition on pure white #FFFFFF seamless background with soft contact shadow, zero text."
+  },
+  "fonts": {
+    "display": "PT Serif",
+    "body": "Onest",
+    "mono": "PT Mono"
+  },
+  "gdiFonts": {
+    "PT Serif": {
+      "400": { "face": "PT Serif", "bold": false },
+      "700": { "face": "PT Serif", "bold": true }
+    },
+    "Onest": {
+      "400": { "face": "Onest", "bold": false },
+      "500": { "face": "Onest Medium", "bold": false },
+      "600": { "face": "Onest SemiBold", "bold": false },
+      "700": { "face": "Onest", "bold": true }
+    },
+    "PT Mono": {
+      "400": { "face": "PT Mono", "bold": false }
+    }
+  }
+}

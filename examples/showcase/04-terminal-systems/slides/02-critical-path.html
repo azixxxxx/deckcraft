@@ -1,0 +1,203 @@
+<section class="dc-slide" data-slide-kind="content" data-topology="scenario-compare" data-archetype="scenario-scale" data-density="editorial" data-scale="T4" data-section="Critical Path">
+  <style>
+    .kb-col-panel {
+      display: flex;
+      flex-direction: column;
+      border-top: 1px solid var(--dc-border);
+      padding-top: 16px;
+      min-height: 0;
+      min-width: 0;
+    }
+    .kb-col-panel.is-kestrel {
+      border-top-color: var(--dc-accent);
+    }
+    .kb-path-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--dc-border);
+    }
+    .kb-path-name {
+      font-family: var(--dc-font-display);
+      font-size: 26px;
+      font-weight: 500;
+      color: var(--dc-fg);
+    }
+    .kb-path-total {
+      font-family: var(--dc-font-mono);
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--dc-accent-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .kb-col-panel.is-kestrel .kb-path-total {
+      color: var(--dc-accent);
+    }
+    .kb-hop-list {
+      display: grid;
+      grid-template-rows: repeat(4, minmax(0, 1fr));
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+    .kb-hop-row {
+      display: grid;
+      grid-template-columns: 124px minmax(0, 1fr);
+      gap: 18px;
+      align-items: center;
+      border-bottom: 1px solid rgba(243, 241, 234, 0.08);
+      padding: 10px 0;
+      min-width: 0;
+    }
+    .kb-hop-row:last-child {
+      border-bottom: none;
+    }
+    .kb-hop-lat {
+      font-family: var(--dc-font-mono);
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--dc-accent-2);
+      font-variant-numeric: tabular-nums;
+    }
+    .kb-col-panel.is-kestrel .kb-hop-lat {
+      color: var(--dc-accent);
+    }
+    .kb-hop-copy {
+      color: #B4C0D2;
+      min-width: 0;
+    }
+    .dc-slide[data-scale] .kb-hop-copy strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .kb-hop-stage {
+      font-family: var(--dc-font-mono);
+      font-size: 18px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--dc-fg);
+      margin-bottom: 8px;
+    }
+    .kb-rail-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 32px;
+    }
+    .kb-rail-k {
+      font-family: var(--dc-font-mono);
+      font-size: 16px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--dc-muted);
+    }
+    .kb-rail-v {
+      font-family: var(--dc-font-display);
+      font-size: 24px;
+      font-weight: 500;
+      color: var(--dc-fg);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .dc-slide[data-scale] .kb-rail-v strong {
+      color: var(--dc-accent);
+      font-weight: 700;
+    }
+  </style>
+  <header class="dc-header">
+    <div class="dc-eyebrow">02 // CRITICAL PATH ARCHITECTURE</div>
+    <h2 class="dc-title">Bypassing VFS locks and epoll wakeups cuts the commit critical path by 90.9%</h2>
+  </header>
+  <div class="dc-field" style="row-gap: 12px;">
+    <div data-span="6" class="kb-col-panel">
+      <div class="kb-path-head">
+        <span class="kb-path-name">Legacy POSIX Socket Stack</span>
+        <span class="kb-path-total tabular">1,840 us</span>
+      </div>
+      <div class="kb-hop-list">
+        <div class="kb-hop-row">
+          <div class="kb-hop-lat tabular">210 us</div>
+          <div class="kb-hop-copy">
+            <div class="kb-hop-stage">01. SYSCALL + SK_BUFF COPY</div>
+            <p><strong>User-to-kernel buffer bounce</strong> copies Raft replication frames twice before NIC DMA ring submission.</p>
+          </div>
+        </div>
+        <div class="kb-hop-row">
+          <div class="kb-hop-lat tabular">390 us</div>
+          <div class="kb-hop-copy">
+            <div class="kb-hop-stage">02. EPOLL_WAIT + SCHEDULER</div>
+            <p><strong>Cross-core IRQ wakeups</strong> trigger thread context switches and L1/L2 cache line invalidation storms.</p>
+          </div>
+        </div>
+        <div class="kb-hop-row">
+          <div class="kb-hop-lat tabular">480 us</div>
+          <div class="kb-hop-copy">
+            <div class="kb-hop-stage">03. VFS MUTEX + PAGE CACHE</div>
+            <p><strong>Shared inode lock contention</strong> serializes concurrent WAL appends across kernel worker threads.</p>
+          </div>
+        </div>
+        <div class="kb-hop-row">
+          <div class="kb-hop-lat tabular">760 us</div>
+          <div class="kb-hop-copy">
+            <div class="kb-hop-stage">04. FDATASYNC + BLK-MQ QUEUE</div>
+            <p><strong>Block-layer bio splitting</strong> stalls commits behind journal barrier flushes, queue lock bouncing, and device sync waits.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div data-span="6" class="kb-col-panel is-kestrel">
+      <div class="kb-path-head">
+        <span class="kb-path-name">Kestrel io_uring + NVMe-oF</span>
+        <span class="kb-path-total tabular">168 us</span>
+      </div>
+      <div class="kb-hop-list">
+        <div class="kb-hop-row">
+          <div class="kb-hop-lat tabular">24 us</div>
+          <div class="kb-hop-copy">
+            <div class="kb-hop-stage">01. REGISTERED RING SQE</div>
+            <p><strong>Pre-pinned 2 MiB hugepages</strong> submit consensus frames straight from user space with zero copy.</p>
+          </div>
+        </div>
+        <div class="kb-hop-row">
+          <div class="kb-hop-lat tabular">18 us</div>
+          <div class="kb-hop-copy">
+            <div class="kb-hop-stage">02. SQPOLL PINNED CORES</div>
+            <p><strong>Thread-per-core busy polling</strong> removes hardware interrupts and scheduler wakeups from the path.</p>
+          </div>
+        </div>
+        <div class="kb-hop-row">
+          <div class="kb-hop-lat tabular">68 us</div>
+          <div class="kb-hop-copy">
+            <div class="kb-hop-stage">03. NVME-OF RDMA APPEND</div>
+            <p><strong>Offloaded fabric writes</strong> stream WAL segments straight into remote peer namespace DMA queues.</p>
+          </div>
+        </div>
+        <div class="kb-hop-row">
+          <div class="kb-hop-lat tabular">58 us</div>
+          <div class="kb-hop-copy">
+            <div class="kb-hop-stage">04. FUA CQE COMPLETION</div>
+            <p><strong>Direct NVMe completion ring</strong> seals durable quorum state without VFS locks, page cache copies, or kernel flushes.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="dc-rail-bottom">
+      <div class="kb-rail-metrics">
+        <div>
+          <div class="kb-rail-k">SYSCALLS / COMMIT</div>
+          <div class="kb-rail-v tabular">14 -> <strong>0.25 batched</strong></div>
+        </div>
+        <div>
+          <div class="kb-rail-k">CONTEXT SWITCHES / OP</div>
+          <div class="kb-rail-v tabular">6 -> <strong>0 zero-IRQ</strong></div>
+        </div>
+        <div>
+          <div class="kb-rail-k">CPU CYCLES / OP</div>
+          <div class="kb-rail-v tabular">42.6K -> <strong>5.1K (-88%)</strong></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="dc-footer" data-role="footnote">Benchmark harness: 5-node 100GbE cluster, 4x Gen5 NVMe namespaces per node, median 1 KB Raft commit path.</footer>
+  <aside data-notes>Each stage in the legacy POSIX path adds kernel transitions, scheduler wakeups, and shared VFS locks totaling 1,840 us. Kestrel collapses those four stages into registered io_uring hugepages and NVMe-oF RDMA completions in 168 us.</aside>
+</section>

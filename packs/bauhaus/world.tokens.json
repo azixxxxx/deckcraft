@@ -1,0 +1,47 @@
+{
+  "id": "bauhaus",
+  "name": "Bauhaus Dessau 1926 Constructivist",
+  "visualRegister": "pitch",
+  "pptxPolicy": "strict-corporate",
+  "palette": {
+    "bg": "#F4EFE6",
+    "surface": "#FAF7F0",
+    "surfaceSolid": "#EAE2D2",
+    "fg": "#121212",
+    "muted": "#4F4B44",
+    "accent": "#D62828",
+    "accent2": "#16498C",
+    "yellow": "#E5A910",
+    "border": "#121212"
+  },
+  "lighting": {
+    "keyAngle": "crisp architectural daylight",
+    "rimColor": "warm gallery paper",
+    "temperature": "5000K",
+    "nb3PromptSuffix": "Bauhaus Dessau 1926 constructivist geometry, matte primary red #D62828, ultramarine blue #16498C, warm ochre #E5A910, and deep ink black #121212 shapes on warm paper #F4EFE6 background, zero drop shadows, zero gradients, zero text."
+  },
+  "fonts": {
+    "display": "Unbounded",
+    "body": "Onest",
+    "mono": "PT Mono"
+  },
+  "gdiFonts": {
+    "Unbounded": {
+      "400": { "face": "Unbounded", "bold": false },
+      "500": { "face": "Unbounded Medium", "bold": false },
+      "600": { "face": "Unbounded Medium", "bold": false },
+      "700": { "face": "Unbounded", "bold": true },
+      "900": { "face": "Unbounded Black", "bold": true }
+    },
+    "Onest": {
+      "400": { "face": "Onest", "bold": false },
+      "500": { "face": "Onest Medium", "bold": false },
+      "600": { "face": "Onest SemiBold", "bold": false },
+      "700": { "face": "Onest", "bold": true }
+    },
+    "PT Mono": {
+      "400": { "face": "PT Mono", "bold": false },
+      "700": { "face": "PT Mono", "bold": true }
+    }
+  }
+}

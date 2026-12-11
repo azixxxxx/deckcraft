@@ -1,0 +1,38 @@
+{
+  "id": "liquid-glass",
+  "name": "Liquid Glass Luminous",
+  "visualRegister": "pitch",
+  "pptxPolicy": "visual-rich",
+  "palette": {
+    "bg": "#E7EDF8",
+    "surface": "rgba(255, 255, 255, 0.72)",
+    "surfaceSolid": "#F4F7FE",
+    "fg": "#151924",
+    "muted": "#525B70",
+    "accent": "#D60029",
+    "accent2": "#2563EB",
+    "border": "rgba(255, 255, 255, 0.92)"
+  },
+  "lighting": {
+    "keyAngle": "top-left studio",
+    "rimColor": "crystalline ice + ruby refraction",
+    "temperature": "5800K luminous studio",
+    "nb3PromptSuffix": "Luminous translucent frosted glass, optical acrylic refraction, subtle ruby red #D60029 and cobalt glass accents, soft clean white #FFFFFF background with subtle shadow, zero text, zero watermarks."
+  },
+  "fonts": {
+    "display": "Onest",
+    "body": "Onest",
+    "mono": "PT Mono"
+  },
+  "gdiFonts": {
+    "Onest": {
+      "400": { "face": "Onest", "bold": false },
+      "500": { "face": "Onest Medium", "bold": false },
+      "600": { "face": "Onest SemiBold", "bold": false },
+      "700": { "face": "Onest", "bold": true }
+    },
+    "PT Mono": {
+      "400": { "face": "PT Mono", "bold": false }
+    }
+  }
+}

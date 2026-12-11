@@ -1,0 +1,36 @@
+{
+  "id": "nova-brand",
+  "name": "Nova Systems Corporate Fixture",
+  "visualRegister": "boardroom",
+  "pptxPolicy": "strict-corporate",
+  "maxPptxSizeMb": 30,
+  "palette": {
+    "bg": "#F7F8FA",
+    "surface": "#FFFFFF",
+    "surfaceSolid": "#DADBE2",
+    "fg": "#1D2023",
+    "muted": "#5C6470",
+    "accent": "#E11D48",
+    "accent2": "#2563EB",
+    "slateBg": "#383B54",
+    "chartPalette": ["#7FA7E5", "#2563EB", "#E11D48", "#8B5CF6", "#059669"]
+  },
+  "fonts": {
+    "display": "Onest",
+    "body": "Onest",
+    "mono": "PT Mono"
+  },
+  "gdiFonts": {
+    "Onest": {
+      "400": { "face": "Onest", "bold": false },
+      "500": { "face": "Onest Medium", "bold": false },
+      "600": { "face": "Onest Medium", "bold": false },
+      "700": { "face": "Onest", "bold": true }
+    },
+    "PT Mono": {
+      "400": { "face": "PT Mono", "bold": false },
+      "700": { "face": "PT Mono", "bold": true }
+    }
+  },
+  "forbidBgBlipOnLight": true
+}

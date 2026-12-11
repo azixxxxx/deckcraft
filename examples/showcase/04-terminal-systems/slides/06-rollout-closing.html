@@ -1,0 +1,141 @@
+<section class="dc-slide" data-slide-kind="closing" data-closing-layout="board" data-topology="pillars-3" data-archetype="open-matrix" data-density="editorial" data-scale="T4" data-section="Production Rollout">
+  <style>
+    .kb-phase-col {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      border-top: 1px solid var(--dc-border);
+      padding-top: 20px;
+      min-width: 0;
+      min-height: 0;
+    }
+    .kb-phase-col.is-active {
+      border-top-color: var(--dc-accent);
+    }
+    .kb-phase-tag {
+      font-family: var(--dc-font-mono);
+      font-size: 16px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--dc-accent);
+    }
+    .kb-phase-title {
+      font-family: var(--dc-font-display);
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.18;
+      color: var(--dc-fg);
+    }
+    .kb-phase-metric {
+      font-family: var(--dc-font-display);
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.04;
+      color: var(--dc-fg);
+      font-variant-numeric: tabular-nums;
+      padding: 8px 0 14px;
+      border-bottom: 1px solid var(--dc-border);
+    }
+    .kb-phase-col.is-active .kb-phase-metric {
+      color: var(--dc-accent);
+    }
+    .kb-phase-copy {
+      color: #B4C0D2;
+    }
+    .dc-slide[data-scale] .kb-phase-copy strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+    .kb-phase-gate {
+      border-top: 1px solid rgba(243, 241, 234, 0.14);
+      padding-top: 14px;
+      margin-top: 6px;
+      font-family: var(--dc-font-mono);
+      font-size: 18px;
+      color: var(--dc-fg);
+    }
+    .dc-slide[data-scale] .kb-phase-gate strong {
+      color: var(--dc-accent);
+      font-weight: 700;
+    }
+    .kb-rail-verify {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+    }
+    .kb-verify-k {
+      font-family: var(--dc-font-mono);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dc-muted);
+    }
+    .kb-verify-v {
+      font-family: var(--dc-font-display);
+      font-size: 22px;
+      font-weight: 500;
+      color: var(--dc-fg);
+      margin-top: 4px;
+      font-variant-numeric: tabular-nums;
+    }
+    .dc-slide[data-scale] .kb-verify-v strong {
+      color: var(--dc-accent);
+      font-weight: 700;
+    }
+  </style>
+  <header class="dc-header">
+    <div class="dc-eyebrow">06 // PRODUCTION ROLLOUT &amp; VERIFICATION SUMMARY</div>
+    <h2 class="dc-title">Kestrel v2.4 clears 72-hour chaos verification and ships for tier-0 transactional ledgers</h2>
+  </header>
+  <div class="dc-field" style="row-gap: 18px;">
+    <div data-span="4" class="kb-phase-col">
+      <div class="kb-phase-tag">PHASE 01 // WEEKS 1-2</div>
+      <h3 class="kb-phase-title">Shadow Replay &amp; Telemetry</h3>
+      <div class="kb-phase-metric tabular">100%</div>
+      <p class="kb-phase-copy"><strong>Dual-write shadow ingestion</strong> mirrors live Raft logs onto Kestrel staging clusters to prove byte-for-byte state equivalence.</p>
+      <p class="kb-phase-copy"><strong>Automated latency gating</strong> enforces p99.9 &lt; 700 us across diurnal traffic bursts before production routing shifts.</p>
+      <p class="kb-phase-copy"><strong>Zero-impact mirror drain</strong> runs inline CRC32C verification across 64 MiB WAL checkpoints at full wire speed.</p>
+      <div class="kb-phase-gate">EXIT GATE: <strong>0 CRC32C MISMATCHES</strong></div>
+    </div>
+    <div data-span="4" class="kb-phase-col is-active">
+      <div class="kb-phase-tag">PHASE 02 // WEEKS 3-4</div>
+      <h3 class="kb-phase-title">Witness Quorum Cutover</h3>
+      <div class="kb-phase-metric tabular">1.8 ms</div>
+      <p class="kb-phase-copy"><strong>2D+1W NVMe-oF topology</strong> activates hardware persistent reservations for deterministic split-brain fencing in 1.8 ms.</p>
+      <p class="kb-phase-copy"><strong>Rolling shard migration</strong> drains legacy POSIX leaders online while maintaining strict RPO=0 across availability zones.</p>
+      <p class="kb-phase-copy"><strong>PTP clock-bound validation</strong> keeps follower read leases bounded within &plusmn;12 us under asymmetric link load.</p>
+      <div class="kb-phase-gate">EXIT GATE: <strong>RPO=0 FAILOVER VERIFIED</strong></div>
+    </div>
+    <div data-span="4" class="kb-phase-col">
+      <div class="kb-phase-tag">PHASE 03 // WEEKS 5-6</div>
+      <h3 class="kb-phase-title">Fleet ZNS Enforcement</h3>
+      <div class="kb-phase-metric tabular">1.14x</div>
+      <p class="kb-phase-copy"><strong>64 MiB ZNS WAL pacing</strong> locks write amplification at 1.14x and trims cluster raw SSD footprint by 33% fleet-wide.</p>
+      <p class="kb-phase-copy"><strong>Continuous chaos injection</strong> executes nightly link partitions, kernel stalls, and asymmetric disk drops automatically.</p>
+      <p class="kb-phase-copy"><strong>Telemetry SLO lock-in</strong> alerts immediately if p99.9 tail dispersion exceeds 1.8x across any shard group.</p>
+      <div class="kb-phase-gate">EXIT GATE: <strong>99.999% AVAILABILITY</strong></div>
+    </div>
+    <div class="dc-rail-bottom">
+      <div class="kb-rail-verify">
+        <div>
+          <div class="kb-verify-k">CHAOS SUITE (72H)</div>
+          <div class="kb-verify-v tabular"><strong>14,400</strong> faults / 0 loss</div>
+        </div>
+        <div>
+          <div class="kb-verify-k">LINEARIZABILITY</div>
+          <div class="kb-verify-v tabular"><strong>100%</strong> strict pass</div>
+        </div>
+        <div>
+          <div class="kb-verify-k">TARGET RELEASE</div>
+          <div class="kb-verify-v"><strong>v2.4-rc3</strong> production</div>
+        </div>
+        <div>
+          <div class="kb-verify-k">OWNER / SIGN-OFF</div>
+          <div class="kb-verify-v">Core Storage SRE</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <footer class="dc-footer" data-role="footnote">Verification suite: 72-hour automated power-loss, packet-reorder, clock-skew (&plusmn;50 ms), and NVMe fabric link-flap matrix.</footer>
+  <aside data-notes>Our six-week rollout phases Kestrel v2.4 from shadow replay to NVMe-oF witness cutover and fleet ZNS enforcement, backed by 14,400 injected chaos faults with zero data loss.</aside>
+</section>

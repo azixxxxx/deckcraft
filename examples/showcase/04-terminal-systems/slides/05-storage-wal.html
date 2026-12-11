@@ -1,0 +1,138 @@
+<section class="dc-slide" data-slide-kind="content" data-topology="kpi-chart" data-archetype="monument-kpi" data-density="editorial" data-scale="T4" data-section="WAL & Compaction">
+  <style>
+    .kb-kpi-belt {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 28px;
+      border-top: 1px solid var(--dc-border);
+      border-bottom: 1px solid var(--dc-border);
+      padding: 16px 0;
+    }
+    .kb-kpi-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .kb-kpi-cell + .kb-kpi-cell {
+      border-left: 1px solid var(--dc-border);
+      padding-left: 24px;
+    }
+    .kb-kpi-big {
+      font-family: var(--dc-font-display);
+      font-size: 46px;
+      font-weight: 700;
+      line-height: 1.04;
+      color: var(--dc-fg);
+      font-variant-numeric: tabular-nums;
+    }
+    .kb-kpi-cell.is-accent .kb-kpi-big {
+      color: var(--dc-accent);
+    }
+    .kb-kpi-name {
+      font-family: var(--dc-font-mono);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dc-fg);
+    }
+    .kb-kpi-sub {
+      font-size: 18px;
+      line-height: 1.3;
+      color: var(--dc-muted);
+    }
+    .kb-mech-row {
+      border-top: 1px solid var(--dc-border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      min-width: 0;
+    }
+    .kb-mech-head {
+      font-family: var(--dc-font-mono);
+      font-size: 18px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--dc-accent);
+    }
+    .kb-mech-body {
+      color: #B4C0D2;
+    }
+    .dc-slide[data-scale] .kb-mech-body strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+  </style>
+  <header class="dc-header">
+    <div class="dc-eyebrow">05 // STORAGE ENGINE COMPACTION &amp; WAL METRICS</div>
+    <h2 class="dc-title">ZNS-aligned 64 MiB WAL segments hold write amplification at 1.14x with zero compaction stalls</h2>
+  </header>
+  <div class="dc-field dc-field--auto-fill">
+    <div data-span="12" class="kb-kpi-belt">
+      <div class="kb-kpi-cell is-accent">
+        <div class="kb-kpi-big tabular">1.14x</div>
+        <div class="kb-kpi-name">WRITE AMPLIFICATION</div>
+        <div class="kb-kpi-sub">Down from 3.80x leveled LSM</div>
+      </div>
+      <div class="kb-kpi-cell">
+        <div class="kb-kpi-big tabular">0.00 ms</div>
+        <div class="kb-kpi-name">FOREGROUND STALL</div>
+        <div class="kb-kpi-sub">Token-bucket I/O scheduler</div>
+      </div>
+      <div class="kb-kpi-cell">
+        <div class="kb-kpi-big tabular">64 MiB</div>
+        <div class="kb-kpi-name">WAL SEGMENT SIZE</div>
+        <div class="kb-kpi-sub">1:1 aligned to NVMe ZNS zones</div>
+      </div>
+      <div class="kb-kpi-cell">
+        <div class="kb-kpi-big tabular">4.2 GB/s</div>
+        <div class="kb-kpi-name">CRC32C VERIFY RATE</div>
+        <div class="kb-kpi-sub">SIMD hardware checksum per core</div>
+      </div>
+    </div>
+    <div data-span="7" data-stretch="chart" style="display:flex; flex-direction:column; min-height:0;">
+      <dc-chart data-stretch="chart" style="width: 100%; height: 100%;">
+        <script type="application/json">
+          {
+            "type": "bar-horizontal",
+            "title": "Foreground p99 Latency During Active Compaction (us)",
+            "unit": "us",
+            "format": "int",
+            "barColor": "#475569",
+            "ruLocale": false,
+            "categories": [
+              "Leveled LSM (Default)",
+              "Size-Tiered Compaction",
+              "Unpaced Log-Structured",
+              "Kestrel ZNS-Paced WAL"
+            ],
+            "series": [
+              {
+                "name": "p99 Latency (us)",
+                "values": [4820, 2940, 1180, 410],
+                "highlightIndices": [3]
+              }
+            ]
+          }
+        </script>
+      </dc-chart>
+    </div>
+    <div data-span="5" class="dc-track-stack">
+      <div class="kb-mech-row">
+        <div class="kb-mech-head">01 // ZNS ZONE ALIGNMENT</div>
+        <p class="kb-mech-body"><strong>64 MiB WAL segments</strong> map 1:1 to physical NVMe erase zones, cutting SSD over-provisioning to <strong>7%</strong> with zero FTL garbage collection stalls.</p>
+      </div>
+      <div class="kb-mech-row">
+        <div class="kb-mech-head">02 // TOKEN-BUCKET PACING</div>
+        <p class="kb-mech-body"><strong>Background compaction caps at 25%</strong> write bandwidth, reserving <strong>75% NVMe queue depth</strong> strictly for foreground Raft commits.</p>
+      </div>
+      <div class="kb-mech-row">
+        <div class="kb-mech-head">03 // LOCK-FREE EPOCH RECLAIM</div>
+        <p class="kb-mech-body"><strong>Immutable segment descriptors</strong> recycle sealed logs immediately after quorum checkpointing with <strong>zero global read barriers</strong>.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="dc-footer" data-role="footnote">Measured under continuous 800K ops/s mixed ingest with 40% key overwrite skew across 4 Gen5 NVMe namespaces.</footer>
+  <aside data-notes>Traditional LSM trees amplify writes by 3.8x and trigger multi-millisecond compaction stalls. Kestrel aligns 64 MiB WAL segments to NVMe ZNS zones and paces compaction with a 25% bandwidth ceiling, holding foreground p99 at 410 us.</aside>
+</section>

@@ -1,0 +1,15 @@
+{
+  "logos": {
+    "helix": {
+      "label": "Helix Cloud",
+      "light": "library/logos/helix.svg",
+      "dark": "library/logos/helix.svg"
+    },
+    "orbit": {
+      "label": "Orbit Systems",
+      "light": "library/logos/orbit-white.png",
+      "invertOnLight": true,
+      "dark": "library/logos/orbit-white.png"
+    }
+  }
+}

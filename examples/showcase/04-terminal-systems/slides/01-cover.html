@@ -1,0 +1,123 @@
+<section class="dc-slide" data-slide-kind="cover" data-topology="cover" data-archetype="hero-object" data-density="sculptural" data-scale="T5">
+  <style>
+    .kb-term-box {
+      border: 1px solid var(--dc-border);
+      background: #0B0D12;
+      border-radius: 0px;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      min-width: 0;
+    }
+    .kb-term-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-bottom: 1px solid var(--dc-border);
+      font-family: var(--dc-font-mono);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dc-muted);
+    }
+    .kb-term-bar strong {
+      color: var(--dc-accent);
+      font-weight: 700;
+    }
+    .kb-term-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 18px;
+      border-top: 1px solid var(--dc-border);
+      font-family: var(--dc-font-mono);
+      font-size: 16px;
+      color: var(--dc-muted);
+    }
+    .kb-cover-left {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 28px;
+      min-height: 0;
+      min-width: 0;
+    }
+    .kb-cover-head {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+      padding-top: 8px;
+    }
+    .kb-cover-tag {
+      display: inline-block;
+      align-self: flex-start;
+      padding: 8px 14px;
+      border: 1px solid var(--dc-accent);
+      background: rgba(0, 229, 160, 0.08);
+      font-family: var(--dc-font-mono);
+      font-size: 16px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dc-accent);
+      border-radius: 0px;
+    }
+    .kb-cover-kpis {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+      border-top: 1px solid var(--dc-border);
+      padding-top: 22px;
+    }
+    .kb-cover-kpi-val {
+      font-family: var(--dc-font-display);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--dc-accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .kb-cover-kpi-lbl {
+      margin-top: 8px;
+      font-size: 18px;
+      line-height: 1.3;
+      color: var(--dc-muted);
+    }
+  </style>
+  <div class="dc-field dc-field--full">
+    <div data-span="7" class="kb-cover-left">
+      <div class="dc-eyebrow">SYS.ENG // KEYNOTE 01 · KERNEL-BYPASS STORAGE</div>
+      <div class="kb-cover-head">
+        <div class="kb-cover-tag">ENGINE v2.4 // IO_URING + NVME-OF</div>
+        <h1 class="dc-hero-title">Kestrel DB</h1>
+        <p class="dc-lead">Zero-copy distributed consensus engine built on thread-per-core submission rings for deterministic sub-millisecond tail latency.</p>
+      </div>
+      <div class="kb-cover-kpis">
+        <div>
+          <div class="kb-cover-kpi-val tabular">168 us</div>
+          <div class="kb-cover-kpi-lbl">Median commit (-90.9% vs POSIX)</div>
+        </div>
+        <div>
+          <div class="kb-cover-kpi-val tabular">380 us</div>
+          <div class="kb-cover-kpi-lbl">p99 write at 1.00M ops/s load</div>
+        </div>
+        <div>
+          <div class="kb-cover-kpi-val tabular">640 us</div>
+          <div class="kb-cover-kpi-lbl">Deterministic p99.9 tail ceiling</div>
+        </div>
+      </div>
+    </div>
+    <div data-span="5" class="kb-term-box">
+      <div class="kb-term-bar">
+        <span>// NODE_CORE :: RINGBUF_0</span>
+        <strong>ONLINE</strong>
+      </div>
+      <fx-ascii mode="3d" preset="icosa-core" charset="tech" cell="18" style="flex: 1 1 auto; min-height: 0; width: 100%;"></fx-ascii>
+      <div class="kb-term-foot">
+        <span>TOPOLOGY: 5-NODE RDMA</span>
+        <span>QUORUM: 2D+1W</span>
+      </div>
+    </div>
+  </div>
+  <aside data-notes>Welcome to the Kestrel DB systems architecture keynote. We cover how moving Raft and Paxos commit paths onto io_uring and NVMe-oF achieves 168 us median latency and a 640 us p99.9 ceiling at over 1M ops/s.</aside>
+</section>

@@ -1,0 +1,53 @@
+<section class="dc-slide is-light" data-slide-kind="content" data-archetype="canvas-data-split" data-topology="chart-split" data-density="editorial" data-scale="T3" data-section="02 · Revenue Benchmark">
+  <header class="dc-header dc-header--ruled">
+    <h2 class="dc-title">Germany and Northern Italy generate EUR 131–138k/MW-yr as contracted floors stabilize spreads</h2>
+    <p class="dc-lead">Steady-state annual gross margin stack across five target European hubs (2028E benchmark, kEUR/MW-yr).</p>
+  </header>
+
+  <div class="dc-field dc-field--full">
+    <div data-span="8" data-stretch="chart" style="display: flex; flex-direction: column; min-height: 0;">
+      <dc-chart data-stretch="chart" style="width: 100%; height: 100%;">
+        <script type="application/json">
+          {
+            "type": "stacked-bar",
+            "title": "Steady-State Annual Gross Margin by Hub (2028E)",
+            "unit": "kEUR/MW",
+            "ruLocale": false,
+            "categories": ["DE-LU", "IT-NORD", "ES-PT", "FR-BE", "SE3-NO1"],
+            "series": [
+              { "name": "Contracted Floor", "color": "#9CA3AF", "values": [48, 68, 38, 36, 22] },
+              { "name": "Nodal Arbitrage", "color": "#1D4ED8", "values": [52, 38, 52, 38, 42] },
+              { "name": "Ancillary Reserve", "color": "#D9381E", "values": [38, 25, 29, 40, 44] }
+            ]
+          }
+        </script>
+      </dc-chart>
+    </div>
+
+    <div data-span="4" class="dc-guide-v dc-track-stack">
+      <div style="background: var(--dc-surface-solid); padding: 20px 24px; display: flex; flex-direction: column; gap: 6px; justify-content: center;">
+        <div style="font-family: var(--dc-font-mono); font-size: 18px; color: var(--dc-accent); letter-spacing: 0.05em;">BENCHMARK SPREAD LEADER</div>
+        <div style="font-family: var(--dc-font-display); font-size: 44px; line-height: 1.02; font-weight: 700; color: var(--dc-fg);" class="tabular">EUR 138k</div>
+        <p>Germany (DE-LU) gross margin per MW-yr outperforms Nordics by <strong>+28%</strong> via deep solar-to-evening intraday ramps and 52% contracted tolling.</p>
+      </div>
+
+      <div style="border-top: 1px solid var(--dc-border); padding-top: 16px; display: flex; flex-direction: column; gap: 6px;">
+        <div style="font-family: var(--dc-font-mono); font-size: 18px; color: var(--dc-muted); letter-spacing: 0.05em;">CONTRACTED FLOOR ANCHOR</div>
+        <div style="font-family: var(--dc-font-display); font-size: 32px; line-height: 1.08; font-weight: 700; color: var(--dc-fg);" class="tabular">EUR 68k / 52%</div>
+        <p>Northern Italy locks sovereign MACSE capacity revenue for 15 years, insulating debt service and keeping <strong>ancillary share at 19%</strong>.</p>
+      </div>
+
+      <div style="border-top: 1px solid var(--dc-border); padding-top: 16px; display: flex; flex-direction: column; gap: 6px;">
+        <div style="font-family: var(--dc-font-mono); font-size: 18px; color: var(--dc-muted); letter-spacing: 0.05em;">RESERVE SATURATION BETA</div>
+        <div style="font-family: var(--dc-font-display); font-size: 32px; line-height: 1.08; font-weight: 700; color: var(--dc-fg);" class="tabular">41% Ancillary</div>
+        <p>Nordics (SE3-NO1) rely on fast-frequency pools for <strong>41% of cash flow</strong> because abundant hydro flexibility compresses daily arbitrage spreads below EUR 45/MWh.</p>
+      </div>
+    </div>
+  </div>
+
+  <footer class="dc-footer dc-footer--ruled" data-role="footnote">
+    <span>Source: Meridian Grid Partners 2026–2032 Dispatch Model; ENTSO-E intraday curves; TSO capacity auction schedules.</span>
+    <span>03 / REVENUE BENCHMARK</span>
+  </footer>
+  <aside data-notes>Contrast Germany and Northern Italy's resilience against Nordics and FR-BE: contracted capacity plus intraday arbitrage drives over 72% of revenue in our priority hubs.</aside>
+</section>

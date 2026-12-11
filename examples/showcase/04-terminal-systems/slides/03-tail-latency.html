@@ -1,0 +1,91 @@
+<section class="dc-slide" data-slide-kind="content" data-topology="chart-split" data-archetype="canvas-data-split" data-density="editorial" data-scale="T4" data-section="Tail Latency">
+  <style>
+    .kb-insight-cell {
+      border-top: 1px solid var(--dc-border);
+      padding-top: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 0;
+    }
+    .kb-insight-num {
+      font-family: var(--dc-font-display);
+      font-size: 40px;
+      font-weight: 700;
+      line-height: 1.05;
+      color: var(--dc-accent);
+      font-variant-numeric: tabular-nums;
+    }
+    .kb-insight-label {
+      font-family: var(--dc-font-mono);
+      font-size: 16px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--dc-fg);
+    }
+    .kb-insight-body {
+      color: #B4C0D2;
+    }
+    .dc-slide[data-scale] .kb-insight-body strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+  </style>
+  <header class="dc-header">
+    <div class="dc-eyebrow">03 // THROUGHPUT &amp; TAIL-LATENCY CURVES</div>
+    <h2 class="dc-title">Kestrel sustains 1.25M ops/s below 460 us p99 while socket stacks hit queueing collapse</h2>
+  </header>
+  <div class="dc-field dc-field--full">
+    <div data-span="8" data-stretch="chart" style="display:flex; flex-direction:column; min-height:0;">
+      <dc-chart data-stretch="chart" style="width: 100%; height: 100%;">
+        <script type="application/json">
+          {
+            "type": "line",
+            "title": "p99 Write Tail Latency Across Offered Throughput (us)",
+            "unit": "us",
+            "format": "int",
+            "ruLocale": false,
+            "categories": ["100K", "250K", "500K", "750K", "1.00M", "1.25M"],
+            "series": [
+              {
+                "name": "Kestrel (io_uring + NVMe-oF)",
+                "color": "#00E5A0",
+                "values": [190, 220, 265, 315, 380, 455],
+                "highlightIndices": [4, 5]
+              },
+              {
+                "name": "Kernel epoll + Batch fsync",
+                "color": "#FFB020",
+                "values": [1120, 1460, 2150, 3120, 4180, 5180]
+              },
+              {
+                "name": "User-Space TCP + Direct NVMe",
+                "color": "#94A3B8",
+                "values": [540, 690, 960, 1480, 2210, 2940]
+              }
+            ]
+          }
+        </script>
+      </dc-chart>
+    </div>
+    <div data-span="4" class="dc-track-stack">
+      <div class="kb-insight-cell">
+        <div class="kb-insight-num tabular">380 us</div>
+        <div class="kb-insight-label">P99 LATENCY AT 1.00M OPS/S</div>
+        <p class="kb-insight-body"><strong>5.8x lower tail latency</strong> than user-space TCP (2,210 us) because lock-free queues stay linear beyond 60% NIC load.</p>
+      </div>
+      <div class="kb-insight-cell">
+        <div class="kb-insight-num tabular">1.25M</div>
+        <div class="kb-insight-label">SUSTAINED OPS/S @ 455 US P99</div>
+        <p class="kb-insight-body"><strong>18.4 GB/s RDMA replication</strong> runs end to end with zero heap allocations or cross-core mutex handoffs.</p>
+      </div>
+      <div class="kb-insight-cell">
+        <div class="kb-insight-num tabular">1.68x</div>
+        <div class="kb-insight-label">P99.9 / P99 DISPERSION RATIO</div>
+        <p class="kb-insight-body"><strong>640 us p99.9 ceiling</strong> preserves tight latency determinism across bursts while kernel epoll tails diverge past 5.1 ms under saturation.</p>
+      </div>
+    </div>
+  </div>
+  <footer class="dc-footer" data-role="footnote">Workload: 75% Raft writes / 25% linearizable reads, 64 B to 4 KB mixed payloads, 5-node NVMe-oF cluster.</footer>
+  <aside data-notes>Notice how kernel epoll and user-space TCP bend sharply past 500K ops/s due to syscall queueing and TCP stack overhead. Kestrel remains flat under 460 us up to 1.25M ops/s.</aside>
+</section>

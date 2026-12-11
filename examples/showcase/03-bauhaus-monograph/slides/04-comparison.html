@@ -1,0 +1,183 @@
+<section class="dc-slide bh-slide" data-slide-kind="content" data-topology="table-editorial" data-density="structured" data-scale="T3" data-archetype="table-synthesis" data-section="03 · Fabrication vs Site">
+  <style>
+    .bh-slide {
+      --dc-accent: #E11D48;
+      --dc-accent-2: #1D4ED8;
+      --dc-yellow: #FACC15;
+      --dc-chart-base: #1D4ED8;
+      --dc-radius: 0px;
+      --dc-guide: rgba(18, 18, 18, 0.24);
+    }
+    .bh-slide, .bh-slide * {
+      border-radius: 0px !important;
+    }
+    .bh-kicker-text {
+      font-family: var(--dc-font-mono);
+      font-size: var(--dc-label-size, 18px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #1D4ED8;
+    }
+    .bh-kicker-muted {
+      font-family: var(--dc-font-mono);
+      font-size: var(--dc-label-size, 18px);
+      font-weight: 400;
+      color: #4F4B44;
+    }
+    .bh-slide[data-scale] .dc-table-el th,
+    .bh-slide[data-scale] .dc-table-el.is-editorial th {
+      font-size: var(--dc-label-size, 18px);
+      color: #4F4B44;
+      padding: 10px 12px;
+    }
+    .bh-slide[data-scale] .dc-table-el td,
+    .bh-slide[data-scale] .dc-table-el.is-editorial td {
+      font-size: var(--dc-body-size, 22px);
+      line-height: 1.3;
+      padding: 12px;
+    }
+    .bh-comp-stack {
+      display: grid;
+      grid-template-rows: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 14px;
+      height: 100%;
+      min-height: 0;
+    }
+    .bh-comp-card {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      gap: 12px;
+      min-height: 0;
+    }
+    .bh-comp-card--red {
+      background: #E11D48;
+      color: #FFFFFF;
+    }
+    .bh-comp-card--ink {
+      background: #121212;
+      color: #FAF7F0;
+    }
+    .bh-plane-lbl {
+      font-family: var(--dc-font-mono);
+      font-size: var(--dc-label-size, 18px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .bh-comp-kpi {
+      font-family: var(--dc-font-display);
+      font-size: 58px;
+      line-height: 1.0;
+      font-weight: 700;
+    }
+    .bh-comp-meta {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.34);
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      font-family: var(--dc-font-mono);
+      font-size: var(--dc-label-size, 18px);
+    }
+    .bh-comp-meta--ink {
+      border-top-color: rgba(250, 247, 240, 0.28);
+    }
+  </style>
+
+  <header class="dc-header dc-header--ruled">
+    <div>
+      <span class="bh-kicker-text" style="color: #1D4ED8;">03 · FACTORY VS SITE ASSEMBLY</span>
+      <span class="bh-kicker-muted"> // K-Frame 720 Industrial Production vs Wet Construction</span>
+    </div>
+    <h2 class="dc-title">Shifting 78% of labor indoors compresses crane erection to 12 weeks with ±1.5 mm precision</h2>
+  </header>
+
+  <div class="dc-field dc-field--full">
+    <div data-span="8" data-stretch="rows" style="display:flex; flex-direction:column; min-height:0;">
+      <dc-table variant="editorial" data-stretch="rows" style="width: 100%;">
+        <script type="application/json">
+          {
+            "variant": "editorial",
+            "columns": [
+              { "key": "dimension", "label": "Dimension", "width": "20%", "bold": true },
+              { "key": "factory", "label": "Kinetika Factory + Dry Site", "width": "32%" },
+              { "key": "concrete", "label": "Cast-in-Place Concrete", "width": "30%" },
+              { "key": "delta", "label": "Verified Delta", "width": "18%" }
+            ],
+            "focusRows": [4],
+            "rows": [
+              {
+                "dimension": "Critical Path",
+                "factory": "**9.5 mo** total (3.0 mo parallel frame)",
+                "concrete": "18.0 mo sequential formwork & curing",
+                "delta": "**-47%** schedule"
+              },
+              {
+                "dimension": "Tolerance",
+                "factory": "**±1.5 mm** 5-axis CNC laser jigging",
+                "concrete": "±15–20 mm poured slab variance",
+                "delta": "**10x** precision"
+              },
+              {
+                "dimension": "Peak Site Crew",
+                "factory": "**14 technicians** (1 crane + riggers)",
+                "concrete": "58 trade workers across 7 crews",
+                "delta": "**-76%** site labor"
+              },
+              {
+                "dimension": "Urban Logistics",
+                "factory": "**18 flatbed** sequenced hauls/floor",
+                "concrete": "38 mixer & rebar hauls; 78 dBA",
+                "delta": "**-52%** deliveries"
+              },
+              {
+                "dimension": "Weather Exposure",
+                "factory": "**0 lost days** in conditioned hall",
+                "concrete": "18–26 frost & rain curing delays",
+                "delta": "**100%** predictable"
+              },
+              {
+                "dimension": "Dead Load",
+                "factory": "**390 kg/m2** 5-ply CLT & glulam",
+                "concrete": "1,180 kg/m2 cast concrete slab",
+                "delta": "**-67%** mass"
+              }
+            ]
+          }
+        </script>
+      </dc-table>
+    </div>
+
+    <div data-span="4" class="bh-comp-stack">
+      <div class="bh-comp-card bh-comp-card--red">
+        <div class="bh-plane-lbl">OFF-SITE VALUE SHARE</div>
+        <div class="bh-comp-kpi tabular">78%</div>
+        <p>Automated 5-axis CNC lines pre-install acoustic mats, <strong>triple-glazed windows</strong>, and vertical MEP risers inside a conditioned indoor hall with laser quality checks.</p>
+        <div class="bh-comp-meta">
+          <div><strong>±1.5 mm</strong> CNC fit</div>
+          <div><strong>&lt; 2%</strong> offcut waste</div>
+        </div>
+      </div>
+
+      <div class="bh-comp-card bh-comp-card--ink">
+        <div class="bh-plane-lbl" style="color: #FACC15;">DRY CRANE TOP-OUT</div>
+        <div class="bh-comp-kpi tabular" style="color: #FACC15;">12 wks</div>
+        <p>Sequenced flatbed deliveries hoist <strong>8 modules per shift</strong> directly onto dry dowelled steel connectors, eliminating perimeter scaffolding, street closures, and wet winter curing delays on tight infill parcels.</p>
+        <div class="bh-comp-meta bh-comp-meta--ink">
+          <div><strong>1</strong> tower crane</div>
+          <div><strong>14</strong> peak site crew</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="dc-footer" data-role="footnote">
+    <span>Kinetika Lab Industrial Engineering · 2026</span>
+    <span>Measured across 6-storey 4,800 m2 urban residential infill builds in European metro corridors.</span>
+  </footer>
+
+  <aside data-notes>Walk through all six factory-vs-site metrics, emphasizing zero weather delays and 76% smaller on-site crews.</aside>
+</section>

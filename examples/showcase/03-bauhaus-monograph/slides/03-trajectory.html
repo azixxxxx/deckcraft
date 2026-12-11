@@ -1,0 +1,130 @@
+<section class="dc-slide bh-slide" data-slide-kind="content" data-topology="chart-split" data-density="editorial" data-scale="T3" data-archetype="canvas-data-split" data-section="02 · Trajectory">
+  <style>
+    .bh-slide {
+      --dc-accent: #E11D48;
+      --dc-accent-2: #1D4ED8;
+      --dc-yellow: #FACC15;
+      --dc-chart-base: #1D4ED8;
+      --dc-radius: 0px;
+      --dc-guide: rgba(18, 18, 18, 0.24);
+    }
+    .bh-slide, .bh-slide * {
+      border-radius: 0px !important;
+    }
+    .bh-kicker-text {
+      font-family: var(--dc-font-mono);
+      font-size: var(--dc-label-size, 18px);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #E11D48;
+    }
+    .bh-kicker-muted {
+      font-family: var(--dc-font-mono);
+      font-size: var(--dc-label-size, 18px);
+      font-weight: 400;
+      color: #4F4B44;
+    }
+    .bh-traj-rail {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
+      align-items: start;
+    }
+    .bh-traj-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .bh-traj-sq {
+      width: 18px;
+      height: 18px;
+      margin-top: 5px;
+      flex: 0 0 auto;
+    }
+    .bh-traj-title {
+      font-family: var(--dc-font-display);
+      font-size: var(--dc-label-size, 18px);
+      font-weight: 600;
+      color: #121212;
+      margin-bottom: 4px;
+    }
+  </style>
+
+  <header class="dc-header dc-header--ruled">
+    <div>
+      <span class="bh-kicker-text" style="color: #E11D48;">02 · PERFORMANCE TRAJECTORY</span>
+      <span class="bh-kicker-muted"> // 2023–2028 Carbon &amp; Schedule Compression</span>
+    </div>
+    <h2 class="dc-title">Iterative K-Frame industrialization cuts carbon to 148 kgCO2e/m2 and delivery to 9.5 months</h2>
+  </header>
+
+  <div class="dc-field">
+    <div data-span="6" data-stretch="chart" style="display:flex; flex-direction:column; min-height:0;">
+      <dc-chart data-stretch="chart" style="width: 100%; height: 100%;">
+        <script type="application/json">
+          {
+            "type": "bar-horizontal",
+            "title": "Upfront Embodied Carbon (A1-A5), kgCO2e/m2",
+            "unit": "kgCO2e/m2",
+            "ruLocale": false,
+            "categories": ["Concrete Code", "2023 Pilot", "2024 Gen-1", "2025 Gen-2", "2026 K-Frame", "2028 Target"],
+            "series": [
+              { "name": "Embodied Carbon", "values": [410, 235, 198, 172, 148, 115], "highlightIndices": [4] }
+            ]
+          }
+        </script>
+      </dc-chart>
+    </div>
+
+    <div data-span="6" data-stretch="chart" style="display:flex; flex-direction:column; min-height:0;">
+      <dc-chart data-stretch="chart" style="width: 100%; height: 100%;">
+        <script type="application/json">
+          {
+            "type": "bar",
+            "title": "Total Delivery Cycle by System, Months",
+            "unit": "mo",
+            "ruLocale": false,
+            "categories": ["Concrete", "2023 Pilot", "2024 Gen-1", "2025 Gen-2", "2026 Frame", "2028 Target"],
+            "series": [
+              { "name": "Total Months", "values": [18.0, 14.5, 12.5, 10.8, 9.5, 8.2], "highlightIndices": [4] }
+            ]
+          }
+        </script>
+      </dc-chart>
+    </div>
+
+    <div class="dc-rail-bottom bh-traj-rail">
+      <div class="bh-traj-item">
+        <div class="bh-traj-sq" style="background: #E11D48;"></div>
+        <div>
+          <div class="bh-traj-title">-64% Upfront Frame Carbon</div>
+          <p>Ribbed cassette geometry and bio-based adhesives cut embodied emissions to <strong>148 kgCO2e/m2</strong> versus 410 concrete.</p>
+        </div>
+      </div>
+
+      <div class="bh-traj-item dc-guide-v">
+        <div class="bh-traj-sq" style="background: #1D4ED8;"></div>
+        <div>
+          <div class="bh-traj-title">-47% Critical-Path Duration</div>
+          <p>Concurrent CNC milling and footing prep compress delivery from <strong>18.0 mo concrete</strong> to <strong>9.5 mo</strong> in 2026.</p>
+        </div>
+      </div>
+
+      <div class="bh-traj-item dc-guide-v">
+        <div class="bh-traj-sq" style="background: #FACC15;"></div>
+        <div>
+          <div class="bh-traj-title">2028 Line 2 Milestone</div>
+          <p>Robotic finger-joint lamination drives <strong>115 kgCO2e/m2</strong> and <strong>8.2-month</strong> turnkey municipal delivery.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="dc-footer" data-role="footnote">
+    <span>Kinetika Lab Performance Ledger · 2023–2028</span>
+    <span>Carbon data covers Cradle-to-Practical Completion (Modules A1–A5), excluding biogenic sequestration.</span>
+  </footer>
+
+  <aside data-notes>Highlight the dual trajectory: structural embodied carbon falls from 410 concrete to 148 kgCO2e/m2 today while project duration compresses from 18.0 to 9.5 months.</aside>
+</section>

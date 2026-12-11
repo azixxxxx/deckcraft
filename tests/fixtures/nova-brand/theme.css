@@ -1,0 +1,25 @@
+:root {
+  --dc-bg: #F7F8FA;
+  --dc-surface: #FFFFFF;
+  --dc-surface-solid: #DADBE2;
+  --dc-fg: #1D2023;
+  --dc-muted: #5C6470;
+  --dc-accent: #E11D48;
+  --dc-accent-2: #2563EB;
+  --dc-border: rgba(29, 32, 35, 0.14);
+  --dc-chart-base: #7FA7E5;
+  --dc-font-display: "Onest", "Helvetica Neue", system-ui, sans-serif;
+  --dc-font-body: "Onest", "Helvetica Neue", system-ui, sans-serif;
+  --dc-font-mono: "PT Mono", ui-monospace, monospace;
+}
+
+.dc-slide {
+  background: var(--dc-bg);
+  color: var(--dc-fg);
+  padding: 96px 64px 54px 64px;
+}
+.dc-slide.is-red { background: #E11D48; color: #FFFFFF; --dc-fg: #FFFFFF; --dc-muted: rgba(255,255,255,0.85); }
+.dc-slide.is-slate { background: #383B54; color: #FFFFFF; --dc-fg: #FFFFFF; --dc-muted: #B7BCD3; --dc-surface: rgba(255,255,255,0.08); --dc-border: rgba(255,255,255,0.16); }
+.dc-slide.is-dark { background: #1D2023; color: #FFFFFF; --dc-fg: #FFFFFF; --dc-muted: #B8BEC9; --dc-surface: rgba(255,255,255,0.06); }
+.dc-slide.is-light { background: #F7F8FA; color: #1D2023; --dc-fg: #1D2023; --dc-muted: #5C6470; }
+.dc-slide[data-role="footnote"], .dc-slide [data-role="footnote"] { font-size: 18px; }

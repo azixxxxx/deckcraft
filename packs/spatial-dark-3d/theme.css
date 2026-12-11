@@ -1,0 +1,83 @@
+@font-face {
+  font-family: "Onest";
+  src: local("Onest Regular"), local("Onest");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Onest";
+  src: local("Onest Medium");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Onest";
+  src: local("Onest SemiBold");
+  font-weight: 600;
+}
+@font-face {
+  font-family: "Onest";
+  src: local("Onest Bold");
+  font-weight: 700;
+}
+
+:root {
+  --dc-bg: #0B0E16;
+  --dc-surface: rgba(255, 255, 255, 0.055);
+  --dc-surface-solid: #131926;
+  --dc-fg: #F5F7FA;
+  --dc-muted: #B2BDD0;
+  --dc-accent: #75A8FF;
+  --dc-accent-2: #A78BFA;
+  --dc-border: rgba(255, 255, 255, 0.14);
+  --dc-chart-base: #33486E;
+  --dc-font-display: "Onest", "Avenir Next", system-ui, sans-serif;
+  --dc-font-body: "Onest", "Helvetica Neue", system-ui, sans-serif;
+  --dc-font-mono: "PT Mono", "SF Mono", Menlo, ui-monospace, monospace;
+}
+
+.dc-slide {
+  background: #0B0E16;
+  color: var(--dc-fg);
+  padding: 64px 80px;
+}
+
+.dc-hero-title {
+  font-size: 80px;
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+}
+
+.dc-title {
+  font-size: 48px;
+  line-height: 1.15;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.dc-lead {
+  font-size: 24px;
+  line-height: 1.45;
+  color: var(--dc-muted);
+}
+
+.dc-rule {
+  height: 1px;
+  width: 100%;
+  background: var(--dc-border);
+}
+
+.dc-table-el th {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dc-muted);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--dc-border);
+}
+
+.dc-table-el td {
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--dc-fg);
+  padding: 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}

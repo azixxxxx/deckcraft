@@ -1,0 +1,124 @@
+<section class="dc-slide" data-slide-kind="content" data-topology="kpi-waterfall" data-density="editorial" data-archetype="monument-kpi" data-scale="T4" data-section="Unit Economics & SWaP" style="--dc-muted: #AEBACF;">
+  <style>
+    .dc-ks-quad-cell {
+      padding: 14px 22px;
+    }
+    .dc-ks-meta-val {
+      font-size: 36px;
+      line-height: 1.06;
+      font-weight: 700;
+    }
+    .dc-fc-row {
+      padding: 12px 10px;
+    }
+    .dc-fc-row.is-result {
+      padding: 14px 10px;
+    }
+    .dc-fc-row.is-result.is-accent {
+      background: rgba(79, 140, 255, 0.14);
+    }
+    .dc-fc-row.is-result.is-accent .dc-fc-op,
+    .dc-fc-row.is-result.is-accent .dc-fc-val {
+      color: #84BAFF;
+    }
+  </style>
+  <header class="dc-header">
+    <h2 class="dc-title">Solid-state 6.4 kg terminals sustain 100 Gbps links at 47 ms latency and $1.45M deployed cost</h2>
+  </header>
+  <div class="dc-field dc-field--auto-fill-auto" style="--dc-row-gap: 18px;">
+    <div data-span="12">
+      <dc-kpi-strip variant="quadrant-glow">
+        <script type="application/json">
+          {
+            "items": [
+              {
+                "label": "END-TO-END RELAY LATENCY",
+                "value": "47 ms",
+                "note": "11.5x faster than 540 ms GEO bent-pipe or buffered RF",
+                "accent": true
+              },
+              {
+                "label": "PER-LINK THROUGHPUT",
+                "value": "100 Gbps",
+                "note": "1550 nm coherent WDM cross-link across 3,200 km range"
+              },
+              {
+                "label": "UNIT LAUNCH COST",
+                "value": "$1.45M",
+                "note": "All-in spacecraft bus + rideshare launch per deployed node"
+              },
+              {
+                "label": "OPTICAL TERMINAL MASS",
+                "value": "6.4 kg",
+                "note": "Solid-state MEMS optics at 38 W peak; 62% lighter than RF"
+              }
+            ]
+          }
+        </script>
+      </dc-kpi-strip>
+    </div>
+    <div data-span="7" style="display: flex; flex-direction: column; min-height: 0;">
+      <dc-formula-chain>
+        <script type="application/json">
+          {
+            "title": "Gen-2 Deployed Node Cost Stack (Per Satellite)",
+            "subtitle": "62% unit reduction vs Gen-1 $3.80M node",
+            "terms": [
+              {
+                "op": "",
+                "val": "$0.62M",
+                "label": "Photonic WDM Payload",
+                "basis": "6.4 kg dual-head terminal"
+              },
+              {
+                "op": "+",
+                "val": "$0.25M",
+                "label": "Micro-Bus & Power",
+                "basis": "180 kg solar/reaction array"
+              },
+              {
+                "op": "+",
+                "val": "$0.16M",
+                "label": "Rad-Hard Flight Avionics",
+                "basis": "Mesh optical router ASIC"
+              },
+              {
+                "op": "+",
+                "val": "$0.42M",
+                "label": "Rideshare Orbital Launch",
+                "basis": "540 km polar injection"
+              }
+            ],
+            "result": {
+              "op": "=",
+              "val": "$1.45M",
+              "label": "All-In Deployed Relay Cost",
+              "basis": "5-year orbital design life",
+              "accent": true
+            }
+          }
+        </script>
+      </dc-formula-chain>
+    </div>
+    <div data-span="5" class="dc-hairline-stack" style="--dc-stack-gap: 14px;">
+      <div>
+        <h3>Wafer-Scale Photonic Integration</h3>
+        <p style="margin-top: 6px;">Silicon-photonic transceivers consolidate laser modulation onto <strong>3.1 kg</strong> core boards, cutting assembly hours <strong>70%</strong>.</p>
+      </div>
+      <div>
+        <h3>Zero-Gimbal MEMS Acquisition</h3>
+        <p style="margin-top: 6px;">Fast-steering mirrors replace heavy gimbals, dropping power draw from <strong>145 W to 38 W</strong> with <strong>0.8 s</strong> lock time.</p>
+      </div>
+      <div>
+        <h3>Flat-Pack Rideshare Stack</h3>
+        <p style="margin-top: 6px;">Compact <strong>180 kg</strong> trapezoidal buses stack <strong>12 satellites</strong> per fairing, anchoring launch at <strong>$0.42M</strong> per node.</p>
+      </div>
+    </div>
+    <div class="dc-rail-bottom" style="display: flex; justify-content: space-between; align-items: baseline; gap: 24px;">
+      <div><strong>SWaP Advantage:</strong> 6.4 kg terminal at 38 W delivers <strong>55x bandwidth</strong> vs 16.8 kg Ka-band gimbals.</div>
+      <div class="tabular" style="font-family: var(--dc-font-mono); color: #7BB4FF; white-space: nowrap; flex-shrink: 0;">5-YEAR UNIT CAPEX: $290K/YR</div>
+    </div>
+  </div>
+  <footer class="dc-footer" data-role="footnote">Source: Helios Orbital Gen-2 BOM freeze (Q4 2026) and contracted rideshare manifest pricing.</footer>
+  <aside data-notes>Walk through the four core Series B hardware KPIs (47 ms latency, 100 Gbps throughput, $1.45M deployed cost, 6.4 kg terminal mass) and explain the BOM drivers enabling 62% cost compression.</aside>
+</section>

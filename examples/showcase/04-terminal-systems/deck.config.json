@@ -1,0 +1,19 @@
+{
+  "title": "Kestrel DB: Zero-Copy Distributed Consensus & Sub-Millisecond Tail Latency",
+  "slug": "04-terminal-systems",
+  "pack": "ascii-brutalist",
+  "format": "16x9",
+  "visualRegister": "showcase",
+  "readingMode": "present",
+  "autoFit": true,
+  "track": "fast",
+  "lang": "en",
+  "slides": [
+    "slides/01-cover.html",
+    "slides/02-critical-path.html",
+    "slides/03-tail-latency.html",
+    "slides/04-quorum-matrix.html",
+    "slides/05-storage-wal.html",
+    "slides/06-rollout-closing.html"
+  ]
+}

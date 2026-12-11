@@ -1,0 +1,121 @@
+@font-face {
+  font-family: "Unbounded";
+  src: local("Unbounded Medium"), local("Unbounded");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Unbounded";
+  src: local("Unbounded Bold");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Onest";
+  src: local("Onest Regular"), local("Onest");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Onest";
+  src: local("Onest Medium");
+  font-weight: 500;
+  font-style: normal;
+}
+@font-face {
+  font-family: "Onest";
+  src: local("Onest SemiBold");
+  font-weight: 600;
+  font-style: normal;
+}
+
+:root {
+  --dc-bg: #07080B;
+  --dc-surface: rgba(255, 255, 255, 0.045);
+  --dc-surface-solid: #10131A;
+  --dc-fg: #F3F1EA;
+  --dc-muted: #BDC6D5;
+  --dc-accent: #00E5A0;
+  --dc-accent-2: #FFB020;
+  --dc-border: rgba(243, 241, 234, 0.14);
+  --dc-chart-base: #334155;
+  --dc-radius: 0px;
+  --dc-radius-xs: 0px;
+  --dc-radius-sm: 0px;
+  --dc-radius-md: 0px;
+  --dc-radius-lg: 0px;
+  --dc-font-display: "Unbounded", "Onest", "Avenir Next", sans-serif;
+  --dc-font-body: "Onest", "Helvetica Neue", system-ui, sans-serif;
+  --dc-font-mono: "PT Mono", "SF Mono", Menlo, ui-monospace, monospace;
+}
+
+.dc-slide {
+  background: #07080B;
+  color: var(--dc-fg);
+  padding: 64px 80px;
+}
+
+.dc-eyebrow {
+  font-family: var(--dc-font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dc-accent);
+}
+
+.dc-hero-title {
+  font-family: var(--dc-font-display);
+  font-size: 76px;
+  line-height: 1.06;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  color: var(--dc-fg);
+}
+
+.dc-title {
+  font-family: var(--dc-font-display);
+  font-size: 46px;
+  line-height: 1.14;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  color: var(--dc-fg);
+}
+
+.dc-lead {
+  font-size: 24px;
+  line-height: 1.45;
+  color: var(--dc-muted);
+}
+
+.dc-kpi-num {
+  font-family: var(--dc-font-display);
+  font-size: 64px;
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--dc-accent);
+}
+
+.dc-rule {
+  height: 1px;
+  width: 100%;
+  background: var(--dc-border);
+}
+
+.dc-table-el th {
+  font-family: var(--dc-font-mono);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--dc-muted);
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--dc-border);
+}
+
+.dc-table-el td {
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--dc-fg);
+  padding: 16px;
+  border-bottom: 1px solid rgba(243, 241, 234, 0.08);
+}

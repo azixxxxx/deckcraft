@@ -1,0 +1,149 @@
+<section class="dc-slide" data-slide-kind="content" data-density="sheet" data-scale="T2" data-archetype="monument-kpi" data-topology="sheet-executive" data-section="Executive Brief">
+  <header class="dc-header dc-header--ruled">
+    <div style="display:flex; justify-content:space-between; align-items:center; gap:16px;">
+      <span class="tabular" style="font-family:var(--dc-font-mono); font-size:var(--dc-label-size); letter-spacing:0.08em; text-transform:uppercase; color:var(--dc-accent); font-weight:500;">01 · EXECUTIVE BRIEF · VERIDIAN BIOCOMPUTE</span>
+      <span class="tabular" style="font-family:var(--dc-font-mono); font-size:var(--dc-label-size); color:var(--dc-muted);">SERIES A · Q4 2026</span>
+    </div>
+    <h1 class="dc-title">Generative folding delivers 94°C diagnostic enzymes in 11 weeks at 4.2x lower assay COGS</h1>
+    <p class="dc-lead">Veridian replaces slow directed evolution with <strong>diffusion-guided biocatalysis</strong>, producing glycerol-free clinical reagents stable at ambient temperatures.</p>
+  </header>
+
+  <div class="dc-field" style="grid-template-rows: auto minmax(0, 1fr) auto auto;">
+    <div data-span="12">
+      <fx-glass tone="light" variant="frosted" class="dc-glass-plane" style="padding:18px 24px; border-radius:18px;">
+        <dc-kpi-strip variant="hero-columns">
+          <script type="application/json">
+            {
+              "hero": {
+                "value": "94°C",
+                "caption": "Peak VBC-RT92 melting temperature vs 55°C wild-type M-MLV"
+              },
+              "columns": [
+                {
+                  "value": "11 wks",
+                  "label": "Design-to-Gram Cycle",
+                  "desc": "Compressed from 14 months using FoldCore-v4 diffusion.",
+                  "confidence": 3
+                },
+                {
+                  "value": "4.2x",
+                  "label": "Assay COGS Reduction",
+                  "desc": "$0.19 per reaction vs $0.80 cold-chain enzyme baseline.",
+                  "confidence": 3
+                },
+                {
+                  "value": "18 mo",
+                  "label": "Ambient Shelf Stability",
+                  "desc": "Validated at 37°C in lyophilized bead cartridges.",
+                  "confidence": 2
+                }
+              ]
+            }
+          </script>
+        </dc-kpi-strip>
+      </fx-glass>
+    </div>
+
+    <div data-span="7" data-stretch="chart" style="display:flex; flex-direction:column; min-height:0; padding-top:4px;">
+      <dc-chart data-stretch="chart" style="width:100%; height:100%;">
+        <script type="application/json">
+          {
+            "type": "bar",
+            "title": "Catalytic Selectivity at 72°C (On-Target / Mismatch Ratio)",
+            "unit": "x",
+            "ruLocale": false,
+            "categories": ["WT M-MLV", "Thermo-Mut", "Consensus-A", "VBC-Gen2", "VBC-RT92"],
+            "series": [
+              {
+                "name": "Selectivity Ratio",
+                "values": [2.4, 8.1, 14.6, 29.8, 48.6],
+                "highlightIndices": [4]
+              }
+            ]
+          }
+        </script>
+      </dc-chart>
+    </div>
+
+    <div data-span="5" style="display:flex; flex-direction:column; min-height:0;">
+      <fx-glass tone="light" variant="frosted" class="dc-glass-plane" style="height:100%; padding:20px 24px; border-radius:18px; display:flex; flex-direction:column; gap:14px;">
+        <div style="font-family:var(--dc-font-mono); font-size:var(--dc-label-size); letter-spacing:0.06em; text-transform:uppercase; color:var(--dc-accent-2); font-weight:500;">FoldCore-v4 Architecture</div>
+        <h3 style="font-family:var(--dc-font-display); font-size:var(--dc-subhead-size); line-height:1.22; font-weight:600; color:var(--dc-fg);">Four physics constraints prevent thermal unfolding in raw lysates</h3>
+        <div class="dc-hairline-stack" style="--dc-stack-gap:12px;">
+          <div>
+            <p><strong>Active-site torsion locking:</strong> Anchor catalytic triads with synthetic disulfide loops so polymerase fidelity holds across 72°C to 94°C cycling.</p>
+          </div>
+          <div>
+            <p><strong>Surface salt-bridge packing:</strong> Re-engineer solvent shells to resist 300 mM KCl and 15% whole-blood heparin carryover without dilution.</p>
+          </div>
+          <div>
+            <p><strong>Expression-yield co-design:</strong> Screen fold candidates jointly for soluble <em>E. coli</em> titer above 4.8 g/L with zero inclusion body refolding.</p>
+          </div>
+          <div>
+            <p><strong>In-silico hit rate:</strong> 19% of synthesized diffusion designs exceed target ΔΔG stability on first bench expression round.</p>
+          </div>
+        </div>
+      </fx-glass>
+    </div>
+
+    <div data-span="6" style="display:flex; flex-direction:column; min-height:0;">
+      <fx-glass tone="light" variant="frosted" class="dc-glass-plane" style="height:100%; padding:20px 24px; border-radius:18px; display:flex; flex-direction:column; gap:12px;">
+        <div style="font-family:var(--dc-font-mono); font-size:var(--dc-label-size); letter-spacing:0.06em; text-transform:uppercase; color:var(--dc-accent-2); font-weight:500;">OEM Partner Adoption Thesis</div>
+        <div class="dc-hairline-stack" style="--dc-stack-gap:12px;">
+          <div>
+            <p><strong>Drop-in buffer compatibility:</strong> VBC enzymes run in existing microfluidic blister packs without re-tooling thermal heaters or optical detectors.</p>
+          </div>
+          <div>
+            <p><strong>Zero cold-chain distribution:</strong> Glycerol-free freeze-dried stability removes dry-ice freight across decentralized clinics and tropical field sites.</p>
+          </div>
+          <div>
+            <p><strong>Co-exclusive panel licensing:</strong> Three active diagnostics accounts cover 12.0M annual reactions under multi-year take-or-pay floors.</p>
+          </div>
+        </div>
+      </fx-glass>
+    </div>
+
+    <div data-span="6" style="display:flex; flex-direction:column; min-height:0;">
+      <fx-glass tone="light" variant="frosted" class="dc-glass-plane" style="height:100%; padding:20px 24px; border-radius:18px; display:flex; flex-direction:column; gap:12px;">
+        <div style="font-family:var(--dc-font-mono); font-size:var(--dc-label-size); letter-spacing:0.06em; text-transform:uppercase; color:var(--dc-accent); font-weight:500;">Investor Return &amp; IP Thesis</div>
+        <div class="dc-hairline-stack" style="--dc-stack-gap:12px;">
+          <div>
+            <p><strong>78% gross margin at 500L scale:</strong> High soluble titer cuts downstream chromatography steps from five columns down to two continuous passes.</p>
+          </div>
+          <div>
+            <p><strong>Composition-of-matter moat:</strong> Generative scaffolds diverge >38% from natural sequence space, securing clean global patent claims.</p>
+          </div>
+          <div>
+            <p><strong>18-month Series A capital efficiency:</strong> $18M funds 500L GMP readiness and FDA Master File submission before Series B commercial scaling.</p>
+          </div>
+        </div>
+      </fx-glass>
+    </div>
+
+    <div class="dc-rail-bottom" style="padding-top:14px;">
+      <div class="dc-hairline-cols" style="gap:24px;">
+        <div style="border-top:none; padding-top:0;">
+          <div class="tabular" style="font-family:var(--dc-font-display); font-size:var(--dc-subhead-size); font-weight:600; color:var(--dc-accent);">$18M Series A</div>
+          <p style="color:var(--dc-muted); margin-top:4px;"><strong>Capital mandate:</strong> 18-month runway to GMP lot release and three commercial OEM launches.</p>
+        </div>
+        <div style="border-top:none; padding-top:0;">
+          <div class="tabular" style="font-family:var(--dc-font-display); font-size:var(--dc-subhead-size); font-weight:600; color:var(--dc-fg);">12.0M rxn/yr</div>
+          <p style="color:var(--dc-muted); margin-top:4px;"><strong>Contracted pipeline:</strong> Pre-commercial assay commitments across EU, US, and APAC OEMs.</p>
+        </div>
+        <div style="border-top:none; padding-top:0;">
+          <div class="tabular" style="font-family:var(--dc-font-display); font-size:var(--dc-subhead-size); font-weight:600; color:var(--dc-fg);">&lt;2.0% Lot CV</div>
+          <p style="color:var(--dc-muted); margin-top:4px;"><strong>Quality gate:</strong> Automated qPCR release QC targeting ISO 13485 clinical specification.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer class="dc-footer dc-footer--ruled" data-role="footnote">
+    <span>Veridian BioCompute Inc. · Computational Biocatalysis Brief · Internal Benchmarks (n=12 lots)</span>
+    <span class="tabular">Page 1 of 2</span>
+  </footer>
+
+  <aside data-notes>
+    Page 1 establishes Veridian BioCompute's headline economics and catalytic selectivity breakthrough. Highlight 94C Tm and 48.6x selectivity at 72C, then connect FoldCore-v4 torsion locking directly to partner unit COGS and investor margin expansion.
+  </aside>
+</section>

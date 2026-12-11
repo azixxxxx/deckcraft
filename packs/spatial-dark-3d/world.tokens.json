@@ -1,0 +1,38 @@
+{
+  "id": "spatial-dark-3d",
+  "name": "Spatial Dark 3D",
+  "visualRegister": "pitch",
+  "pptxPolicy": "visual-rich",
+  "palette": {
+    "bg": "#0B0E16",
+    "surface": "rgba(255, 255, 255, 0.055)",
+    "surfaceSolid": "#131926",
+    "fg": "#F5F7FA",
+    "muted": "#9AA6BA",
+    "accent": "#4F8CFF",
+    "accent2": "#A78BFA",
+    "border": "rgba(255, 255, 255, 0.14)"
+  },
+  "lighting": {
+    "keyAngle": "upper-left 40deg",
+    "rimColor": "optical cobalt #4F8CFF",
+    "temperature": "6000K cool architectural",
+    "nb3PromptSuffix": "Architectural dark slate and optical frosted glass with subtle cobalt #4F8CFF rim refraction, crisp studio softbox highlights, isolated cleanly on deep navy-obsidian #0B0E16 backdrop, zero text, zero watermarks."
+  },
+  "fonts": {
+    "display": "Onest",
+    "body": "Onest",
+    "mono": "PT Mono"
+  },
+  "gdiFonts": {
+    "Onest": {
+      "400": { "face": "Onest", "bold": false },
+      "500": { "face": "Onest Medium", "bold": false },
+      "600": { "face": "Onest SemiBold", "bold": false },
+      "700": { "face": "Onest", "bold": true }
+    },
+    "PT Mono": {
+      "400": { "face": "PT Mono", "bold": false }
+    }
+  }
+}

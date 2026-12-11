@@ -1,0 +1,19 @@
+{
+  "title": "Meridian Grid Partners: European Utility-Scale Storage Economics 2026–2032",
+  "slug": "02-meridian-dossier",
+  "pack": "editorial-swiss",
+  "format": "16x9",
+  "visualRegister": "boardroom",
+  "readingMode": "read",
+  "autoFit": true,
+  "track": "fast",
+  "lang": "en",
+  "slides": [
+    "slides/01-cover.html",
+    "slides/02-macro-dossier.html",
+    "slides/03-revenue-benchmark.html",
+    "slides/04-hub-table.html",
+    "slides/05-ten-findings.html",
+    "slides/06-closing.html"
+  ]
+}

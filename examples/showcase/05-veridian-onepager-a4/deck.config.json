@@ -1,0 +1,15 @@
+{
+  "title": "Veridian BioCompute: Clinical Enzyme Discovery Platform",
+  "slug": "05-veridian-onepager-a4",
+  "pack": "liquid-glass",
+  "format": "a4",
+  "visualRegister": "pitch",
+  "readingMode": "read",
+  "autoFit": true,
+  "track": "fast",
+  "lang": "en",
+  "slides": [
+    "slides/01-executive-sheet.html",
+    "slides/02-architecture-sheet.html"
+  ]
+}

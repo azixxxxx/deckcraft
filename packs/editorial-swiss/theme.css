@@ -1,0 +1,79 @@
+@font-face {
+  font-family: "Onest";
+  src: local("Onest Regular"), local("Onest");
+  font-weight: 400;
+}
+@font-face {
+  font-family: "Onest";
+  src: local("Onest Medium");
+  font-weight: 500;
+}
+@font-face {
+  font-family: "Onest";
+  src: local("Onest SemiBold");
+  font-weight: 600;
+}
+
+:root {
+  --dc-bg: #F6F4EE;
+  --dc-surface: #FFFFFF;
+  --dc-surface-solid: #EDE9DF;
+  --dc-fg: #141413;
+  --dc-muted: #5C5B55;
+  --dc-accent: #D9381E;
+  --dc-accent-2: #1D4ED8;
+  --dc-border: rgba(20, 20, 19, 0.16);
+  --dc-chart-base: #9CA3AF;
+  --dc-font-display: "PT Serif", Georgia, serif;
+  --dc-font-body: "Onest", "Helvetica Neue", system-ui, sans-serif;
+  --dc-font-mono: "PT Mono", ui-monospace, monospace;
+}
+
+.dc-slide {
+  background: #F6F4EE;
+  color: var(--dc-fg);
+  padding: 64px 80px;
+}
+
+.dc-hero-title {
+  font-family: var(--dc-font-display);
+  font-size: 84px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+
+.dc-title {
+  font-family: var(--dc-font-display);
+  font-size: 50px;
+  line-height: 1.14;
+  font-weight: 700;
+}
+
+.dc-lead {
+  font-size: 24px;
+  line-height: 1.48;
+  color: var(--dc-muted);
+}
+
+.dc-rule {
+  height: 1px;
+  width: 100%;
+  background: var(--dc-border);
+}
+
+.dc-table-el th {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--dc-muted);
+  padding: 14px 16px;
+  border-bottom: 2px solid #141413;
+}
+
+.dc-table-el td {
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--dc-fg);
+  padding: 15px 16px;
+  border-bottom: 1px solid rgba(20, 20, 19, 0.14);
+}

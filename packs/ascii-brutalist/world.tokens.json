@@ -1,0 +1,47 @@
+{
+  "id": "ascii-brutalist",
+  "name": "ASCII Brutalist OLED",
+  "visualRegister": "showcase",
+  "pptxPolicy": "visual-rich",
+  "palette": {
+    "bg": "#07080B",
+    "surface": "rgba(255, 255, 255, 0.04)",
+    "surfaceSolid": "#10131A",
+    "fg": "#F3F1EA",
+    "muted": "#9AA3B2",
+    "accent": "#00E5A0",
+    "accent2": "#FFB020",
+    "border": "rgba(243, 241, 234, 0.14)"
+  },
+  "lighting": {
+    "keyAngle": "top-left 35deg",
+    "rimColor": "cool emerald #00E5A0",
+    "temperature": "5600K studio crisp",
+    "nb3PromptSuffix": "Dark matte obsidian and brushed anodized dark titanium, subtle emerald #00E5A0 rim light from upper left, razor-sharp studio silhouette, pure pitch-black background #07080B for clean isolation, zero text, zero watermarks."
+  },
+  "fonts": {
+    "display": "Unbounded",
+    "body": "Onest",
+    "mono": "PT Mono"
+  },
+  "gdiFonts": {
+    "Unbounded": {
+      "400": { "face": "Unbounded", "bold": false },
+      "500": { "face": "Unbounded Medium", "bold": false },
+      "600": { "face": "Unbounded", "bold": true },
+      "700": { "face": "Unbounded", "bold": true },
+      "900": { "face": "Unbounded Black", "bold": false }
+    },
+    "Onest": {
+      "300": { "face": "Onest Light", "bold": false },
+      "400": { "face": "Onest", "bold": false },
+      "500": { "face": "Onest Medium", "bold": false },
+      "600": { "face": "Onest SemiBold", "bold": false },
+      "700": { "face": "Onest", "bold": true }
+    },
+    "PT Mono": {
+      "400": { "face": "PT Mono", "bold": false },
+      "700": { "face": "PT Mono", "bold": true }
+    }
+  }
+}
