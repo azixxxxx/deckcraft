@@ -6,7 +6,7 @@ import { getFontsCacheDir, loadFontsRegistry, loadVisualWorlds } from '../compil
 
 const execFileAsync = promisify(execFile);
 
-async function getInstalledSystemFamilies() {
+export async function getInstalledSystemFamilies() {
   const families = new Set();
   if (process.platform === 'win32') {
     try {

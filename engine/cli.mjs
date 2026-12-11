@@ -17,7 +17,7 @@ import { extractSceneIR } from './compiler/scene-ir.mjs';
 import { applyAutoFitToAssembled, applyAutoFitToSources, runAutoFit } from './compiler/auto-fit.mjs';
 import { runBlueprint } from './library/blueprint.mjs';
 import { generateCatalogHtml, librarySearch, libraryStats, libraryVerify, listWorlds } from './library/catalog.mjs';
-import { listFonts, syncFonts } from './library/fonts.mjs';
+import { getInstalledSystemFamilies, listFonts, syncFonts } from './library/fonts.mjs';
 import { runIngest } from './library/ingest.mjs';
 import { runInspire } from './library/inspire.mjs';
 import { recordBuildHistory } from './library/store.mjs';
@@ -576,15 +576,20 @@ async function cmdDoctor() {
     }
   }
   try {
-    const { stdout } = await execFileAsync('fc-list', [':', 'family']);
-    checks.fonts = {
-      onest: /Onest/i.test(stdout),
-      unbounded: /Unbounded/i.test(stdout),
-      ptSerif: /PT Serif/i.test(stdout),
-      ptMono: /PT Mono/i.test(stdout),
-    };
+    const fams = await getInstalledSystemFamilies();
+    if (fams.size === 0) {
+      checks.fonts = 'unavailable';
+    } else {
+      const famList = [...fams];
+      checks.fonts = {
+        onest: famList.some((f) => /Onest/i.test(f)),
+        unbounded: famList.some((f) => /Unbounded/i.test(f)),
+        ptSerif: famList.some((f) => /PT Serif/i.test(f)),
+        ptMono: famList.some((f) => /PT Mono/i.test(f)),
+      };
+    }
   } catch {
-    checks.fonts = 'fc-list unavailable';
+    checks.fonts = 'unavailable';
   }
 
   const home = os.homedir() || process.env.HOME || process.env.USERPROFILE || '';

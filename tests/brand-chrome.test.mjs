@@ -64,7 +64,7 @@ test('loadBrandForPack("tests/fixtures/nova-brand") loads brand.json and clean v
     assert.ok(Buffer.isBuffer(asset.buffer), `Expected Buffer for ${rel}`);
     assert.ok(asset.svgText.includes('<svg'), `Expected <svg> root in ${rel}`);
     assert.equal(/<text\b/i.test(asset.svgText), false, `Expected zero <text> tags in ${rel}`);
-    assert.ok(asset.absPath.endsWith(rel));
+    assert.ok(asset.absPath.replace(/\\/g, '/').endsWith(rel.replace(/\\/g, '/')));
   }
 
   const fakeRe = new RegExp(loaded.brand.lint.fakeLogoTextRegex);

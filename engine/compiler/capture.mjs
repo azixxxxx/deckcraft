@@ -4,7 +4,9 @@ import { pathToFileURL } from 'node:url';
 import { chromium } from 'playwright-core';
 import { resolveStageSpec } from './stage-spec.mjs';
 
-export const CHROME_EXECUTABLE = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
+export const CHROME_EXECUTABLE = process.platform === 'win32'
+  ? 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe'
+  : '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 export async function resolveChromeExecutable() {
   const localAppData = process.env.LOCALAPPDATA || '';
@@ -35,7 +37,7 @@ export async function resolveChromeExecutable() {
   return null;
 }
 
-async function launchChrome() {
+export async function launchChrome() {
   const exePath = await resolveChromeExecutable();
   const baseGpu = [
     '--headless=new',

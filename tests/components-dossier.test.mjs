@@ -5,9 +5,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import esbuild from 'esbuild';
 import { chromium } from 'playwright-core';
+import { resolveChromeExecutable } from '../engine/compiler/capture.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const CHROME_EXECUTABLE = '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome';
 
 async function buildBundle() {
   const entry = `
@@ -380,8 +380,9 @@ function buildTestHtml({ js, baseCss, densityCss, exportMode = true }) {
 }
 
 async function launchBrowser() {
+  const exePath = await resolveChromeExecutable();
   return chromium.launch({
-    executablePath: CHROME_EXECUTABLE,
+    ...(exePath ? { executablePath: exePath } : {}),
     headless: true,
     args: ['--headless=new', '--disable-dev-shm-usage'],
   });

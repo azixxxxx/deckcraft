@@ -7,7 +7,7 @@ import JSZip from 'jszip';
 import { PDFDocument } from 'pdf-lib';
 import { chromium } from 'playwright-core';
 import sharp from 'sharp';
-import { CHROME_EXECUTABLE } from '../engine/compiler/capture.mjs';
+import { resolveChromeExecutable } from '../engine/compiler/capture.mjs';
 import { renderPreviewsAndSheet, verifyPptxWithLibreOffice } from '../engine/qa/contact-sheet.mjs';
 import { runCopyfit } from '../engine/qa/copyfit.mjs';
 import {
@@ -107,8 +107,9 @@ describe('DeckCraft V2 QA Engine', () => {
 
   before(async () => {
     tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'deckcraft-qa-test-'));
+    const exePath = await resolveChromeExecutable();
     browser = await chromium.launch({
-      executablePath: CHROME_EXECUTABLE,
+      ...(exePath ? { executablePath: exePath } : {}),
       headless: true,
       args: [
         '--headless=new',
@@ -691,7 +692,7 @@ describe('DeckCraft V2 QA Engine', () => {
     const loRes = await verifyPptxWithLibreOffice(
       path.join(tmpDir, 'nonexistent.pptx'),
       path.join(previewDir, 'pptx-verify'),
-      { sofficePath: '/nonexistent/soffice-binary' }
+      { sofficePath: path.join(tmpDir, 'nonexistent-soffice-binary') }
     );
     assert.equal(loRes.ok, false);
     assert.equal(loRes.skipped, true);

@@ -4,6 +4,7 @@ import fs from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { execFile } from 'node:child_process';
+import { pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import JSZip from 'jszip';
 import { PDFDocument, PDFName } from 'pdf-lib';
@@ -188,7 +189,7 @@ test('end-to-end Scene IR, PPTX, PDF, and Web compiler pipeline', async () => {
 <html lang="ru">
 <head>
   <meta charset="utf-8" />
-  <base href="file://${tmpDir}/" />
+  <base href="${pathToFileURL(tmpDir).href.replace(/\/$/, '')}/" />
   <style>${baseCss}</style>
   <style>${novaPack.css}</style>
 </head>
@@ -551,9 +552,9 @@ test('Brand library & glass export: <dc-logo> exports vector svgBlip + <fx-glass
     const pack = await loadPack('tests/fixtures/nova-brand');
     const runtimeJs = await bundleEngineJs(false);
 
-    const surfaceFileUrl = `file://${path.join(pack.packDir, 'library', 'surfaces', 'ambient-light.png')}`;
+    const surfaceFileUrl = pathToFileURL(path.join(pack.packDir, 'library', 'surfaces', 'ambient-light.png')).href;
     const libPayload = pack.library
-      ? { baseUrl: `file://${pack.packDir.replace(/\/$/, '')}/`, logos: pack.library.logos }
+      ? { baseUrl: `${pathToFileURL(pack.packDir).href.replace(/\/$/, '')}/`, logos: pack.library.logos }
       : null;
 
     const slideHtml = `
