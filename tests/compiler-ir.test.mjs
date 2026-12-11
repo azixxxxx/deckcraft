@@ -857,3 +857,73 @@ test('Regression: gradient bg prefers opaque stops, styled inline chips emit fil
     await fs.rm(tmpDir, { recursive: true, force: true });
   }
 });
+
+test('cli build --help and -h print usage without running build', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'dc-cli-help-'));
+  try {
+    const cliPath = path.join(ENGINE_ROOT, 'engine', 'cli.mjs');
+    for (const args of [
+      ['build', '--help', '--cwd', tmpDir],
+      ['build', '-h', '--cwd', tmpDir],
+      ['-h'],
+    ]) {
+      const { stdout } = await execFileAsync(process.execPath, [cliPath, ...args]);
+      assert.match(stdout, /DeckCraft CLI/);
+      assert.match(stdout, /Usage:/);
+    }
+    const leftover = await fs.readdir(tmpDir);
+    assert.deepEqual(leftover, [], 'Help invocation must not generate any files');
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});
+
+test('scene-ir preserves bare TEXT_NODE alongside block children without duplication', async () => {
+  const tmpDir = await fs.mkdtemp(path.join(os.tmpdir(), 'dc-mixed-text-'));
+  try {
+    const pack = await loadPack('editorial-swiss');
+    const baseCss = await fs.readFile(path.join(ENGINE_ROOT, 'engine/stage/base.css'), 'utf8');
+    const slideHtml = `
+      <section class="dc-slide" data-slide-index="1" data-slide-kind="content">
+        <style>
+          .release-gate { border-top: 1px solid #333; padding-top: 14px; width: 520px; font-size: 20px; }
+          .release-gate strong { display: block; margin-bottom: 6px; }
+        </style>
+        <div class="release-gate"><strong>Release condition</strong>Four-jurisdiction permit path, two anchor contracts, and <span style="color:#ff0032;">independent</span> HCF design review.</div>
+      </section>
+    `;
+    const captureHtml = `<!doctype html><html lang="en"><head><meta charset="utf-8" /><style>${baseCss}</style><style>${pack.css}</style></head><body><main class="dc-deck">${slideHtml}</main></body></html>`;
+    const capturePath = path.join(tmpDir, 'stage-capture.html');
+    await fs.writeFile(capturePath, captureHtml, 'utf8');
+
+    const assembled = {
+      config: { title: 'Mixed Text', pack: 'editorial-swiss', format: '16x9', lang: 'en' },
+      pack,
+      slides: [{ index: 1, html: slideHtml, compiledHtml: slideHtml }],
+      capturePath,
+    };
+
+    let ir;
+    await withCapturePage(assembled, async (page) => {
+      ir = await extractSceneIR(page, assembled);
+    });
+
+    const textItems = ir.slides[0].items.filter((it) => it.kind === 'text');
+    const texts = textItems.map((it) => it.runs.map((r) => r.text).join(''));
+    const headings = textItems.filter((it) => it.runs.some((r) => r.text.includes('Release condition')));
+    const bodies = textItems.filter((it) => it.runs.some((r) => r.text.includes('Four-jurisdiction permit path')));
+    assert.equal(headings.length, 1, `Expected 1 heading item, got ${JSON.stringify(texts)}`);
+    assert.equal(bodies.length, 1, `Expected 1 bare text item, got ${JSON.stringify(texts)}`);
+    assert.ok(bodies[0].y > headings[0].y, 'Bare text must appear cleanly below block <strong>');
+    assert.ok(bodies[0].runs.some((r) => r.text.includes('independent')), 'Inline span inside bare flow preserved');
+
+    const pptxPath = path.join(tmpDir, 'mixed.pptx');
+    await exportPptx(ir, pptxPath, { scrub: true, metaProfile: 'blank' });
+    const zip = await JSZip.loadAsync(await fs.readFile(pptxPath));
+    const slideXml = await zip.file('ppt/slides/slide1.xml').async('string');
+    assert.ok(slideXml.includes('Release condition'));
+    assert.ok(slideXml.includes('Four-jurisdiction permit path'));
+  } finally {
+    await fs.rm(tmpDir, { recursive: true, force: true });
+  }
+});

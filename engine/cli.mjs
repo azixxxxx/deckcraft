@@ -25,7 +25,9 @@ function parseArgs(argv) {
   const flags = {};
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i];
-    if (a.startsWith('--')) {
+    if (a === '-h') {
+      flags.help = true;
+    } else if (a.startsWith('--')) {
       const eq = a.indexOf('=');
       if (eq !== -1) {
         flags[a.slice(2, eq)] = a.slice(eq + 1);
@@ -513,14 +515,8 @@ async function main() {
   const { positionals, flags } = parseArgs(process.argv.slice(2));
   const cmd = positionals[0] || 'help';
 
-  if (cmd === 'init') return cmdInit(positionals, flags);
-  if (cmd === 'assets') return cmdAssets(positionals, flags);
-  if (cmd === 'fit') return cmdFit(positionals, flags);
-  if (cmd === 'build') return cmdBuild(positionals, flags);
-  if (cmd === 'qa') return cmdQa(positionals, flags);
-  if (cmd === 'doctor') return cmdDoctor();
-
-  console.log(`DeckCraft CLI v2.2.0
+  const printHelp = () => {
+    console.log(`DeckCraft CLI v2.2.0
 Usage:
   deckcraft init [dir] --pack <pack|abs-path> [--format 16x9|a4] [--reading present|hybrid|read] [--lang en|ru] [--variant <name>] [--register showcase|pitch|boardroom] [--track fast|flagship]
   deckcraft assets plan [--deck <dir>] [--json]
@@ -530,6 +526,21 @@ Usage:
   deckcraft build [--deck <dir>] [--slides 1,2] [--target web,pdf,pptx] [--format 16x9|a4] [--reading present|hybrid|read] [--variant <name>] [--chrome-mode standard|az] [--auto-fit[=write|=off]] [--meta-profile blank|brand|profile] [--created-local <iso>] [--modified-local <iso>] [--qa] [--sheet] [--grid-overlay] [--verify-pptx] [--no-scrub]
   deckcraft qa [--deck <dir>]
   deckcraft doctor`);
+  };
+
+  if (flags.help || flags.h || cmd === 'help' || cmd === '-h' || cmd === '--help') {
+    printHelp();
+    return;
+  }
+
+  if (cmd === 'init') return cmdInit(positionals, flags);
+  if (cmd === 'assets') return cmdAssets(positionals, flags);
+  if (cmd === 'fit') return cmdFit(positionals, flags);
+  if (cmd === 'build') return cmdBuild(positionals, flags);
+  if (cmd === 'qa') return cmdQa(positionals, flags);
+  if (cmd === 'doctor') return cmdDoctor();
+
+  printHelp();
 }
 
 main().catch((err) => {

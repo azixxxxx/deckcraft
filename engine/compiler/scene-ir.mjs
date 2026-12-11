@@ -426,22 +426,45 @@ export async function extractSceneIR(page, assembled) {
       return false;
     }
 
-    function extractRichRuns(el) {
-      const runs = [];
-      const walker = document.createTreeWalker(el, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
-      let node;
-      while ((node = walker.nextNode())) {
-        if (node.nodeType === Node.ELEMENT_NODE) {
-          if (node.tagName === 'BR') {
-            runs.push({ text: '\n', isBreak: true });
-          }
-          continue;
-        }
-        const rawText = node.nodeValue || '';
+    function isBlockChildNode(node) {
+      if (!node || node.nodeType !== Node.ELEMENT_NODE) return false;
+      if (
+        node.hasAttribute('data-export-exact-width') ||
+        node.hasAttribute('data-export') ||
+        node.hasAttribute('data-valign') ||
+        node.hasAttribute('data-role') ||
+        node.hasAttribute('data-dc-chrome') ||
+        node.hasAttribute('data-shape')
+      ) {
+        return true;
+      }
+      if (
+        ['DC-CHART', 'DC-TABLE', 'TABLE', 'SVG', 'IMG', 'CANVAS', 'FX-VECTOR', 'FX-3D-STAGE', 'FX-ASCII', 'FX-DITHER', 'FX-SHADER-BG'].includes(node.tagName)
+      ) {
+        return true;
+      }
+      const ccs = getComputedStyle(node);
+      const d = ccs.display;
+      if (d === 'block' || d === 'flex' || d === 'grid' || d === 'table' || d === 'list-item') {
+        return true;
+      }
+      if (
+        (d === 'inline-block' || d === 'inline-flex') &&
+        (parseAlpha(ccs.backgroundColor) > 0.08 || (parseFloat(ccs.borderTopWidth) || 0) >= 0.5)
+      ) {
+        return true;
+      }
+      return false;
+    }
+
+    function collectRunsFromRoot(root, runs) {
+      if (!root) return;
+      if (root.nodeType === Node.TEXT_NODE) {
+        const rawText = root.nodeValue || '';
         const collapsed = rawText.replace(/\s+/g, ' ');
-        if (!collapsed) continue;
-        const parentEl = node.parentElement;
-        if (!parentEl) continue;
+        if (!collapsed) return;
+        const parentEl = root.parentElement;
+        if (!parentEl) return;
         const cs = getComputedStyle(parentEl);
         const anchor = parentEl.closest('a[href], a[data-slide-jump]');
         const rawJump = anchor ? anchor.getAttribute('data-slide-jump') : null;
@@ -458,12 +481,36 @@ export async function extractSceneIR(page, assembled) {
           href: anchor ? anchor.getAttribute('href') : null,
           slideJump: Number.isFinite(parsedJump) && parsedJump >= 1 ? Math.round(parsedJump) : null,
         });
+        return;
       }
+      if (root.nodeType !== Node.ELEMENT_NODE) return;
+      if (root.tagName === 'SCRIPT' || root.tagName === 'STYLE' || root.tagName === 'ASIDE') return;
+      const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+      let node = walker.currentNode;
+      while (node) {
+        if (node.nodeType === Node.ELEMENT_NODE) {
+          if (node.tagName === 'BR') {
+            runs.push({ text: '\n', isBreak: true });
+          }
+        } else if (node.nodeType === Node.TEXT_NODE) {
+          collectRunsFromRoot(node, runs);
+        }
+        node = walker.nextNode();
+      }
+    }
+
+    function finalizeRuns(runs) {
       if (runs.length) {
         if (runs[0].text) runs[0].text = runs[0].text.replace(/^\s+/, '');
         if (runs[runs.length - 1].text) runs[runs.length - 1].text = runs[runs.length - 1].text.replace(/\s+$/, '');
       }
       return runs.filter((r) => r.isBreak || (r.text && r.text.length > 0));
+    }
+
+    function extractRichRuns(el) {
+      const runs = [];
+      collectRunsFromRoot(el, runs);
+      return finalizeRuns(runs);
     }
 
     function extractDomTableMeta(el, sRect) {
@@ -960,9 +1007,101 @@ export async function extractSceneIR(page, assembled) {
           emitBordersOnce();
         }
 
-        // Otherwise recurse into block children in paint order
-        for (const child of el.children) {
-          walk(child);
+        // Otherwise recurse into children, preserving bare inline/text segments alongside block children
+        if (hasDirectNonWsText(el)) {
+          const inlineBuf = [];
+          const flushInlineBuf = () => {
+            if (inlineBuf.length === 0) return;
+            const rawRuns = [];
+            for (const n of inlineBuf) collectRunsFromRoot(n, rawRuns);
+            const runs = finalizeRuns(rawRuns);
+            if (runs.length === 0) {
+              inlineBuf.length = 0;
+              return;
+            }
+            const isMeaningfulNode = (n) => {
+              if (n.nodeType === Node.TEXT_NODE) return Boolean(n.nodeValue && n.nodeValue.trim().length > 0);
+              if (n.nodeType === Node.ELEMENT_NODE) {
+                if (n.tagName === 'SCRIPT' || n.tagName === 'STYLE' || n.tagName === 'ASIDE') return false;
+                return isVisible(n) && Boolean((n.innerText || n.textContent || '').trim().length > 0);
+              }
+              return false;
+            };
+            const meaningful = inlineBuf.filter(isMeaningfulNode);
+            if (meaningful.length > 0) {
+              const range = document.createRange();
+              const first = meaningful[0];
+              const last = meaningful[meaningful.length - 1];
+              if (first.nodeType === Node.TEXT_NODE) {
+                const lead = (first.nodeValue || '').match(/^\s*/);
+                range.setStart(first, lead ? lead[0].length : 0);
+              } else {
+                range.setStartBefore(first);
+              }
+              if (last.nodeType === Node.TEXT_NODE) {
+                const trail = (last.nodeValue || '').match(/\s*$/);
+                const endOff = Math.max(0, (last.nodeValue || '').length - (trail ? trail[0].length : 0));
+                range.setEnd(last, endOff);
+              } else {
+                range.setEndAfter(last);
+              }
+              const rr = range.getBoundingClientRect();
+              if (rr.width > 0.5 && rr.height > 0.5) {
+                const isRowFlex =
+                  (cs.display === 'flex' || cs.display === 'inline-flex') &&
+                  !String(cs.flexDirection || '').startsWith('column');
+                const containerInnerX = x + borderLeftW + (parseFloat(cs.paddingLeft) || 0);
+                const containerInnerW = Math.max(
+                  10,
+                  w - borderLeftW - borderRightW - (parseFloat(cs.paddingLeft) || 0) - (parseFloat(cs.paddingRight) || 0),
+                );
+                const relX = rr.left - sRect.left;
+                let tx = relX;
+                let tw = Math.max(10, rr.width + 4);
+                if (!isRowFlex) {
+                  if (cs.textAlign === 'center' || cs.textAlign === 'right') {
+                    tx = containerInnerX;
+                    tw = containerInnerW;
+                  } else {
+                    const rightEdge = containerInnerX + containerInnerW;
+                    tw = Math.max(10, rightEdge - relX);
+                  }
+                }
+                items.push({
+                  kind: 'text',
+                  x: tx,
+                  y: rr.top - sRect.top,
+                  w: tw,
+                  h: Math.max(10, rr.height),
+                  textAlign: cs.textAlign || 'left',
+                  valign: 'top',
+                  lineHeight: parseFloat(cs.lineHeight) || parseFloat(cs.fontSize) * 1.25,
+                  fontSize: parseFloat(cs.fontSize) || 20,
+                  marginBottom: 0,
+                  exactWidth: false,
+                  inGridZone: Boolean(el.closest('.dc-field, .dc-grid, .dc-zone')),
+                  role: null,
+                  isListItem: el.tagName === 'LI',
+                  runs,
+                });
+              }
+            }
+            inlineBuf.length = 0;
+          };
+
+          for (const node of el.childNodes) {
+            if (isBlockChildNode(node)) {
+              flushInlineBuf();
+              walk(node);
+            } else {
+              inlineBuf.push(node);
+            }
+          }
+          flushInlineBuf();
+        } else {
+          for (const child of el.children) {
+            walk(child);
+          }
         }
       }
 
