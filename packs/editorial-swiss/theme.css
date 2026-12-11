@@ -30,7 +30,7 @@
 }
 
 .dc-slide {
-  background: #F6F4EE;
+  background: var(--dc-bg);
   color: var(--dc-fg);
   padding: 64px 80px;
 }
@@ -67,7 +67,7 @@
   font-weight: 600;
   color: var(--dc-muted);
   padding: 14px 16px;
-  border-bottom: 2px solid #141413;
+  border-bottom: var(--dc-table-header-border, 2px solid var(--dc-fg));
 }
 
 .dc-table-el td {
@@ -75,5 +75,5 @@
   line-height: 1.4;
   color: var(--dc-fg);
   padding: 15px 16px;
-  border-bottom: 1px solid rgba(20, 20, 19, 0.14);
+  border-bottom: 1px solid var(--dc-border);
 }

@@ -1,0 +1,2640 @@
+{
+  "$schema": "deckcraft://patterns-dgs/v1",
+  "version": "1.0.0",
+  "count": 84,
+  "patterns": [
+    {
+      "id": "CV01",
+      "name": "Split-Hero Cover (A1)",
+      "category": "cover",
+      "grid": "Ff",
+      "geometry": "7:title+kpi+5:media[bl]",
+      "dgs": "CV01|Ff|7:title+kpi+5:media[bl]|sc|T5-T6|L,D|b0|SPLIT-H",
+      "densities": [
+        "sculptural"
+      ],
+      "scaleRange": "T5-T6",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "7:5",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "Opening cover with focal visual on right and bottom KPI strip",
+      "asciiMap": "+----------+------+\n| EYEBROW  |MEDIA |\n| TITLE T5 |  5c  |\n| KPIs 7c  |[bl]  |\n+----------+------+"
+    },
+    {
+      "id": "CV02",
+      "name": "Full-Bleed Keynote Poster",
+      "category": "cover",
+      "grid": "G8",
+      "geometry": "1:12,2:4=title+1:6,7:2=meta+7:6,7:2=badge",
+      "dgs": "CV02|G8|1:12,2:4=title+1:6,7:2=meta+7:6,7:2=badge|sc|T6|D,A,L|b0|FULL-12",
+      "densities": [
+        "sculptural"
+      ],
+      "scaleRange": "T6",
+      "poles": [
+        "D",
+        "A",
+        "L"
+      ],
+      "maxbox": "b0",
+      "topo": "FULL-12",
+      "colSig": "G8",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "Atmospheric full-screen Apple/Linear style cover",
+      "asciiMap": "+-----------------+\n|                 |\n|  HERO TITLE 12c |\n| meta 6c|badge 6c|\n+-----------------+"
+    },
+    {
+      "id": "CV03",
+      "name": "Swiss Constructivist Cover",
+      "category": "cover",
+      "grid": "G8",
+      "geometry": "1:6,1:2=eyebrow+1:6,4:5=title+7:6,1:8=block[inv,bl]",
+      "dgs": "CV03|G8|1:6,1:2=eyebrow+1:6,4:5=title+7:6,1:8=block[inv,bl]|sc|T5-T6|L,D|b0|SPLIT-H",
+      "densities": [
+        "sculptural"
+      ],
+      "scaleRange": "T5-T6",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "G8",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "Rigid editorial/Swiss title contrasted with color block",
+      "asciiMap": "+--------+--------+\n| EYE 6c | COLOR  |\n| TITLE  | BLOCK  |\n| 6c     | [inv]  |\n+--------+--------+"
+    },
+    {
+      "id": "CV04",
+      "name": "Editorial Agenda Rail",
+      "category": "cover",
+      "grid": "Ff",
+      "geometry": "5:title+lead+7:list(6)[v,h]",
+      "dgs": "CV04|Ff|5:title+lead+7:list(6)[v,h]|ed|T4|L,D|b0|SPLIT-H",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "5:7",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Structured table of contents or act map with lead thesis",
+      "asciiMap": "+-------+---------+\n| TITLE | 01 Item |\n| LEAD  | 02 Item |\n|  5c   | 03..06  |\n+-------+---------+"
+    },
+    {
+      "id": "CV05",
+      "name": "Chapter Monument",
+      "category": "divider",
+      "grid": "Ff",
+      "geometry": "4:bignum[inv]+8:title+thesis[v]",
+      "dgs": "CV05|Ff|4:bignum[inv]+8:title+thesis[v]|sc|T6|D,A,L|b1|RAIL-L",
+      "densities": [
+        "sculptural"
+      ],
+      "scaleRange": "T6",
+      "poles": [
+        "D",
+        "A",
+        "L"
+      ],
+      "maxbox": "b1",
+      "topo": "RAIL-L",
+      "colSig": "4:8",
+      "dom": "KPI",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "Act separator with oversized chapter numeral 01..05",
+      "asciiMap": "+-----+-----------+\n| 01  | CHAPTER   |\n|[inv]|  TITLE    |\n|  4c |  + THESIS |\n+-----+-----------+"
+    },
+    {
+      "id": "CV06",
+      "name": "Horizon 50/50 Bleed",
+      "category": "cover",
+      "grid": "F2",
+      "geometry": "12:media[bl]/4:title+4:lead[v]+4:meta[v]",
+      "dgs": "CV06|F2|12:media[bl]/4:title+4:lead[v]+4:meta[v]|sc|T5|L,D|b0|SPLIT-V",
+      "densities": [
+        "sculptural"
+      ],
+      "scaleRange": "T5",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-V",
+      "colSig": "12",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "Widescreen hero visual above 3-column title, lead, and metadata",
+      "asciiMap": "+-----------------+\n| MEDIA BLEED 12c |\n+-----+-----+-----+\n|TITL |LEAD |META |\n+-----+-----+-----+"
+    },
+    {
+      "id": "CV07",
+      "name": "Executive Deal Opener",
+      "category": "cover",
+      "grid": "F62",
+      "geometry": "12:title+thesis/4x(3:kpi[t])",
+      "dgs": "CV07|F62|12:title+thesis/4x(3:kpi[t])|ed|T4-T5|L,D|b0|QUAD-COL",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T4-T5",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "QUAD-COL",
+      "colSig": "12",
+      "dom": "KPI",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Investor memo opener with immediate 4-metric deal strip",
+      "asciiMap": "+-----------------+\n| EXEC THESIS 12c |\n+---+---+---+-----+\n|K1 |K2 |K3 | K4  |\n+---+---+---+-----+"
+    },
+    {
+      "id": "ST01",
+      "name": "Optical Center Manifesto",
+      "category": "statement",
+      "grid": "G8",
+      "geometry": "2:10,2:5=statement+2:10,7:2=source[t]",
+      "dgs": "ST01|G8|2:10,2:5=statement+2:10,7:2=source[t]|sc|T6|D,A,L|b0|HERO",
+      "densities": [
+        "sculptural"
+      ],
+      "scaleRange": "T6",
+      "poles": [
+        "D",
+        "A",
+        "L"
+      ],
+      "maxbox": "b0",
+      "topo": "HERO",
+      "colSig": "G8",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "High-impact single-insight breathing interlude",
+      "asciiMap": "+-----------------+\n|                 |\n|  STATEMENT 10c  |\n|  ----source---- |\n+-----------------+"
+    },
+    {
+      "id": "ST02",
+      "name": "Asymmetric Thesis + Proof",
+      "category": "statement",
+      "grid": "Ff",
+      "geometry": "8:statement+4:proof[v]",
+      "dgs": "ST02|Ff|8:statement+4:proof[v]|sc-ed|T5|L,D|b0|SPLIT-H",
+      "densities": [
+        "sculptural",
+        "editorial"
+      ],
+      "scaleRange": "T5",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "8:4",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "Strong thesis on left backed by 1 hard stat on right",
+      "asciiMap": "+-----------+-----+\n| STATEMENT |STAT |\n|    8c     | +   |\n|           |PROOF|\n+-----------+-----+"
+    },
+    {
+      "id": "ST03",
+      "name": "Pull-Quote Spotlight",
+      "category": "statement",
+      "grid": "Ff",
+      "geometry": "8:quote+4:bio+metric[v]",
+      "dgs": "ST03|Ff|8:quote+4:bio+metric[v]|sc-ed|T5|L,D|b0|SPLIT-H",
+      "densities": [
+        "sculptural",
+        "editorial"
+      ],
+      "scaleRange": "T5",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "8:4",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "Customer or founder quote with role attribution and metric",
+      "asciiMap": "+-----------+-----+\n| \"QUOTE    | BIO |\n|  EXCERPT\" | +   |\n|    8c     | KPI |\n+-----------+-----+"
+    },
+    {
+      "id": "ST04",
+      "name": "Paradigm Tension Split",
+      "category": "statement",
+      "grid": "Ff",
+      "geometry": "6:old[sf,sy]+6:new[inv,sy]",
+      "dgs": "ST04|Ff|6:old[sf,sy]+6:new[inv,sy]|ed|T5|S|b0|SPLIT-H",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T5",
+      "poles": [
+        "S"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "6:6",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Old World vs New World polarity contrast without clutter",
+      "asciiMap": "+--------+--------+\n|  OLD   |  NEW   |\n| PARAD. | PARAD. |\n|  [sf]  | [inv]  |\n+--------+--------+"
+    },
+    {
+      "id": "ST05",
+      "name": "Three-Beat Manifesto",
+      "category": "statement",
+      "grid": "Ff",
+      "geometry": "3x(4:beat[t])",
+      "dgs": "ST05|Ff|3x(4:beat[t])|sc-ed|T5|L,D|b0|TRI-COL",
+      "densities": [
+        "sculptural",
+        "editorial"
+      ],
+      "scaleRange": "T5",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "TRI-COL",
+      "colSig": "4:4:4",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "Three strategic axioms numbered 01/02/03 without boxes",
+      "asciiMap": "+-----+-----+-----+\n| 01  | 02  | 03  |\n|AX1  |AX2  |AX3  |\n| 4c  | 4c  | 4c  |\n+-----+-----+-----+"
+    },
+    {
+      "id": "ST06",
+      "name": "Provocation & Terminal Anchor",
+      "category": "statement",
+      "grid": "G8",
+      "geometry": "1:9,2:4=question+7:6,6:3=anchor[t]",
+      "dgs": "ST06|G8|1:9,2:4=question+7:6,6:3=anchor[t]|sc|T6|D,L,A|b0|HERO",
+      "densities": [
+        "sculptural"
+      ],
+      "scaleRange": "T6",
+      "poles": [
+        "D",
+        "L",
+        "A"
+      ],
+      "maxbox": "b0",
+      "topo": "HERO",
+      "colSig": "G8",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "Framing the core dilemma with bottom-right bridge verdict",
+      "asciiMap": "+-----------------+\n| QUESTION 9c     |\n|                 |\n|       | ANCHOR  |\n+-------+---------+"
+    },
+    {
+      "id": "ST07",
+      "name": "Visual Strategy Equation",
+      "category": "statement",
+      "grid": "F62",
+      "geometry": "12:eq(A+B=C)/3x(4:note[t])",
+      "dgs": "ST07|F62|12:eq(A+B=C)/3x(4:note[t])|ed|T5|L,D|b0|SPLIT-V",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T5",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-V",
+      "colSig": "12",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Value or growth equation with 3 explanatory notes below",
+      "asciiMap": "+-----------------+\n| [ A ] x [ B ]=C |\n+-----+-----+-----+\n|note1|note2|note3|\n+-----+-----+-----+"
+    },
+    {
+      "id": "KP01",
+      "name": "Single Monument Number",
+      "category": "kpi",
+      "grid": "Ff",
+      "geometry": "5:heronum+7:stack(3)[v,h]",
+      "dgs": "KP01|Ff|5:heronum+7:stack(3)[v,h]|ed|T5-T6|L,D,A|b0|RAIL-L",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T5-T6",
+      "poles": [
+        "L",
+        "D",
+        "A"
+      ],
+      "maxbox": "b0",
+      "topo": "RAIL-L",
+      "colSig": "5:7",
+      "dom": "KPI",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "One 112px+ headline stat paired with 3 drivers on right",
+      "asciiMap": "+------+----------+\n| +42% | 1. Driv1 |\n| HERO |----------|\n| KPI  | 2. Driv2 |\n|  5c  | 3. Driv3 |\n+------+----------+"
+    },
+    {
+      "id": "KP02",
+      "name": "KPI Belt + Stage (A5)",
+      "category": "kpi",
+      "grid": "Faf",
+      "geometry": "4x(3:kpi)/8:chart[st]+4:stack(3)[v]/12:rail",
+      "dgs": "KP02|Faf|4x(3:kpi)/8:chart[st]+4:stack(3)[v]/12:rail|ed|T4|L,D|b0|SPLIT-H",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "8:4",
+      "dom": "KPI",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Top 4-KPI ribbon above 8:4 chart + drivers and bottom rail",
+      "asciiMap": "+---+---+---+-----+\n|K1 |K2 |K3 | K4  |\n+-----------+-----+\n| CHART 8c  |3pt  |\n+-----------------+"
+    },
+    {
+      "id": "KP03",
+      "name": "1+3 Metric Hierarchy",
+      "category": "kpi",
+      "grid": "Ff",
+      "geometry": "5:herokpi[sf]+7:stack(3)[h]",
+      "dgs": "KP03|Ff|5:herokpi[sf]+7:stack(3)[h]|ed|T4-T5|L,D|b1|RAIL-L",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T4-T5",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "RAIL-L",
+      "colSig": "5:7",
+      "dom": "KPI",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Dominant KPI surface card on left + 3 subordinate stats on right",
+      "asciiMap": "+------+----------+\n| HERO | Stat A   |\n| KPI  |----------|\n| [sf] | Stat B   |\n|  5c  | Stat C   |\n+------+----------+"
+    },
+    {
+      "id": "KP04",
+      "name": "Crosshair Quad KPIs",
+      "category": "kpi",
+      "grid": "F2",
+      "geometry": "6:kpi+6:kpi[v]/6:kpi[t]+6:kpi[t,v]",
+      "dgs": "KP04|F2|6:kpi+6:kpi[v]/6:kpi[t]+6:kpi[t,v]|ed|T5|L,D|b0|QUAD-COL",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T5",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "QUAD-COL",
+      "colSig": "6:6",
+      "dom": "KPI",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Four equal-weight metrics on clean 1px crosshair rules",
+      "asciiMap": "+--------+--------+\n| KPI 1  | KPI 2  |\n+--------+--------+\n| KPI 3  | KPI 4  |\n+--------+--------+"
+    },
+    {
+      "id": "KP05",
+      "name": "Metric Trajectory Trio",
+      "category": "kpi",
+      "grid": "F32",
+      "geometry": "4:kpi+4:kpi[v]+4:kpi[v]/12:chart[st]",
+      "dgs": "KP05|F32|4:kpi+4:kpi[v]+4:kpi[v]/12:chart[st]|ed|T4|L,D|b0|SPLIT-V",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-V",
+      "colSig": "12",
+      "dom": "CHART",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Three milestones Base -> Actual -> Target above full chart",
+      "asciiMap": "+-----+-----+-----+\n|BASE | ACT | TGT |\n+-----+-----+-----+\n| FULL CHART 12c  |\n+-----------------+"
+    },
+    {
+      "id": "KP06",
+      "name": "Scorecard Progress Ledger",
+      "category": "kpi",
+      "grid": "Ff",
+      "geometry": "4:score[sf]+8:bars(6)[h]",
+      "dgs": "KP06|Ff|4:score[sf]+8:bars(6)[h]|st|T3-T4|L,D|b1|RAIL-L",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "RAIL-L",
+      "colSig": "4:8",
+      "dom": "KPI",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Readiness score card + 6 horizontal target vs actual bars",
+      "asciiMap": "+-----+-----------+\n| 87% | [====   ] |\n|SCORE| [====== ] |\n|[sf] | [===    ] |\n+-----+-----------+"
+    },
+    {
+      "id": "KP07",
+      "name": "North Star & Driver Tree",
+      "category": "kpi",
+      "grid": "Ff",
+      "geometry": "4:northstar[inv]+8:grid(2x2)[h]",
+      "dgs": "KP07|Ff|4:northstar[inv]+8:grid(2x2)[h]|st|T3-T4|L,D|b1|RAIL-L",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "RAIL-L",
+      "colSig": "4:8",
+      "dom": "KPI",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Inverted North Star anchor on left + 4 lever contribution cells",
+      "asciiMap": "+-----+-----+-----+\n|NORTH| L1  | L2  |\n|STAR +-----+-----+\n|[inv]| L3  | L4  |\n+-----+-----+-----+"
+    },
+    {
+      "id": "DT01",
+      "name": "Hero Chart + Insight Rail (A2)",
+      "category": "evidence",
+      "grid": "Ff",
+      "geometry": "8:chart[st]+4:stack(3)[v,h]",
+      "dgs": "DT01|Ff|8:chart[st]+4:stack(3)[v,h]|ed|T3-T4|L,D|b0|SPLIT-H",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "8:4",
+      "dom": "CHART",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Primary chart proof paired with 3 numbered conclusions",
+      "asciiMap": "+-----------+-----+\n|   CHART   | 1.  |\n|  [stretch]| 2.  |\n|    8c     | 3.  |\n+-----------+-----+"
+    },
+    {
+      "id": "DT02",
+      "name": "Story-First Mirrored Chart",
+      "category": "evidence",
+      "grid": "Ff",
+      "geometry": "5:narrative+kpi+7:chart[st]",
+      "dgs": "DT02|Ff|5:narrative+kpi+7:chart[st]|ed|T3-T4|L,D|b0|SPLIT-H",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "5:7",
+      "dom": "CHART",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Narrative & KPI thesis on left supported by chart on right",
+      "asciiMap": "+------+----------+\n| KPI  |  CHART   |\n| THES | [stretch]|\n|  5c  |    7c    |\n+------+----------+"
+    },
+    {
+      "id": "DT03",
+      "name": "Panoramic Annotated Chart",
+      "category": "evidence",
+      "grid": "F",
+      "geometry": "12:chart[st]/3x(4:note[t])",
+      "dgs": "DT03|F|12:chart[st]/3x(4:note[t])|ed|T3-T4|L,D|b0|SPLIT-V",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-V",
+      "colSig": "12",
+      "dom": "CHART",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Full-width time series above 3 phase callout notes",
+      "asciiMap": "+-----------------+\n| FULL CHART 12c  |\n+-----+-----+-----+\n|Ph1  |Ph2  |Ph3  |\n+-----+-----+-----+"
+    },
+    {
+      "id": "DT04",
+      "name": "Small Multiples Grid (FT)",
+      "category": "evidence",
+      "grid": "F",
+      "geometry": "3x(4:chart[st])/3x(4:chart[st])/12:rail",
+      "dgs": "DT04|F|3x(4:chart[st])/3x(4:chart[st])/12:rail|st|T2-T3|L,D|b0|TRI-COL",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T2-T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "TRI-COL",
+      "colSig": "4:4:4",
+      "dom": "CHART",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "3 to 6 same-scale mini charts comparing cohorts or regions",
+      "asciiMap": "+-----+-----+-----+\n| Ch1 | Ch2 | Ch3 |\n| Ch4 | Ch5 | Ch6 |\n+-----------------+"
+    },
+    {
+      "id": "DT05",
+      "name": "Dual Chart Contrast",
+      "category": "evidence",
+      "grid": "F",
+      "geometry": "6:chart[st]+6:chart[st]/12:rail",
+      "dgs": "DT05|F|6:chart[st]+6:chart[st]/12:rail|ed-st|T3|L,D|b0|SPLIT-H",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "6:6",
+      "dom": "CHART",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Two paired charts contrasting volume vs margin or price",
+      "asciiMap": "+--------+--------+\n|CHART A |CHART B |\n|   6c   |   6c   |\n+--------+--------+\n| == RAIL BOTTOM==|"
+    },
+    {
+      "id": "DT06",
+      "name": "Table + Chart Synthesis (A3)",
+      "category": "evidence",
+      "grid": "Ff",
+      "geometry": "7:table[st]+5:(chart[st];kpi[t])",
+      "dgs": "DT06|Ff|7:table[st]+5:(chart[st];kpi[t])|st|T2-T3|L,D|b0|SPLIT-H",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T2-T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "7:5",
+      "dom": "TABLE",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Data table on left paired with trend chart and total KPI on right",
+      "asciiMap": "+---------+-------+\n|  TABLE  | CHART |\n|  [st]   +-------+\n|   7c    | KPI   |\n+---------+-------+"
+    },
+    {
+      "id": "DT07",
+      "name": "Share-Bar 100% Decomposition",
+      "category": "evidence",
+      "grid": "Faf",
+      "geometry": "12:propbar/7:table[st]+5:stack(3)[v]/12:rail",
+      "dgs": "DT07|Faf|12:propbar/7:table[st]+5:stack(3)[v]/12:rail|st|T3|L,D|b0|SPLIT-H",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "7:5",
+      "dom": "TABLE",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Full-width 100% proportion bar above breakdown table & insights",
+      "asciiMap": "+-----------------+\n| [===|==|==|===] |\n+---------+-------+\n| TABLE7c | 3pt5c |\n+-----------------+"
+    },
+    {
+      "id": "DT08",
+      "name": "Bridge Waterfall + Sensitivity",
+      "category": "evidence",
+      "grid": "Ff",
+      "geometry": "8:waterfall[st]+4:scenrange[v]",
+      "dgs": "DT08|Ff|8:waterfall[st]+4:scenrange[v]|st|T3|L,D|b0|SPLIT-H",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "8:4",
+      "dom": "CHART",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Value bridge waterfall on left + sensitivity table on right",
+      "asciiMap": "+-----------+-----+\n| WATERFALL |SENS |\n|   [st]    | RNG |\n|    8c     | 4c  |\n+-----------+-----+"
+    },
+    {
+      "id": "CM01",
+      "name": "Polarity Before / After",
+      "category": "comparison",
+      "grid": "F",
+      "geometry": "6:rows(4)[sf,sy]+6:rows(4)[inv,sy]/12:rail",
+      "dgs": "CM01|F|6:rows(4)[sf,sy]+6:rows(4)[inv,sy]/12:rail|st|T3-T4|S,L|b2|SPLIT-H",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "S",
+        "L"
+      ],
+      "maxbox": "b2",
+      "topo": "SPLIT-H",
+      "colSig": "6:6",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Crisp Old vs New contrast across 4 synchronized criteria",
+      "asciiMap": "+--------+--------+\n| BEFORE | AFTER  |\n|  [sf]  | [inv]  |\n|  4 rows| 4 rows |\n+--------+--------+"
+    },
+    {
+      "id": "CM02",
+      "name": "Before -> Lever -> After",
+      "category": "comparison",
+      "grid": "Ff",
+      "geometry": "4:col[sy]+4:col[sf,sy]+4:col[inv,sy]",
+      "dgs": "CM02|Ff|4:col[sy]+4:col[sf,sy]+4:col[inv,sy]|st|T3|L,S|b2|TRI-COL",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "S"
+      ],
+      "maxbox": "b2",
+      "topo": "TRI-COL",
+      "colSig": "4:4:4",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Three-stage transformation chain: pain -> mechanism -> outcome",
+      "asciiMap": "+-----+-----+-----+\n|PAIN |LEVER|GAIN |\n|     |[sf] |[inv]|\n|sync |sync |sync |\n+-----+-----+-----+"
+    },
+    {
+      "id": "CM03",
+      "name": "Competitive Feature Matrix",
+      "category": "comparison",
+      "grid": "F",
+      "geometry": "12:matrix(focuscol)[st]/12:rail",
+      "dgs": "CM03|F|12:matrix(focuscol)[st]/12:rail|st-do|T2-T3|L,D|b0|MATRIX",
+      "densities": [
+        "structured",
+        "dossier"
+      ],
+      "scaleRange": "T2-T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "MATRIX",
+      "colSig": "12",
+      "dom": "MATRIX",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Multi-competitor comparison table with highlighted winning column",
+      "asciiMap": "+-----------------+\n| COMP MATRIX [st]|\n| [col* focus]    |\n+-----------------+\n| == RAIL BOTTOM==|"
+    },
+    {
+      "id": "CM04",
+      "name": "Scenario Scale Trio (A7)",
+      "category": "comparison",
+      "grid": "F",
+      "geometry": "4:scen[sy]+4:scen[sf,sy]+4:scen[sy]/12:rail",
+      "dgs": "CM04|F|4:scen[sy]+4:scen[sf,sy]+4:scen[sy]/12:rail|st|T3|L,D|b1|TRI-COL",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "TRI-COL",
+      "colSig": "4:4:4",
+      "dom": "TABLE",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Conservative / Base / Upside aligned financial scenarios",
+      "asciiMap": "+-----+-----+-----+\n| MIN |BASE | MAX |\n|sync |[sf] |sync |\n+-----+-----+-----+\n| == RAIL BOTTOM==|"
+    },
+    {
+      "id": "CM05",
+      "name": "Continuum Spectrum Sliders",
+      "category": "comparison",
+      "grid": "Ff",
+      "geometry": "8:sliders(5)[h]+4:stack(3)[v]",
+      "dgs": "CM05|Ff|8:sliders(5)[h]+4:stack(3)[v]|ed-st|T3-T4|L,D|b0|SPLIT-H",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "8:4",
+      "dom": "DIAGRAM",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Four to five Pole A <-> Pole B strategic tradeoff bars",
+      "asciiMap": "+-----------+-----+\n| A --o-- B |WHY  |\n| A ----o B |NOW  |\n| A -o--- B |3pt  |\n+-----------+-----+"
+    },
+    {
+      "id": "CM06",
+      "name": "Incumbents vs Winner Split",
+      "category": "comparison",
+      "grid": "Ff",
+      "geometry": "4:stack(3)[h]+8:winner[sf]",
+      "dgs": "CM06|Ff|4:stack(3)[h]+8:winner[sf]|st|T3|L,D|b1|RAIL-L",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "RAIL-L",
+      "colSig": "4:8",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Compact constraints of legacy options vs winning solution case",
+      "asciiMap": "+-----+-----------+\n| LEG |  WINNER   |\n| 3pt |   PROOF   |\n| 4c  | [sf]  8c  |\n+-----+-----------+"
+    },
+    {
+      "id": "CM07",
+      "name": "Pros / Risks / Mitigation",
+      "category": "comparison",
+      "grid": "F",
+      "geometry": "3x(4:col[t])/12:rail",
+      "dgs": "CM07|F|3x(4:col[t])/12:rail|st|T3|L,D|b0|TRI-COL",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "TRI-COL",
+      "colSig": "4:4:4",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Balanced committee appraisal: Upside / Risks / Mitigations",
+      "asciiMap": "+-----+-----+-----+\n|PROS |RISKS|MITIG|\n| 4c  | 4c  | 4c  |\n+-----+-----+-----+\n| == RAIL BOTTOM==|"
+    },
+    {
+      "id": "PR01",
+      "name": "Horizontal Phase Rail (A6)",
+      "category": "timeline",
+      "grid": "Fafa",
+      "geometry": "12:axis/4x(3:phase)/12:rail",
+      "dgs": "PR01|Fafa|12:axis/4x(3:phase)/12:rail|st|T3|L,D|b0|QUAD-COL",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "QUAD-COL",
+      "colSig": "3:3:3:3",
+      "dom": "FLOW",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Four-phase roadmap anchored by timeline axis and bottom rail",
+      "asciiMap": "+-----------------+\n| Q1->Q2->Q3->Q4  |\n+---+---+---+-----+\n|P1 |P2 |P3 | P4  |\n+-----------------+"
+    },
+    {
+      "id": "PR02",
+      "name": "Vertical Stepper + Detail",
+      "category": "timeline",
+      "grid": "Ff",
+      "geometry": "4:steps(5)[h]+8:rows(5)[v,h,sy]",
+      "dgs": "PR02|Ff|4:steps(5)[h]+8:rows(5)[v,h,sy]|st-do|T2-T3|L,D|b0|RAIL-L",
+      "densities": [
+        "structured",
+        "dossier"
+      ],
+      "scaleRange": "T2-T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "RAIL-L",
+      "colSig": "4:8",
+      "dom": "FLOW",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Linear process steps on left aligned with specs/KPIs on right",
+      "asciiMap": "+-----+-----------+\n| 01  | Step spec |\n| 02  | Input/KPI |\n| 03  | Outcome   |\n+-----+-----------+"
+    },
+    {
+      "id": "PR03",
+      "name": "Multi-Track Swimlane (Gantt)",
+      "category": "timeline",
+      "grid": "F",
+      "geometry": "12:swimlanes(4x4)[st]/12:rail",
+      "dgs": "PR03|F|12:swimlanes(4x4)[st]/12:rail|do|T2|L,D|b0|FLOW",
+      "densities": [
+        "dossier"
+      ],
+      "scaleRange": "T2",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "FLOW",
+      "colSig": "12",
+      "dom": "FLOW",
+      "ruSafe": false,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Parallel Q1-Q4 delivery swimlanes across Product/Tech/GTM/Ops",
+      "asciiMap": "+-----------------+\n| Prod |==|  |    |\n| Tech |  |===|   |\n| GTM  |    |==== |\n+-----------------+"
+    },
+    {
+      "id": "PR04",
+      "name": "Conversion Funnel Cascade",
+      "category": "timeline",
+      "grid": "Ff",
+      "geometry": "7:funnel(5)[st]+5:stack(5)[v,h,sy]",
+      "dgs": "PR04|Ff|7:funnel(5)[st]+5:stack(5)[v,h,sy]|ed-st|T3|L,D|b0|SPLIT-H",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "7:5",
+      "dom": "FLOW",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Step-down conversion funnel paired with drop-off levers",
+      "asciiMap": "+---------+-------+\n| [=====] | Lever1|\n|  [===]  | Lever2|\n|   [=]   | Lever3|\n+---------+-------+"
+    },
+    {
+      "id": "PR05",
+      "name": "Maturity Escalation Stairs",
+      "category": "timeline",
+      "grid": "G8",
+      "geometry": "1:3,6:3=s1[t]+4:3,4:5=s2[t]+7:3,2:7=s3[t]+10:3,1:8=s4[inv]",
+      "dgs": "PR05|G8|1:3,6:3=s1[t]+4:3,4:5=s2[t]+7:3,2:7=s3[t]+10:3,1:8=s4[inv]|ed-st|T3-T4|L,D|b1|FLOW",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "FLOW",
+      "colSig": "G8",
+      "dom": "FLOW",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Ascending 4-stage capability ladder reaching target state",
+      "asciiMap": "+---+---+---+-----+\n|   |   |   | S4  |\n|   |   |S3 |[inv]|\n|   |S2 |   |     |\n|S1 |   |   |     |\n+---+---+---+-----+"
+    },
+    {
+      "id": "PR06",
+      "name": "Weighted Now / Next / Later",
+      "category": "timeline",
+      "grid": "F",
+      "geometry": "5:now[sf]+4:next[v]+3:later[v]/12:rail",
+      "dgs": "PR06|F|5:now[sf]+4:next[v]+3:later[v]/12:rail|st|T3|L,D|b1|TRI-COL",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "TRI-COL",
+      "colSig": "5:4:3",
+      "dom": "FLOW",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Time horizon weighted 5:4:3 toward immediate execution details",
+      "asciiMap": "+------+-----+----+\n| NOW  |NEXT |LAT |\n| [sf] | 4c  | 3c |\n+------+-----+----+\n| == RAIL BOTTOM==|"
+    },
+    {
+      "id": "PR07",
+      "name": "Stage-Gate Branching Flow",
+      "category": "timeline",
+      "grid": "F62",
+      "geometry": "12:flow(gate)/6:criteria[t]+6:fallback[t,v]",
+      "dgs": "PR07|F62|12:flow(gate)/6:criteria[t]+6:fallback[t,v]|st|T3|L,D|b0|SPLIT-V",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-V",
+      "colSig": "12",
+      "dom": "FLOW",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Go/No-Go decision gate flow above pass criteria and fallback",
+      "asciiMap": "+-----------------+\n| GATE -> GO/STOP |\n+--------+--------+\n|CRIT 6c |FALLB 6c|\n+--------+--------+"
+    },
+    {
+      "id": "AR01",
+      "name": "Layered Stack + Sidebars",
+      "category": "architecture",
+      "grid": "Ff",
+      "geometry": "2:vbar[sf]+8:layers(4)[h]+2:vbar[sf]",
+      "dgs": "AR01|Ff|2:vbar[sf]+8:layers(4)[h]+2:vbar[sf]|st-do|T2-T3|L,D|b2|FLOW",
+      "densities": [
+        "structured",
+        "dossier"
+      ],
+      "scaleRange": "T2-T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b2",
+      "topo": "FLOW",
+      "colSig": "2:8:2",
+      "dom": "DIAGRAM",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Platform layers L0..L3 flanked by cross-cutting Security & Ops",
+      "asciiMap": "+--+---------+----+\n|S | Layer 3 | O  |\n|E | Layer 2 | P  |\n|C | Layer 1 | S  |\n+--+---------+----+"
+    },
+    {
+      "id": "AR02",
+      "name": "Linear Data-Flow Pipeline",
+      "category": "architecture",
+      "grid": "F",
+      "geometry": "12:pipeline(5nodes)/3x(4:sla[t])",
+      "dgs": "AR02|F|12:pipeline(5nodes)/3x(4:sla[t])|st|T3|L,D|b0|SPLIT-V",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-V",
+      "colSig": "12",
+      "dom": "DIAGRAM",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "End-to-end 5-stage system pipeline above 3 SLA bands",
+      "asciiMap": "+-----------------+\n| [1]->[2]->[3]   |\n+-----+-----+-----+\n|SLA1 |SLA2 |SLA3 |\n+-----+-----+-----+"
+    },
+    {
+      "id": "AR03",
+      "name": "Hub-and-Spoke Ecosystem",
+      "category": "architecture",
+      "grid": "G8",
+      "geometry": "1:4,1:8=spokesL[h]+5:4,2:6=hub[inv]+9:4,1:8=spokesR[h]",
+      "dgs": "AR03|G8|1:4,1:8=spokesL[h]+5:4,2:6=hub[inv]+9:4,1:8=spokesR[h]|ed-st|T3|D,L|b1|RING",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "D",
+        "L"
+      ],
+      "maxbox": "b1",
+      "topo": "RING",
+      "colSig": "G8",
+      "dom": "DIAGRAM",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Central core platform hub flanked by external channels & sinks",
+      "asciiMap": "+----+------+-----+\n|IN1 |      |OUT1 |\n|IN2 | HUB  |OUT2 |\n|IN3 |[inv] |OUT3 |\n+----+------+-----+"
+    },
+    {
+      "id": "AR04",
+      "name": "Growth Flywheel + Metrics",
+      "category": "architecture",
+      "grid": "Ff",
+      "geometry": "6:loop(4)+6:stack(4)[v,h]",
+      "dgs": "AR04|Ff|6:loop(4)+6:stack(4)[v,h]|ed-st|T3-T4|L,D|b0|RING",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "RING",
+      "colSig": "6:6",
+      "dom": "DIAGRAM",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Closed-loop compounding flywheel diagram + 4 stage metrics",
+      "asciiMap": "+--------+--------+\n|  /-->\\ | Stage1 |\n| (LOOP) | Stage2 |\n|  \\<--/ | Stage3 |\n+--------+--------+"
+    },
+    {
+      "id": "AR05",
+      "name": "Control Plane vs Data Plane",
+      "category": "architecture",
+      "grid": "F",
+      "geometry": "12:plane(3)[sf]/12:bus/12:plane(4)",
+      "dgs": "AR05|F|12:plane(3)[sf]/12:bus/12:plane(4)|st-do|T2-T3|L,D|b1|SPLIT-V",
+      "densities": [
+        "structured",
+        "dossier"
+      ],
+      "scaleRange": "T2-T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "SPLIT-V",
+      "colSig": "12",
+      "dom": "DIAGRAM",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Horizontal split between orchestration plane, bus, and runtime",
+      "asciiMap": "+-----------------+\n| CONTROL PLANE   |\n| == EVENT BUS == |\n| DATA PLANE      |\n+-----------------+"
+    },
+    {
+      "id": "AR06",
+      "name": "Channel-to-Service Topology",
+      "category": "architecture",
+      "grid": "Ff",
+      "geometry": "3:sources[sf]+9:matrix(services)",
+      "dgs": "AR06|Ff|3:sources[sf]+9:matrix(services)|do|T2|L,D|b1|RAIL-L",
+      "densities": [
+        "dossier"
+      ],
+      "scaleRange": "T2",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "RAIL-L",
+      "colSig": "3:9",
+      "dom": "DIAGRAM",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Touchpoints rail on left mapped across service integration grid",
+      "asciiMap": "+---+-------------+\n|CH1| Svc Matrix  |\n|CH2| 9 cols      |\n|CH3|             |\n+---+-------------+"
+    },
+    {
+      "id": "AR07",
+      "name": "Code / API + Runtime Map",
+      "category": "architecture",
+      "grid": "Ff",
+      "geometry": "6:code[inv]+6:(diagram;metrics[t])",
+      "dgs": "AR07|Ff|6:code[inv]+6:(diagram;metrics[t])|ed-st|T3|D,L|b1|SPLIT-H",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "D",
+        "L"
+      ],
+      "maxbox": "b1",
+      "topo": "SPLIT-H",
+      "colSig": "6:6",
+      "dom": "DIAGRAM",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Developer pitch slide: live API contract on left + latency map",
+      "asciiMap": "+--------+--------+\n| API {} | SCHEMA |\n| CODE   +--------+\n| [inv]  | LATENC |\n+--------+--------+"
+    },
+    {
+      "id": "MX01",
+      "name": "Coordinate 2x2 Quadrant",
+      "category": "matrix",
+      "grid": "Ff",
+      "geometry": "8:quadxy[st]+4:stack(3)[v,h]",
+      "dgs": "MX01|Ff|8:quadxy[st]+4:stack(3)[v,h]|ed-st|T3|L,D|b0|MATRIX",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "MATRIX",
+      "colSig": "8:4",
+      "dom": "MATRIX",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "2-axis market positioning quadrant paired with 3 strategic notes",
+      "asciiMap": "+-----------+-----+\n|  Q2 | Q1* | 1.  |\n|-----+-----| 2.  |\n|  Q3 | Q4  | 3.  |\n+-----------+-----+"
+    },
+    {
+      "id": "MX02",
+      "name": "Symmetric 2x2 Strategic Grid",
+      "category": "matrix",
+      "grid": "F2",
+      "geometry": "6:quad+6:quad[v]/6:quad[t]+6:quad[t,v]",
+      "dgs": "MX02|F2|6:quad+6:quad[v]/6:quad[t]+6:quad[t,v]|st|T3|L,D|b0|MATRIX",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "MATRIX",
+      "colSig": "6:6",
+      "dom": "MATRIX",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "4 strategic quadrants separated by crisp 1px crosshair",
+      "asciiMap": "+--------+--------+\n| QUAD 1 | QUAD 2 |\n+--------+--------+\n| QUAD 3 | QUAD 4 |\n+--------+--------+"
+    },
+    {
+      "id": "MX03",
+      "name": "3x3 Risk / Impact Heatmap",
+      "category": "matrix",
+      "grid": "Ff",
+      "geometry": "7:heatmap(3x3)[st]+5:stack(4)[v,h]",
+      "dgs": "MX03|Ff|7:heatmap(3x3)[st]+5:stack(4)[v,h]|st-do|T2-T3|L,D|b0|MATRIX",
+      "densities": [
+        "structured",
+        "dossier"
+      ],
+      "scaleRange": "T2-T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "MATRIX",
+      "colSig": "7:5",
+      "dom": "MATRIX",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Likelihood x Impact governance heatmap + mitigation ledger",
+      "asciiMap": "+---------+-------+\n| [H][H]  | Mit1  |\n| [M][H]  | Mit2  |\n| [L][M]  | Mit3  |\n+---------+-------+"
+    },
+    {
+      "id": "MX04",
+      "name": "TAM / SAM / SOM Cascade",
+      "category": "matrix",
+      "grid": "Ff",
+      "geometry": "6:marketsize[st]+6:formula[v]",
+      "dgs": "MX04|Ff|6:marketsize[st]+6:formula[v]|ed-st|T3|L,D|b0|SPLIT-H",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "6:6",
+      "dom": "MATRIX",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Top-down market cascade + bottom-up <dc-formula-chain> proof",
+      "asciiMap": "+--------+--------+\n| [TAM]  | TAM x  |\n|  [SAM] | SAM x  |\n|   [SOM]| = SOM  |\n+--------+--------+"
+    },
+    {
+      "id": "MX05",
+      "name": "Value vs Effort Priority Map",
+      "category": "matrix",
+      "grid": "Ff",
+      "geometry": "8:quad2x2+4:focusplan[sf]",
+      "dgs": "MX05|Ff|8:quad2x2+4:focusplan[sf]|st|T3|L,D|b1|MATRIX",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "MATRIX",
+      "colSig": "8:4",
+      "dom": "MATRIX",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Quick Wins / Big Bets 2x2 matrix + next-quarter execution card",
+      "asciiMap": "+-----------+-----+\n| WIN | BET |PLAN |\n|-----+-----| [sf]|\n| LOW | NO  |     |\n+-----------+-----+"
+    },
+    {
+      "id": "MX06",
+      "name": "Open Pillar Matrix (A4)",
+      "category": "matrix",
+      "grid": "F",
+      "geometry": "3x(4:col[t,sy])/12:rail",
+      "dgs": "MX06|F|3x(4:col[t,sy])/12:rail|st|T3|L,D|b0|TRI-COL",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "TRI-COL",
+      "colSig": "4:4:4",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "3-4 borderless strategic pillars with aligned bottom rail",
+      "asciiMap": "+-----+-----+-----+\n|PIL 1|PIL 2|PIL 3|\n|sync |sync |sync |\n+-----+-----+-----+\n| == RAIL BOTTOM==|"
+    },
+    {
+      "id": "MX07",
+      "name": "Triad Intersection (Venn)",
+      "category": "matrix",
+      "grid": "Ff",
+      "geometry": "6:venn3+6:stack(4)[v,h]",
+      "dgs": "MX07|Ff|6:venn3+6:stack(4)[v,h]|ed-st|T3-T4|L,D|b0|RING",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "RING",
+      "colSig": "6:6",
+      "dom": "DIAGRAM",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Three intersecting market/tech forces creating winning wedge",
+      "asciiMap": "+--------+--------+\n|  (A)(B)| Force1 |\n|   (*)  | Force2 |\n|   (C)  | Wedge* |\n+--------+--------+"
+    },
+    {
+      "id": "ED01",
+      "name": "Rail + Operator Rows (A8)",
+      "category": "dossier",
+      "grid": "Ff",
+      "geometry": "3:rail[sf]+9:rowdossier(5)[st]",
+      "dgs": "ED01|Ff|3:rail[sf]+9:rowdossier(5)[st]|do|T2|L,D|b1|RAIL-L",
+      "densities": [
+        "dossier"
+      ],
+      "scaleRange": "T2",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "RAIL-L",
+      "colSig": "3:9",
+      "dom": "TABLE",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Left analytical rail + 4-7 uniform horizontal competitor rows",
+      "asciiMap": "+---+-------------+\n| R | Row 1       |\n| A | Row 2       |\n| I | Row 3       |\n| L | Row 4..6    |\n+---+-------------+"
+    },
+    {
+      "id": "ED02",
+      "name": "Dual-Column Findings (A9)",
+      "category": "dossier",
+      "grid": "F",
+      "geometry": "6:findings(5)[h]+6:findings(5)[v,h]/12:rail",
+      "dgs": "ED02|F|6:findings(5)[h]+6:findings(5)[v,h]/12:rail|st-do|T2-T3|L,D|b0|SPLIT-H",
+      "densities": [
+        "structured",
+        "dossier"
+      ],
+      "scaleRange": "T2-T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "6:6",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "6-10 numbered analytical takeaways with bold 10/90 scan anchors",
+      "asciiMap": "+--------+--------+\n| 1..5   | 6..10  |\n| [bold] | [bold] |\n+--------+--------+\n| == RAIL BOTTOM==|"
+    },
+    {
+      "id": "ED03",
+      "name": "Rail + Synced Card Matrix",
+      "category": "dossier",
+      "grid": "Ff",
+      "geometry": "3:rail[sf]+9:cardmatrix(3x2)[sy]",
+      "dgs": "ED03|Ff|3:rail[sf]+9:cardmatrix(3x2)[sy]|dd|T1-T2|L,D|b6|RAIL-L",
+      "densities": [
+        "deep-dossier"
+      ],
+      "scaleRange": "T1-T2",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b6",
+      "topo": "RAIL-L",
+      "colSig": "3:9",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        220,
+        480
+      ],
+      "ruWords": [
+        180,
+        400
+      ],
+      "whenToUse": "Deep 6-cell structured dossier with synced footer metrics",
+      "asciiMap": "+---+----+---+----+\n| R | C1 |C2 | C3 |\n| A +----+---+----+\n| I | C4 |C5 | C6 |\n+---+----+---+----+"
+    },
+    {
+      "id": "ED04",
+      "name": "Magazine 3-Col + Pull-Quote",
+      "category": "dossier",
+      "grid": "Ff",
+      "geometry": "4:prose+4:(quote[inv];prose)+4:prose[v]",
+      "dgs": "ED04|Ff|4:prose+4:(quote[inv];prose)+4:prose[v]|do|T2|L|b1|TRI-COL",
+      "densities": [
+        "dossier"
+      ],
+      "scaleRange": "T2",
+      "poles": [
+        "L"
+      ],
+      "maxbox": "b1",
+      "topo": "TRI-COL",
+      "colSig": "4:4:4",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Editorial 3-column reading spread with contrasting center quote",
+      "asciiMap": "+-----+-----+-----+\n|TXT1 |QUOTE|TXT3 |\n|     |[inv]|     |\n|     |TXT2 |     |\n+-----+-----+-----+"
+    },
+    {
+      "id": "ED05",
+      "name": "Executive Memo + Margin Notes",
+      "category": "dossier",
+      "grid": "Ff",
+      "geometry": "8:memo[h]+4:margins[v]",
+      "dgs": "ED05|Ff|8:memo[h]+4:margins[v]|do|T2|L,D|b0|SPLIT-H",
+      "densities": [
+        "dossier"
+      ],
+      "scaleRange": "T2",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "8:4",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Structured 6-point memo prose with right margin citations",
+      "asciiMap": "+-----------+-----+\n| Para 1    |Src1 |\n| Para 2    |Src2 |\n| Para 3    |Src3 |\n+-----------+-----+"
+    },
+    {
+      "id": "ED06",
+      "name": "Annotated Artifact Teardown",
+      "category": "dossier",
+      "grid": "Ff",
+      "geometry": "3:stack(3L)[h]+6:artifact[sf]+3:stack(3R)[h]",
+      "dgs": "ED06|Ff|3:stack(3L)[h]+6:artifact[sf]+3:stack(3R)[h]|st|T2-T3|L,D|b1|TRI-COL",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T2-T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "TRI-COL",
+      "colSig": "3:6:3",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Central document/UI/contract flanked by left & right callouts",
+      "asciiMap": "+---+-------+-----+\n|L1 |       | R1  |\n|L2 | ARTIF | R2  |\n|L3 | [sf]  | R3  |\n+---+-------+-----+"
+    },
+    {
+      "id": "ED07",
+      "name": "Objection / Q&A Ledger",
+      "category": "dossier",
+      "grid": "Ff",
+      "geometry": "12:qarows(4)[h]",
+      "dgs": "ED07|Ff|12:qarows(4)[h]|st-do|T2-T3|L,D|b0|FULL-12",
+      "densities": [
+        "structured",
+        "dossier"
+      ],
+      "scaleRange": "T2-T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "FULL-12",
+      "colSig": "12",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "4-5 key committee objections paired horizontally with hard proof",
+      "asciiMap": "+-----------------+\n| Q1 | Answer + # |\n| Q2 | Answer + # |\n| Q3 | Answer + # |\n+-----------------+"
+    },
+    {
+      "id": "SH01",
+      "name": "Object + Narrative 2x2 (A10)",
+      "category": "showcase",
+      "grid": "Ff",
+      "geometry": "5:object[bl]+7:grid(2x2)[h]",
+      "dgs": "SH01|Ff|5:object[bl]+7:grid(2x2)[h]|ed|T3-T4|L,D|b0|RAIL-L",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "RAIL-L",
+      "colSig": "5:7",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "3D render or cutout object on left paired with 2x2 benefits",
+      "asciiMap": "+-----+-----+-----+\n| 3D  | F1  | F2  |\n| OBJ +-----+-----+\n| [bl]| F3  | F4  |\n+-----+-----+-----+"
+    },
+    {
+      "id": "SH02",
+      "name": "Desktop Hero + 3 Callouts",
+      "category": "showcase",
+      "grid": "F68",
+      "geometry": "12:desktopframe/3x(4:feat[t])",
+      "dgs": "SH02|F68|12:desktopframe/3x(4:feat[t])|ed|T3-T4|D,L|b1|SPLIT-V",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "D",
+        "L"
+      ],
+      "maxbox": "b1",
+      "topo": "SPLIT-V",
+      "colSig": "12",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Large product dashboard frame above 3 crisp capability captions",
+      "asciiMap": "+-----------------+\n| [DESKTOP FRAME] |\n+-----+-----+-----+\n|Cap1 |Cap2 |Cap3 |\n+-----+-----+-----+"
+    },
+    {
+      "id": "SH03",
+      "name": "Triple Mobile Walkthrough",
+      "category": "showcase",
+      "grid": "Ff",
+      "geometry": "3x(4:phone+cap)",
+      "dgs": "SH03|Ff|3x(4:phone+cap)|ed|T4|D,L|b3|TRI-COL",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T4",
+      "poles": [
+        "D",
+        "L"
+      ],
+      "maxbox": "b3",
+      "topo": "TRI-COL",
+      "colSig": "4:4:4",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Three-step mobile user journey across three device frames",
+      "asciiMap": "+-----+-----+-----+\n| [P1]| [P2]| [P3]|\n| Stp1| Stp2| Stp3|\n+-----+-----+-----+"
+    },
+    {
+      "id": "SH04",
+      "name": "Aligned Modular Bento 12x8",
+      "category": "showcase",
+      "grid": "G8",
+      "geometry": "1:6,1:5=main[sf]+7:6,1:2=kpi[inv]+7:3,3:3=f1[sf]+10:3,3:3=f2[sf]+1:12,6:3=bar[sf]",
+      "dgs": "SH04|G8|1:6,1:5=main[sf]+7:6,1:2=kpi[inv]+7:3,3:3=f1[sf]+10:3,3:3=f2[sf]+1:12,6:3=bar[sf]|ed|T3-T4|D,L|b5|BENTO",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "D",
+        "L"
+      ],
+      "maxbox": "b5",
+      "topo": "BENTO",
+      "colSig": "G8",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Apple-grade 12x8 aligned Bento showcase with zero dead gaps",
+      "asciiMap": "+--------+--------+\n| MAIN   | KPI*   |\n| 6x5    +---+----+\n|        |F1 | F2 |\n+--------+---+----+\n| FULL FOOTER 12c |\n+-----------------+"
+    },
+    {
+      "id": "SH05",
+      "name": "UI Anatomy with Pins",
+      "category": "showcase",
+      "grid": "Ff",
+      "geometry": "7:screenpins+5:legend(5)[v,h]",
+      "dgs": "SH05|Ff|7:screenpins+5:legend(5)[v,h]|st|T3|L,D|b1|SPLIT-H",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "SPLIT-H",
+      "colSig": "7:5",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Annotated UI screenshot with numbered pins + 5-item legend",
+      "asciiMap": "+---------+-------+\n| [UI (1) | 1. .. |\n|   (2)   | 2. .. |\n|   (3)]  | 3. .. |\n+---------+-------+"
+    },
+    {
+      "id": "SH06",
+      "name": "Before / After UI Contrast",
+      "category": "showcase",
+      "grid": "F",
+      "geometry": "6:screenOld+6:screenNew[inv]/12:rail",
+      "dgs": "SH06|F|6:screenOld+6:screenNew[inv]/12:rail|ed|T3-T4|D,L|b2|SPLIT-H",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "D",
+        "L"
+      ],
+      "maxbox": "b2",
+      "topo": "SPLIT-H",
+      "colSig": "6:6",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Side-by-side UX redesign impact with summary delta bar",
+      "asciiMap": "+--------+--------+\n| OLD UI | NEW UI |\n|        | [inv]  |\n+--------+--------+\n| == RAIL BOTTOM==|"
+    },
+    {
+      "id": "SH07",
+      "name": "Full-Bleed + Floating Glass",
+      "category": "showcase",
+      "grid": "G8",
+      "geometry": "1:12,1:8=media[bl]+8:5,5:4=spec[gl]",
+      "dgs": "SH07|G8|1:12,1:8=media[bl]+8:5,5:4=spec[gl]|sc-ed|T4-T5|D,L|b1|FULL-12",
+      "densities": [
+        "sculptural",
+        "editorial"
+      ],
+      "scaleRange": "T4-T5",
+      "poles": [
+        "D",
+        "L"
+      ],
+      "maxbox": "b1",
+      "topo": "FULL-12",
+      "colSig": "G8",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "Full-bleed visual stage with single optical glass spec overlay",
+      "asciiMap": "+-----------------+\n|                 |\n| BLEED   +-----+ |\n|         |GLASS| |\n+---------+-----+ +"
+    },
+    {
+      "id": "EC01",
+      "name": "3-Tier Pricing Ladder",
+      "category": "economics",
+      "grid": "Ff",
+      "geometry": "4:tier[sf,sy]+4:tier[inv,sy]+4:tier[sf,sy]",
+      "dgs": "EC01|Ff|4:tier[sf,sy]+4:tier[inv,sy]+4:tier[sf,sy]|st|T3|L,D|b3|TRI-COL",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b3",
+      "topo": "TRI-COL",
+      "colSig": "4:4:4",
+      "dom": "TABLE",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Three commercial tiers with highlighted middle recommended plan",
+      "asciiMap": "+-----+-----+-----+\n|TIER1|TIER2|TIER3|\n|[sf] |[inv]| [sf]|\n|rows |rows |rows |\n+-----+-----+-----+"
+    },
+    {
+      "id": "EC02",
+      "name": "Unit Economics Chain",
+      "category": "economics",
+      "grid": "Ff",
+      "geometry": "7:formulachain[st]+5:stack(3kpi)[v,h]",
+      "dgs": "EC02|Ff|7:formulachain[st]+5:stack(3kpi)[v,h]|st|T3|L,D|b0|SPLIT-H",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "7:5",
+      "dom": "TABLE",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Step-by-step contribution margin formula + LTV/CAC/Payback",
+      "asciiMap": "+---------+-------+\n| ARPU -  | LTV   |\n| COGS =  | CAC   |\n| MARGIN  | PAYB  |\n+---------+-------+"
+    },
+    {
+      "id": "EC03",
+      "name": "P&L 5-Year + Visual Trio",
+      "category": "economics",
+      "grid": "F62",
+      "geometry": "12:table(pnl)[st]/6:chart[st]+6:stack(3)[v]",
+      "dgs": "EC03|F62|12:table(pnl)[st]/6:chart[st]+6:stack(3)[v]|do|T2|L,D|b0|SPLIT-V",
+      "densities": [
+        "dossier"
+      ],
+      "scaleRange": "T2",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-V",
+      "colSig": "12",
+      "dom": "TABLE",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Condensed 5Y P&L table above margin chart and key assumptions",
+      "asciiMap": "+-----------------+\n| 5Y P&L TABLE    |\n+--------+--------+\n| CHART  | ASSUMP |\n+--------+--------+"
+    },
+    {
+      "id": "EC04",
+      "name": "Use of Funds + Milestones",
+      "category": "economics",
+      "grid": "Faf",
+      "geometry": "12:propbar/3x(4:bucket[t])/12:rail",
+      "dgs": "EC04|Faf|12:propbar/3x(4:bucket[t])/12:rail|st|T3|L,D|b0|TRI-COL",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "TRI-COL",
+      "colSig": "4:4:4",
+      "dom": "TABLE",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "100% funding allocation strip above 3 milestone-tied buckets",
+      "asciiMap": "+-----------------+\n| [===|====|====] |\n+-----+-----+-----+\n|Eng  |GTM  |Ops  |\n+-----+-----+-----+"
+    },
+    {
+      "id": "EC05",
+      "name": "Monetization Streams Split",
+      "category": "economics",
+      "grid": "Ff",
+      "geometry": "5:chart(mix)[st]+7:table(streams)[st]",
+      "dgs": "EC05|Ff|5:chart(mix)[st]+7:table(streams)[st]|st|T3|L,D|b0|SPLIT-H",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "5:7",
+      "dom": "TABLE",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Revenue mix donut/stacked bar left + pricing mechanics table right",
+      "asciiMap": "+------+----------+\n| DONUT| STREAMS  |\n| MIX  |  TABLE   |\n|  5c  |    7c    |\n+------+----------+"
+    },
+    {
+      "id": "EC06",
+      "name": "Sensitivity + Break-Even",
+      "category": "economics",
+      "grid": "Ff",
+      "geometry": "6:heatmap(sens)[st]+6:chart(breakeven)[st]",
+      "dgs": "EC06|Ff|6:heatmap(sens)[st]+6:chart(breakeven)[st]|st-do|T2-T3|L,D|b0|SPLIT-H",
+      "densities": [
+        "structured",
+        "dossier"
+      ],
+      "scaleRange": "T2-T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-H",
+      "colSig": "6:6",
+      "dom": "MATRIX",
+      "ruSafe": true,
+      "enWords": [
+        130,
+        320
+      ],
+      "ruWords": [
+        110,
+        260
+      ],
+      "whenToUse": "Price x Volume sensitivity grid paired with break-even trajectory",
+      "asciiMap": "+--------+--------+\n| PRICE  | BREAK- |\n| x VOL  |  EVEN  |\n| HEATMP | CURVE  |\n+--------+--------+"
+    },
+    {
+      "id": "CL01",
+      "name": "Executive Team + Logos",
+      "category": "closing",
+      "grid": "F",
+      "geometry": "4x(3:bio)/12:logostrip[t]",
+      "dgs": "CL01|F|4x(3:bio)/12:logostrip[t]|ed-st|T3|L,D|b0|QUAD-COL",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "QUAD-COL",
+      "colSig": "3:3:3:3",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Four leadership bios above prior-company credential strip",
+      "asciiMap": "+---+---+---+-----+\n|B1 |B2 |B3 | B4  |\n+---+---+---+-----+\n| LOGOS / PEDIGR  |\n+-----------------+"
+    },
+    {
+      "id": "CL02",
+      "name": "Lead / Founder Spotlight",
+      "category": "closing",
+      "grid": "Ff",
+      "geometry": "4:portrait[bl]+8:(bio;stack(3)[h])",
+      "dgs": "CL02|Ff|4:portrait[bl]+8:(bio;stack(3)[h])|ed|T4|L,D|b0|RAIL-L",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "RAIL-L",
+      "colSig": "4:8",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Full-height portrait on left paired with bio and 3 highlights",
+      "asciiMap": "+-----+-----------+\n|     | BIO       |\n|PORT +-----------+\n| 4c  | Track 1-3 |\n+-----+-----------+"
+    },
+    {
+      "id": "CL03",
+      "name": "Logo Wall + Proof Quotes",
+      "category": "closing",
+      "grid": "F62",
+      "geometry": "12:logogrid(5x2)/6:quote[t]+6:quote[t,v]",
+      "dgs": "CL03|F62|12:logogrid(5x2)/6:quote[t]+6:quote[t,v]|ed|T3-T4|L,D|b0|SPLIT-V",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b0",
+      "topo": "SPLIT-V",
+      "colSig": "12",
+      "dom": "MEDIA",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Enterprise customer grid above two verified proof quotes",
+      "asciiMap": "+-----------------+\n| [][][][][] grid |\n+--------+--------+\n|QUOTE 1 |QUOTE 2 |\n+--------+--------+"
+    },
+    {
+      "id": "CL04",
+      "name": "Case Study Trio",
+      "category": "closing",
+      "grid": "Ff",
+      "geometry": "4:challenge[t]+4:solution[t]+4:impact[inv]",
+      "dgs": "CL04|Ff|4:challenge[t]+4:solution[t]+4:impact[inv]|ed-st|T3-T4|L,D|b1|TRI-COL",
+      "densities": [
+        "editorial",
+        "structured"
+      ],
+      "scaleRange": "T3-T4",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "TRI-COL",
+      "colSig": "4:4:4",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Client proof triptych: Challenge -> Deployment -> Impact block",
+      "asciiMap": "+-----+-----+-----+\n|CHAL |SOL  |IMPAC|\n|     |     |[inv]|\n+-----+-----+-----+"
+    },
+    {
+      "id": "CL05",
+      "name": "Closing Action Board",
+      "category": "closing",
+      "grid": "F",
+      "geometry": "8:actiontable[st]+4:decision[sf]/12:rail",
+      "dgs": "CL05|F|8:actiontable[st]+4:decision[sf]/12:rail|st|T3|L,D|b1|SPLIT-H",
+      "densities": [
+        "structured"
+      ],
+      "scaleRange": "T3",
+      "poles": [
+        "L",
+        "D"
+      ],
+      "maxbox": "b1",
+      "topo": "SPLIT-H",
+      "colSig": "8:4",
+      "dom": "TABLE",
+      "ruSafe": true,
+      "enWords": [
+        75,
+        190
+      ],
+      "ruWords": [
+        60,
+        155
+      ],
+      "whenToUse": "Executive boardroom closing with next steps table & decision ask",
+      "asciiMap": "+-----------+-----+\n| NEXT      | ASK |\n| STEPS TBL | [sf]|\n+-----------+-----+\n| == RAIL BOTTOM==|"
+    },
+    {
+      "id": "CL06",
+      "name": "Ask & Deal Terms",
+      "category": "closing",
+      "grid": "Ff",
+      "geometry": "5:askhero[inv]+7:grid(2x2)[h]",
+      "dgs": "CL06|Ff|5:askhero[inv]+7:grid(2x2)[h]|ed|T4|D,A,L|b1|RAIL-L",
+      "densities": [
+        "editorial"
+      ],
+      "scaleRange": "T4",
+      "poles": [
+        "D",
+        "A",
+        "L"
+      ],
+      "maxbox": "b1",
+      "topo": "RAIL-L",
+      "colSig": "5:7",
+      "dom": "KPI",
+      "ruSafe": true,
+      "enWords": [
+        45,
+        130
+      ],
+      "ruWords": [
+        35,
+        110
+      ],
+      "whenToUse": "Investor pitch closing with funding amount + 4 term highlights",
+      "asciiMap": "+------+----+-----+\n| $18M |Use |Runw |\n| ASK  +----+-----+\n| [inv]|Mile|Cont |\n+------+----+-----+"
+    },
+    {
+      "id": "CL07",
+      "name": "Minimalist Sign-Off & QR",
+      "category": "closing",
+      "grid": "G8",
+      "geometry": "1:8,2:4=signoff+1:4,6:3=empty[ps]+8:5,6:3=contact+qr[t]",
+      "dgs": "CL07|G8|1:8,2:4=signoff+1:4,6:3=empty[ps]+8:5,6:3=contact+qr[t]|sc|T5-T6|D,A,L|b0|HERO",
+      "densities": [
+        "sculptural"
+      ],
+      "scaleRange": "T5-T6",
+      "poles": [
+        "D",
+        "A",
+        "L"
+      ],
+      "maxbox": "b0",
+      "topo": "HERO",
+      "colSig": "G8",
+      "dom": "TEXT",
+      "ruSafe": true,
+      "enWords": [
+        15,
+        55
+      ],
+      "ruWords": [
+        12,
+        48
+      ],
+      "whenToUse": "Clean keynote finale with parting thesis and contact/QR block",
+      "asciiMap": "+-----------------+\n| FINAL THESIS 8c |\n|       +---------+ \n|       |QR+CONTAC|\n+-------+---------+"
+    }
+  ]
+}

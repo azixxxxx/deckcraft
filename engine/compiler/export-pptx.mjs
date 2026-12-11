@@ -478,12 +478,19 @@ function addTypedChart(slide, item, pptx, chartOverrides = [], nextChartIdxRef, 
   const accentHex = cleanColorHex(st.accent || palette.accent, 'FF0032');
   const accent2Hex = cleanColorHex(st.accent2 || palette.accent2, '1E5AA8');
   const baseHex = cleanColorHex(st.baseBar || data.barColor, darkSurface ? 'C8C3F6' : '7FA7E5');
+  const rawThemeScale = Array.isArray(st.chartScale) && st.chartScale.length
+    ? st.chartScale
+    : Array.isArray(packTokens.chartScale) && packTokens.chartScale.length
+      ? packTokens.chartScale
+      : null;
+  const themeScaleHex = rawThemeScale ? rawThemeScale.map((c) => cleanColorHex(c, baseHex)) : null;
 
   // OOXML <c:numFmt> requires canonical '.' as decimal placeholder (localized by PowerPoint/Calc);
   // using literal ',' in formatCode mis-scales values (e.g. 25.2 -> 25, 1.0 -> 01).
   const allNumericVals = [
     ...(data.series || []).flatMap((s) => s.values || []),
     ...(data.items || []).map((it) => it.value),
+    ...(data.segments || []).map((it) => it.value),
   ]
     .map((v) => Number(v))
     .filter((v) => Number.isFinite(v));
@@ -559,7 +566,11 @@ function addTypedChart(slide, item, pptx, chartOverrides = [], nextChartIdxRef, 
 
   // 1. Donut / Doughnut chart
   if (isDonut) {
-    let labels = Array.isArray(data.categories) ? data.categories : [];
+    let labels = Array.isArray(data.categories)
+      ? data.categories
+      : Array.isArray(data.labels)
+        ? data.labels
+        : [];
     let values = [];
     let sliceColors = Array.isArray(data.colors)
       ? data.colors.map((c) => cleanColorHex(c, baseHex))
@@ -568,12 +579,20 @@ function addTypedChart(slide, item, pptx, chartOverrides = [], nextChartIdxRef, 
         : null;
     let seriesName = 'Share';
 
-    if (Array.isArray(data.items) && data.items.length > 0) {
-      labels = data.items.map((it) => String(it.label ?? it.name ?? ''));
-      values = data.items.map((it) => Number(it.value) || 0);
+    const donutItems = Array.isArray(data.items) && data.items.length > 0
+      ? data.items
+      : Array.isArray(data.segments) && data.segments.length > 0
+        ? data.segments
+        : null;
+
+    if (donutItems) {
+      labels = donutItems.map((it) => String(it.label ?? it.name ?? ''));
+      values = donutItems.map((it) => Number(it.value) || 0);
       if (!sliceColors) {
-        const defaultPalette = [accentHex, baseHex, accent2Hex, mutedHex, '8B95A5', 'D0D7E2'];
-        sliceColors = data.items.map((it, i) =>
+        const defaultPalette = themeScaleHex
+          ? [accentHex, ...themeScaleHex.filter((c) => c !== accentHex)]
+          : [accentHex, baseHex, accent2Hex, mutedHex, '8B95A5', 'D0D7E2'];
+        sliceColors = donutItems.map((it, i) =>
           it.color ? cleanColorHex(it.color, defaultPalette[i % defaultPalette.length]) : defaultPalette[i % defaultPalette.length]
         );
       }
@@ -586,7 +605,9 @@ function addTypedChart(slide, item, pptx, chartOverrides = [], nextChartIdxRef, 
     }
 
     if (!sliceColors || sliceColors.length === 0) {
-      const defaultPalette = [accentHex, baseHex, accent2Hex, mutedHex, '8B95A5', 'D0D7E2'];
+      const defaultPalette = themeScaleHex
+        ? [accentHex, ...themeScaleHex.filter((c) => c !== accentHex)]
+        : [accentHex, baseHex, accent2Hex, mutedHex, '8B95A5', 'D0D7E2'];
       sliceColors = values.map((_, i) => defaultPalette[i % defaultPalette.length]);
     }
 
@@ -678,8 +699,10 @@ function addTypedChart(slide, item, pptx, chartOverrides = [], nextChartIdxRef, 
 
   const lineStartHex = cleanColorHex(data.lineColor, accentHex);
   const defaultSeriesPalette = isLine
-    ? [lineStartHex, accent2Hex, baseHex, mutedHex, '8B95A5']
-    : [baseHex, accent2Hex, accentHex, mutedHex, '8B95A5'];
+    ? [lineStartHex, accent2Hex, baseHex, ...(themeScaleHex && themeScaleHex.length > 3 ? themeScaleHex.slice(3) : [mutedHex, '8B95A5'])]
+    : themeScaleHex && themeScaleHex.length >= 3
+      ? themeScaleHex
+      : [baseHex, accent2Hex, accentHex, mutedHex, '8B95A5'];
   const chartColors = data.series.map((s, idx) => {
     if (s.color) return cleanColorHex(s.color, baseHex);
     return defaultSeriesPalette[idx % defaultSeriesPalette.length];

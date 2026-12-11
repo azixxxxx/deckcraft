@@ -50,7 +50,7 @@
 }
 
 .dc-slide {
-  background: #07080B;
+  background: var(--dc-bg);
   color: var(--dc-fg);
   padding: 64px 80px;
 }
@@ -117,5 +117,5 @@
   line-height: 1.4;
   color: var(--dc-fg);
   padding: 16px;
-  border-bottom: 1px solid rgba(243, 241, 234, 0.08);
+  border-bottom: 1px solid var(--dc-border);
 }

@@ -35,12 +35,13 @@
 }
 
 .dc-slide {
-  background: #0B0E16;
+  background: var(--dc-bg);
   color: var(--dc-fg);
   padding: 64px 80px;
 }
 
 .dc-hero-title {
+  font-family: var(--dc-font-display);
   font-size: 80px;
   line-height: 1.06;
   font-weight: 700;
@@ -48,6 +49,7 @@
 }
 
 .dc-title {
+  font-family: var(--dc-font-display);
   font-size: 48px;
   line-height: 1.15;
   font-weight: 600;

@@ -12,12 +12,20 @@ import { CHROME_EXECUTABLE, resolveChromeExecutable, withCapturePage } from './c
 import { exportPdf } from './compiler/export-pdf.mjs';
 import { exportPptx } from './compiler/export-pptx.mjs';
 import { exportWeb } from './compiler/export-web.mjs';
+import { resolveWorldForConfig, loadVisualWorlds } from './compiler/resolve-world.mjs';
 import { extractSceneIR } from './compiler/scene-ir.mjs';
 import { applyAutoFitToAssembled, applyAutoFitToSources, runAutoFit } from './compiler/auto-fit.mjs';
+import { runBlueprint } from './library/blueprint.mjs';
+import { generateCatalogHtml, librarySearch, libraryStats, libraryVerify, listWorlds } from './library/catalog.mjs';
+import { listFonts, syncFonts } from './library/fonts.mjs';
+import { runIngest } from './library/ingest.mjs';
+import { runInspire } from './library/inspire.mjs';
+import { recordBuildHistory } from './library/store.mjs';
 import { renderGridOverlaySheet, renderPreviewsAndSheet, resolveSofficePath, verifyPptxWithLibreOffice } from './qa/contact-sheet.mjs';
 import { runCopyfit } from './qa/copyfit.mjs';
 import { runDomLint } from './qa/dom-lint.mjs';
 import { lintPdf, lintPptx } from './qa/ooxml-lint.mjs';
+import { runVarietyLint } from './qa/variety-lint.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -82,10 +90,91 @@ function slugify(str) {
   );
 }
 
+function buildCoverHtmlBySignature(coverSig, title, isEn) {
+  const lead = isEn
+    ? 'Concise strategic thesis supported by verified operational metrics.'
+    : 'Ключевой стратегический тезис на основе проверенных операционных данных.';
+  const ey = isEn ? '01 · STRATEGIC BRIEF' : '01 · СТРАТЕГИЧЕСКИЙ БРИФ';
+
+  if (coverSig === 'poster-split') {
+    return `<section class="dc-slide" data-slide-kind="cover" data-topology="split-h" data-pattern="CV03" data-scale="T5" style="padding:0;">
+  <div class="dc-grid" data-cols="12" data-rows="8" style="height:100%;padding:0;gap:0;">
+    <div class="dc-zone" data-col="1" data-col-span="7" data-row="1" data-row-span="8" style="padding:64px;display:flex;flex-direction:column;justify-content:space-between;">
+      <div class="dc-eyebrow">${ey}</div>
+      <h1 class="dc-hero-title" style="margin:0;">${title}</h1>
+      <p class="dc-lead" style="margin:0;">${lead}</p>
+    </div>
+    <div class="dc-zone is-accent-zone" data-col="8" data-col-span="5" data-row="1" data-row-span="8" style="padding:64px;display:flex;flex-direction:column;justify-content:flex-end;">
+      <div class="dc-kpi-num" style="color:inherit;">+42%</div>
+      <p style="margin:8px 0 0;color:inherit;opacity:0.9;">${isEn ? 'Target upside across FY26-FY28' : 'Целевой эффект на горизонте 2026-2028'}</p>
+    </div>
+  </div>
+  <aside data-notes>Constructivist cover split.</aside>
+</section>\n`;
+  }
+  if (coverSig === 'monograph-centered') {
+    return `<section class="dc-slide" data-slide-kind="cover" data-topology="hero" data-pattern="CV02" data-editorial-pause="true" data-scale="T5" style="justify-content:center;align-items:center;text-align:center;">
+  <div style="max-width:1180px;display:flex;flex-direction:column;align-items:center;gap:28px;">
+    <div class="dc-eyebrow">${ey}</div>
+    <h1 class="dc-hero-title" style="margin:0;">${title}</h1>
+    <div class="dc-rule" style="max-width:220px;"></div>
+    <p class="dc-lead" style="max-width:880px;margin:0;">${lead}</p>
+  </div>
+  <aside data-notes>Monograph centered cover.</aside>
+</section>\n`;
+  }
+  if (coverSig === 'datasheet-spec') {
+    return `<section class="dc-slide" data-slide-kind="cover" data-topology="quad-col" data-pattern="CV07" data-scale="T5" style="justify-content:space-between;">
+  <div style="display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--dc-border);padding-bottom:16px;">
+    <div class="dc-eyebrow">${ey}</div>
+    <div class="dc-eyebrow">SPEC REV 2.3 · 2026</div>
+  </div>
+  <div style="max-width:1260px;">
+    <h1 class="dc-hero-title" style="margin:0;">${title}</h1>
+    <p class="dc-lead" style="margin-top:24px;">${lead}</p>
+  </div>
+  <div class="dc-hairline-cols" style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;">
+    <div><div class="dc-eyebrow">${isEn ? 'HORIZON' : 'ГОРИЗОНТ'}</div><strong>2026-2030</strong></div>
+    <div><div class="dc-eyebrow">${isEn ? 'TARGET' : 'ЦЕЛЬ'}</div><strong>+42% ROI</strong></div>
+    <div><div class="dc-eyebrow">${isEn ? 'CADENCE' : 'РЕЖИМ'}</div><strong>BOARD</strong></div>
+    <div><div class="dc-eyebrow">${isEn ? 'STATUS' : 'СТАТУС'}</div><strong>ACTIVE</strong></div>
+  </div>
+  <aside data-notes>Technical spec opener.</aside>
+</section>\n`;
+  }
+  if (coverSig === 'cinema-widescreen') {
+    return `<section class="dc-slide" data-slide-kind="cover" data-topology="full-12" data-pattern="CV02" data-scale="T6" style="justify-content:flex-end;">
+  <div style="max-width:1280px;display:flex;flex-direction:column;gap:24px;margin-bottom:40px;">
+    <div class="dc-eyebrow">${ey}</div>
+    <h1 class="dc-hero-title" style="margin:0;">${title}</h1>
+    <p class="dc-lead" style="margin:0;max-width:960px;">${lead}</p>
+  </div>
+  <aside data-notes>Cinema widescreen opener.</aside>
+</section>\n`;
+  }
+  // magazine-asymmetric / deal-opener / default
+  return `<section class="dc-slide" data-slide-kind="cover" data-topology="cover" data-pattern="CV01" data-scale="T5" style="justify-content: space-between;">
+  <div class="dc-eyebrow">${ey}</div>
+  <div style="max-width: 1120px;">
+    <h1 class="dc-hero-title" style="margin:0;">${title}</h1>
+    <p class="dc-lead" style="margin-top: 28px;">${lead}</p>
+  </div>
+  <div class="dc-rule"></div>
+  <aside data-notes>${isEn ? 'Opening thesis and strategic framing.' : 'Вступительный тезис выступления.'}</aside>
+</section>\n`;
+}
+
 async function cmdInit(pos, flags) {
   const dir = resolveDeckDir(flags, pos[1]);
-  const packId = flags.pack || 'editorial-swiss';
-  const register = flags.register || (packId === 'ascii-brutalist' ? 'showcase' : 'pitch');
+  const worldId = flags.world || null;
+  let worldObj = null;
+  if (worldId) {
+    const worldsMeta = await loadVisualWorlds();
+    worldObj = worldsMeta.worlds.find((w) => w.id === worldId);
+    if (!worldObj) throw new Error(`Unknown world "${worldId}". Run "deckcraft worlds" to list available worlds.`);
+  }
+  const packId = flags.pack || worldObj?.basePack || 'editorial-swiss';
+  const register = flags.register || worldObj?.registers?.[0] || (packId === 'ascii-brutalist' ? 'showcase' : 'pitch');
   const track = flags.track || 'fast';
   const format = flags.format || '16x9';
   const readingMode = flags.reading || (register === 'showcase' ? 'present' : 'hybrid');
@@ -104,6 +193,7 @@ async function cmdInit(pos, flags) {
     title,
     slug: slugify(path.basename(dir)),
     pack: packId,
+    ...(worldObj ? { world: worldObj.id } : {}),
     format,
     visualRegister: register,
     readingMode,
@@ -119,25 +209,7 @@ async function cmdInit(pos, flags) {
   const isEn = !String(lang).toLowerCase().startsWith('ru');
   const coverHtml = scaffold?.coverHtml
     ? scaffold.coverHtml.replace(/\{\{title\}\}/g, title)
-    : isEn
-      ? `<section class="dc-slide" data-slide-kind="cover" data-topology="cover" data-scale="T5" style="justify-content: space-between;">
-  <div class="dc-eyebrow">01 · THESIS</div>
-  <div style="max-width: 1120px;">
-    <h1 class="dc-hero-title">${title}</h1>
-    <p class="dc-lead" style="margin-top: 28px;">Concise strategic subtitle summarizing the core thesis of the deck.</p>
-  </div>
-  <div class="dc-rule"></div>
-  <aside data-notes>Opening thesis and strategic framing.</aside>
-</section>\n`
-      : `<section class="dc-slide" data-slide-kind="cover" data-topology="cover" data-scale="T5" style="justify-content: space-between;">
-  <div class="dc-eyebrow">01 · THESIS</div>
-  <div style="max-width: 1120px;">
-    <h1 class="dc-hero-title">${title}</h1>
-    <p class="dc-lead" style="margin-top: 28px;">Короткий подзаголовок с главным выводом презентации.</p>
-  </div>
-  <div class="dc-rule"></div>
-  <aside data-notes>Вступительный тезис выступления.</aside>
-</section>\n`;
+    : buildCoverHtmlBySignature(worldObj?.coverSignature || 'magazine-asymmetric', title, isEn);
 
   const contentHtml = scaffold?.contentHtml
     ? scaffold.contentHtml
@@ -204,7 +276,7 @@ async function cmdInit(pos, flags) {
   await fs.writeFile(path.join(dir, 'slides', '02-thesis.html'), contentHtml, 'utf8');
 
   console.log(
-    `Initialized DeckCraft V2 deck at ${dir} (pack=${packId}, format=${format}, reading=${readingMode}, register=${register})`
+    `Initialized DeckCraft V2.3 deck at ${dir} (pack=${packId}${worldObj ? `, world=${worldObj.id}` : ''}, format=${format}, reading=${readingMode}, register=${register})`
   );
 }
 
@@ -321,6 +393,7 @@ async function cmdBuild(pos, flags) {
     format: flags.format,
     reading: flags.reading,
     variant: flags.variant,
+    world: flags.world,
     chromeMode: flags['chrome-mode'],
   });
   const slug = assembled.config.slug || slugify(assembled.config.title);
@@ -338,6 +411,7 @@ async function cmdBuild(pos, flags) {
   const summary = {
     deck: assembled.config.title,
     pack: assembled.config.pack,
+    world: assembled.world?.id || assembled.config.world || null,
     format: assembled.stageSpec.format,
     readingMode: assembled.config.readingMode || null,
     variant: assembled.config.variant || null,
@@ -345,7 +419,7 @@ async function cmdBuild(pos, flags) {
     autoFit: enableAutoFit ? { enabled: true, adjustedSlides: 0, slides: [] } : null,
     needs3d: assembled.needs3d,
     outputs: {},
-    qa: { dom: null, pdf: null, pptx: null },
+    qa: { dom: null, variety: null, pdf: null, pptx: null },
   };
 
   let ir = null;
@@ -377,6 +451,13 @@ async function cmdBuild(pos, flags) {
           assembled.stageSpec
         );
       }
+    }
+
+    if (doQa) {
+      summary.qa.variety = await runVarietyLint(page, assembled, {
+        slidePngs: summary.preview?.slidePngs || [],
+        strict: Boolean(flags['strict-variety']),
+      });
     }
 
     if (targets.has('pdf')) {
@@ -445,10 +526,24 @@ async function cmdBuild(pos, flags) {
     'utf8'
   );
 
+  if (!slidesFilter) {
+    try {
+      await recordBuildHistory({
+        deckSlug: slug,
+        worldId: assembled.world?.id || assembled.config.world || null,
+        pack: assembled.config.pack || null,
+        dmi: summary.qa.variety?.dmi ?? null,
+      });
+    } catch {
+      // Ignore history write failure on read-only fs
+    }
+  }
+
   console.log(JSON.stringify(summary, null, 2));
 
   const allErrors = [
     ...(summary.qa.dom?.errors || []),
+    ...(summary.qa.variety?.errors || []),
     ...(summary.qa.pdf?.errors || []),
     ...(summary.qa.pptx?.errors || []),
   ];
@@ -529,19 +624,146 @@ async function cmdDoctor() {
   console.log(JSON.stringify(checks, null, 2));
 }
 
+async function cmdWorlds(flags) {
+  const res = await listWorlds({ genre: flags.genre, tone: flags.tone, lang: flags.lang });
+  if (flags.json) {
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+  console.log(`Visual Worlds (${res.count}):`);
+  for (const w of res.worlds) {
+    console.log(`  - ${w.id} [${w.polarity} | ${w.chromeGrammar} | ${w.fonts.display}+${w.fonts.body}] (${w.genres.join(', ')})`);
+  }
+}
+
+async function cmdInspire(pos, flags) {
+  const res = await runInspire({
+    brief: flags.brief || pos[1] || '',
+    reading: flags.reading,
+    register: flags.register,
+    format: flags.format,
+    lang: flags.lang,
+    slides: flags.slides,
+    brand: flags.brand,
+    diversity: flags.diversity,
+    excludeRecent: flags['exclude-recent'],
+    seed: flags.seed,
+    genre: flags.genre,
+    k: flags.k,
+  });
+  console.log(JSON.stringify(res, null, 2));
+}
+
+async function cmdBlueprint(pos, flags) {
+  const res = await runBlueprint({
+    plan: flags.plan || pos[1] || null,
+    world: flags.world,
+    role: flags.role,
+    density: flags.density,
+    lang: flags.lang,
+    avoidSigs: flags['avoid-sigs'],
+    k: flags.k,
+  });
+  console.log(JSON.stringify(res, null, 2));
+}
+
+async function cmdVarietyLint(pos, flags) {
+  const deckDir = resolveDeckDir(flags, pos[1]);
+  const assembled = await assembleCaptureHtml(deckDir, { world: flags.world });
+  let report = null;
+  await withCapturePage(assembled, async (page, { errors: runtimeErrors }) => {
+    if (runtimeErrors.length > 0) {
+      throw new Error(`Browser console/page errors:\n${runtimeErrors.join('\n')}`);
+    }
+    report = await runVarietyLint(page, assembled, { strict: Boolean(flags.strict) });
+  });
+  console.log(JSON.stringify(report, null, 2));
+  if (report?.errors?.length) process.exitCode = 1;
+}
+
+async function cmdFonts(pos, flags) {
+  const sub = pos[1] || 'list';
+  if (sub === 'sync') {
+    const res = await syncFonts({
+      world: flags.world,
+      families: flags.families,
+      all: Boolean(flags.all),
+    });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+  const res = await listFonts({ installedOnly: Boolean(flags.installed) });
+  console.log(JSON.stringify(res, null, 2));
+}
+
+async function cmdIngest(pos, flags) {
+  const res = await runIngest(pos[1] || null, {
+    scope: flags.scope,
+    vision: flags.vision,
+    commit: flags.commit,
+    verify: Boolean(flags.verify),
+    model: flags.model,
+    id: flags.id,
+  });
+  console.log(JSON.stringify(res, null, 2));
+}
+
+async function cmdLibrary(pos, flags) {
+  const sub = pos[1] || 'stats';
+  if (sub === 'stats') {
+    console.log(JSON.stringify(await libraryStats(), null, 2));
+    return;
+  }
+  if (sub === 'search') {
+    const res = await librarySearch({
+      query: flags.query || pos[2] || '',
+      lang: flags.lang,
+      type: flags.type,
+    });
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+  if (sub === 'verify') {
+    const res = await libraryVerify({
+      worlds: flags.worlds !== false,
+      blueprints: flags.blueprints !== false,
+      lang: flags.lang,
+    });
+    console.log(JSON.stringify(res, null, 2));
+    if (!res.ok) process.exitCode = 1;
+    return;
+  }
+  if (sub === 'catalog') {
+    const outPath = flags.out
+      ? path.resolve(flags.cwd || process.cwd(), flags.out)
+      : path.resolve(flags.cwd || process.cwd(), '.deckcraft', 'catalog.html');
+    const res = await generateCatalogHtml(outPath);
+    console.log(JSON.stringify(res, null, 2));
+    return;
+  }
+  throw new Error(`Unknown library subcommand: ${sub}`);
+}
+
 async function main() {
   const { positionals, flags } = parseArgs(process.argv.slice(2));
   const cmd = positionals[0] || 'help';
 
   const printHelp = () => {
-    console.log(`DeckCraft CLI v2.2.0
+    console.log(`DeckCraft CLI v2.3.0
 Usage:
-  deckcraft init [dir] --pack <pack|abs-path> [--format 16x9|a4] [--reading present|hybrid|read] [--lang en|ru] [--variant <name>] [--register showcase|pitch|boardroom] [--track fast|flagship]
+  deckcraft init [dir] [--world <world-id>] [--pack <pack|abs-path>] [--format 16x9|a4] [--reading present|hybrid|read] [--lang en|ru] [--variant <name>] [--register showcase|pitch|boardroom] [--track fast|flagship]
+  deckcraft worlds [--genre <tag>] [--tone light|tinted|dark] [--lang en|ru] [--json]
+  deckcraft inspire [--brief <path|text>] [--reading present|hybrid|read] [--register pitch|boardroom|showcase] [--lang en|ru] [--slides 10] [--brand <pack>] [--diversity balanced|high|wild] [--json]
+  deckcraft blueprint [--plan <deck.plan.json> | --role <role> --density <tier>] [--world <id>] [--lang en|ru] [--avoid-sigs <list>] [--json]
+  deckcraft variety-lint [--deck <dir>] [--strict] [--json]
+  deckcraft fonts [list|sync] [--world <id>] [--families <csv>] [--all] [--installed]
+  deckcraft ingest [<pdf|pptx|url|dir>] [--scope user|repo] [--vision prompt-pack|openrouter] [--commit <dna.json>] [--verify]
+  deckcraft library [stats|search|verify|catalog] [--query <q>] [--lang en,ru] [--out <path>]
   deckcraft assets plan [--deck <dir>] [--json]
   deckcraft assets cutout <image-path> [--out <path>] [--trim]
   deckcraft assets sync [--deck <dir>] [--provider auto|openrouter]
   deckcraft fit [--deck <dir>] [--slides 1,2] [--scale auto] [--apply] [--json]
-  deckcraft build [--deck <dir>] [--slides 1,2] [--target web,pdf,pptx] [--format 16x9|a4] [--reading present|hybrid|read] [--variant <name>] [--chrome-mode standard|az] [--auto-fit[=write|=off]] [--meta-profile blank|brand|profile] [--created-local <iso>] [--modified-local <iso>] [--qa] [--sheet] [--grid-overlay] [--verify-pptx] [--no-scrub]
+  deckcraft build [--deck <dir>] [--world <id>] [--slides 1,2] [--target web,pdf,pptx] [--format 16x9|a4] [--reading present|hybrid|read] [--variant <name>] [--chrome-mode standard|az] [--auto-fit[=write|=off]] [--meta-profile blank|brand|profile] [--created-local <iso>] [--modified-local <iso>] [--qa] [--strict-variety] [--sheet] [--grid-overlay] [--verify-pptx] [--no-scrub]
   deckcraft qa [--deck <dir>]
   deckcraft doctor`);
   };
@@ -552,6 +774,13 @@ Usage:
   }
 
   if (cmd === 'init') return cmdInit(positionals, flags);
+  if (cmd === 'worlds') return cmdWorlds(flags);
+  if (cmd === 'inspire') return cmdInspire(positionals, flags);
+  if (cmd === 'blueprint') return cmdBlueprint(positionals, flags);
+  if (cmd === 'variety-lint') return cmdVarietyLint(positionals, flags);
+  if (cmd === 'fonts') return cmdFonts(positionals, flags);
+  if (cmd === 'ingest') return cmdIngest(positionals, flags);
+  if (cmd === 'library') return cmdLibrary(positionals, flags);
   if (cmd === 'assets') return cmdAssets(positionals, flags);
   if (cmd === 'fit') return cmdFit(positionals, flags);
   if (cmd === 'build') return cmdBuild(positionals, flags);

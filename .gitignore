@@ -5,6 +5,7 @@ packs/*
 !packs/editorial-swiss/
 !packs/liquid-glass/
 !packs/spatial-dark-3d/
+!packs/_genome/
 packs/*/library
 examples/*
 !examples/showcase/

@@ -1,0 +1,512 @@
+{
+  "$schema": "deckcraft://fonts-registry/v1",
+  "version": "1.0.0",
+  "fonts": {
+    "Onest": {
+      "family": "Onest",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": true,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "Onest",
+      "fallbacks": ["\"Helvetica Neue\"", "system-ui", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Onest", "bold": false },
+        "500": { "face": "Onest Medium", "bold": false },
+        "600": { "face": "Onest SemiBold", "bold": false },
+        "700": { "face": "Onest", "bold": true }
+      }
+    },
+    "Unbounded": {
+      "family": "Unbounded",
+      "category": "display",
+      "cyrillic": true,
+      "coreBundled": true,
+      "weights": [400, 500, 600, 700, 900],
+      "googleFontsFamily": "Unbounded",
+      "fallbacks": ["\"Onest\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Unbounded", "bold": false },
+        "500": { "face": "Unbounded Medium", "bold": false },
+        "600": { "face": "Unbounded Medium", "bold": false },
+        "700": { "face": "Unbounded", "bold": true },
+        "900": { "face": "Unbounded Black", "bold": true }
+      }
+    },
+    "PT Serif": {
+      "family": "PT Serif",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": true,
+      "weights": [400, 700],
+      "googleFontsFamily": "PT+Serif",
+      "fallbacks": ["Georgia", "serif"],
+      "gdiFonts": {
+        "400": { "face": "PT Serif", "bold": false },
+        "700": { "face": "PT Serif", "bold": true }
+      }
+    },
+    "PT Mono": {
+      "family": "PT Mono",
+      "category": "mono",
+      "cyrillic": true,
+      "coreBundled": true,
+      "weights": [400, 700],
+      "googleFontsFamily": "PT+Mono",
+      "fallbacks": ["ui-monospace", "monospace"],
+      "gdiFonts": {
+        "400": { "face": "PT Mono", "bold": false },
+        "700": { "face": "PT Mono", "bold": true }
+      }
+    },
+    "Brygada 1918": {
+      "family": "Brygada 1918",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "Brygada+1918",
+      "fallbacks": ["\"PT Serif\"", "Georgia", "serif"],
+      "gdiFonts": {
+        "400": { "face": "Brygada 1918", "bold": false },
+        "600": { "face": "Brygada 1918 SemiBold", "bold": false },
+        "700": { "face": "Brygada 1918", "bold": true }
+      }
+    },
+    "Commissioner": {
+      "family": "Commissioner",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "Commissioner",
+      "fallbacks": ["\"Onest\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Commissioner", "bold": false },
+        "500": { "face": "Commissioner Medium", "bold": false },
+        "600": { "face": "Commissioner SemiBold", "bold": false },
+        "700": { "face": "Commissioner", "bold": true }
+      }
+    },
+    "IBM Plex Mono": {
+      "family": "IBM Plex Mono",
+      "category": "mono",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600],
+      "googleFontsFamily": "IBM+Plex+Mono",
+      "fallbacks": ["\"PT Mono\"", "monospace"],
+      "gdiFonts": {
+        "400": { "face": "IBM Plex Mono", "bold": false },
+        "500": { "face": "IBM Plex Mono Medium", "bold": false },
+        "600": { "face": "IBM Plex Mono SemiBold", "bold": false }
+      }
+    },
+    "IBM Plex Sans": {
+      "family": "IBM Plex Sans",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "IBM+Plex+Sans",
+      "fallbacks": ["\"Onest\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "IBM Plex Sans", "bold": false },
+        "500": { "face": "IBM Plex Sans Medium", "bold": false },
+        "600": { "face": "IBM Plex Sans SemiBold", "bold": false },
+        "700": { "face": "IBM Plex Sans", "bold": true }
+      }
+    },
+    "Bona Nova": {
+      "family": "Bona Nova",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 700],
+      "googleFontsFamily": "Bona+Nova",
+      "fallbacks": ["\"PT Serif\"", "serif"],
+      "gdiFonts": {
+        "400": { "face": "Bona Nova", "bold": false },
+        "700": { "face": "Bona Nova", "bold": true }
+      }
+    },
+    "Golos Text": {
+      "family": "Golos Text",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "Golos+Text",
+      "fallbacks": ["\"Onest\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Golos Text", "bold": false },
+        "500": { "face": "Golos Text Medium", "bold": false },
+        "600": { "face": "Golos Text SemiBold", "bold": false },
+        "700": { "face": "Golos Text", "bold": true }
+      }
+    },
+    "Tenor Sans": {
+      "family": "Tenor Sans",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400],
+      "googleFontsFamily": "Tenor+Sans",
+      "fallbacks": ["\"Golos Text\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Tenor Sans", "bold": false },
+        "700": { "face": "Tenor Sans", "bold": true }
+      }
+    },
+    "Oranienbaum": {
+      "family": "Oranienbaum",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400],
+      "googleFontsFamily": "Oranienbaum",
+      "fallbacks": ["\"PT Serif\"", "serif"],
+      "gdiFonts": {
+        "400": { "face": "Oranienbaum", "bold": false },
+        "700": { "face": "Oranienbaum", "bold": false }
+      }
+    },
+    "Manrope": {
+      "family": "Manrope",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "Manrope",
+      "fallbacks": ["\"Onest\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Manrope", "bold": false },
+        "500": { "face": "Manrope Medium", "bold": false },
+        "600": { "face": "Manrope SemiBold", "bold": false },
+        "700": { "face": "Manrope", "bold": true }
+      }
+    },
+    "Vollkorn": {
+      "family": "Vollkorn",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "Vollkorn",
+      "fallbacks": ["\"PT Serif\"", "serif"],
+      "gdiFonts": {
+        "400": { "face": "Vollkorn", "bold": false },
+        "600": { "face": "Vollkorn SemiBold", "bold": false },
+        "700": { "face": "Vollkorn", "bold": true }
+      }
+    },
+    "Literata": {
+      "family": "Literata",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "Literata",
+      "fallbacks": ["\"PT Serif\"", "serif"],
+      "gdiFonts": {
+        "400": { "face": "Literata", "bold": false },
+        "600": { "face": "Literata SemiBold", "bold": false },
+        "700": { "face": "Literata", "bold": true }
+      }
+    },
+    "Source Sans 3": {
+      "family": "Source Sans 3",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "Source+Sans+3",
+      "fallbacks": ["\"Onest\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Source Sans 3", "bold": false },
+        "500": { "face": "Source Sans 3 Medium", "bold": false },
+        "600": { "face": "Source Sans 3 SemiBold", "bold": false },
+        "700": { "face": "Source Sans 3", "bold": true }
+      }
+    },
+    "Source Serif 4": {
+      "family": "Source Serif 4",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 600, 700],
+      "googleFontsFamily": "Source+Serif+4",
+      "fallbacks": ["\"PT Serif\"", "serif"],
+      "gdiFonts": {
+        "400": { "face": "Source Serif 4", "bold": false },
+        "600": { "face": "Source Serif 4 SemiBold", "bold": false },
+        "700": { "face": "Source Serif 4", "bold": true }
+      }
+    },
+    "Wix Madefor Display": {
+      "family": "Wix Madefor Display",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [500, 600, 700],
+      "googleFontsFamily": "Wix+Madefor+Display",
+      "fallbacks": ["\"Onest\"", "sans-serif"],
+      "gdiFonts": {
+        "500": { "face": "Wix Madefor Display Medium", "bold": false },
+        "600": { "face": "Wix Madefor Display SemiBold", "bold": false },
+        "700": { "face": "Wix Madefor Display", "bold": true }
+      }
+    },
+    "Wix Madefor Text": {
+      "family": "Wix Madefor Text",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "Wix+Madefor+Text",
+      "fallbacks": ["\"Onest\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Wix Madefor Text", "bold": false },
+        "500": { "face": "Wix Madefor Text Medium", "bold": false },
+        "600": { "face": "Wix Madefor Text SemiBold", "bold": false },
+        "700": { "face": "Wix Madefor Text", "bold": true }
+      }
+    },
+    "JetBrains Mono": {
+      "family": "JetBrains Mono",
+      "category": "mono",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 700],
+      "googleFontsFamily": "JetBrains+Mono",
+      "fallbacks": ["\"PT Mono\"", "monospace"],
+      "gdiFonts": {
+        "400": { "face": "JetBrains Mono", "bold": false },
+        "500": { "face": "JetBrains Mono Medium", "bold": false },
+        "700": { "face": "JetBrains Mono", "bold": true }
+      }
+    },
+    "Geologica": {
+      "family": "Geologica",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "Geologica",
+      "fallbacks": ["\"Golos Text\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Geologica", "bold": false },
+        "500": { "face": "Geologica Medium", "bold": false },
+        "600": { "face": "Geologica SemiBold", "bold": false },
+        "700": { "face": "Geologica", "bold": true }
+      }
+    },
+    "Dela Gothic One": {
+      "family": "Dela Gothic One",
+      "category": "display",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400],
+      "googleFontsFamily": "Dela+Gothic+One",
+      "fallbacks": ["\"Unbounded\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Dela Gothic One", "bold": false },
+        "700": { "face": "Dela Gothic One", "bold": false }
+      }
+    },
+    "Podkova": {
+      "family": "Podkova",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [500, 700],
+      "googleFontsFamily": "Podkova",
+      "fallbacks": ["\"PT Serif\"", "serif"],
+      "gdiFonts": {
+        "500": { "face": "Podkova Medium", "bold": false },
+        "700": { "face": "Podkova", "bold": true }
+      }
+    },
+    "Fira Sans": {
+      "family": "Fira Sans",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 600, 700],
+      "googleFontsFamily": "Fira+Sans",
+      "fallbacks": ["\"Onest\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Fira Sans", "bold": false },
+        "500": { "face": "Fira Sans Medium", "bold": false },
+        "600": { "face": "Fira Sans SemiBold", "bold": false },
+        "700": { "face": "Fira Sans", "bold": true }
+      }
+    },
+    "Fira Mono": {
+      "family": "Fira Mono",
+      "category": "mono",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 700],
+      "googleFontsFamily": "Fira+Mono",
+      "fallbacks": ["\"PT Mono\"", "monospace"],
+      "gdiFonts": {
+        "400": { "face": "Fira Mono", "bold": false },
+        "500": { "face": "Fira Mono Medium", "bold": false },
+        "700": { "face": "Fira Mono", "bold": true }
+      }
+    },
+    "Alegreya": {
+      "family": "Alegreya",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 600, 700],
+      "googleFontsFamily": "Alegreya",
+      "fallbacks": ["\"PT Serif\"", "serif"],
+      "gdiFonts": {
+        "400": { "face": "Alegreya", "bold": false },
+        "700": { "face": "Alegreya", "bold": true }
+      }
+    },
+    "Alegreya Sans": {
+      "family": "Alegreya Sans",
+      "category": "sans",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400, 500, 700],
+      "googleFontsFamily": "Alegreya+Sans",
+      "fallbacks": ["\"Onest\"", "sans-serif"],
+      "gdiFonts": {
+        "400": { "face": "Alegreya Sans", "bold": false },
+        "500": { "face": "Alegreya Sans Medium", "bold": false },
+        "700": { "face": "Alegreya Sans", "bold": true }
+      }
+    },
+    "Sofia Sans Condensed": {
+      "family": "Sofia Sans Condensed",
+      "category": "display",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [600, 700],
+      "googleFontsFamily": "Sofia+Sans+Condensed",
+      "fallbacks": ["\"IBM Plex Sans\"", "sans-serif"],
+      "gdiFonts": {
+        "600": { "face": "Sofia Sans Condensed SemiBold", "bold": false },
+        "700": { "face": "Sofia Sans Condensed", "bold": true }
+      }
+    },
+    "Prata": {
+      "family": "Prata",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400],
+      "googleFontsFamily": "Prata",
+      "fallbacks": ["\"PT Serif\"", "serif"],
+      "gdiFonts": {
+        "400": { "face": "Prata", "bold": false },
+        "700": { "face": "Prata", "bold": false }
+      }
+    },
+    "Oswald": {
+      "family": "Oswald",
+      "category": "display",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [500, 600, 700],
+      "googleFontsFamily": "Oswald",
+      "fallbacks": ["\"IBM Plex Sans\"", "sans-serif"],
+      "gdiFonts": {
+        "500": { "face": "Oswald Medium", "bold": false },
+        "600": { "face": "Oswald SemiBold", "bold": false },
+        "700": { "face": "Oswald", "bold": true }
+      }
+    },
+    "Tektur": {
+      "family": "Tektur",
+      "category": "display",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [500, 600, 700],
+      "googleFontsFamily": "Tektur",
+      "fallbacks": ["\"Golos Text\"", "sans-serif"],
+      "gdiFonts": {
+        "500": { "face": "Tektur Medium", "bold": false },
+        "600": { "face": "Tektur SemiBold", "bold": false },
+        "700": { "face": "Tektur", "bold": true }
+      }
+    },
+    "Forum": {
+      "family": "Forum",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400],
+      "googleFontsFamily": "Forum",
+      "fallbacks": ["\"PT Serif\"", "serif"],
+      "gdiFonts": {
+        "400": { "face": "Forum", "bold": false },
+        "700": { "face": "Forum", "bold": false }
+      }
+    },
+    "Yeseva One": {
+      "family": "Yeseva One",
+      "category": "serif",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [400],
+      "googleFontsFamily": "Yeseva+One",
+      "fallbacks": ["\"PT Serif\"", "serif"],
+      "gdiFonts": {
+        "400": { "face": "Yeseva One", "bold": false },
+        "700": { "face": "Yeseva One", "bold": false }
+      }
+    },
+    "Jura": {
+      "family": "Jura",
+      "category": "display",
+      "cyrillic": true,
+      "coreBundled": false,
+      "weights": [500, 600, 700],
+      "googleFontsFamily": "Jura",
+      "fallbacks": ["\"Fira Sans\"", "sans-serif"],
+      "gdiFonts": {
+        "500": { "face": "Jura Medium", "bold": false },
+        "600": { "face": "Jura SemiBold", "bold": false },
+        "700": { "face": "Jura", "bold": true }
+      }
+    }
+  },
+  "proprietaryEquivalents": {
+    "Neue Haas Grotesk": "Golos Text",
+    "Helvetica Neue": "Golos Text",
+    "Helvetica": "Golos Text",
+    "Sohne": "Onest",
+    "Söhne": "Onest",
+    "Graphik": "Commissioner",
+    "Suisse Intl": "Wix Madefor Display",
+    "Inter": "Onest",
+    "Playfair Display": "Brygada 1918",
+    "Fraunces": "Vollkorn",
+    "Cormorant": "Oranienbaum",
+    "Cormorant Garamond": "Oranienbaum",
+    "Space Grotesk": "Geologica",
+    "Syne": "Unbounded",
+    "Druk": "Oswald",
+    "Druk Wide": "Unbounded",
+    "Editorial New": "Oranienbaum",
+    "Newsreader": "Source Serif 4",
+    "Plus Jakarta Sans": "Manrope",
+    "SF Pro": "Manrope",
+    "SF Pro Display": "Wix Madefor Display",
+    "SF Mono": "JetBrains Mono",
+    "Roboto": "Source Sans 3",
+    "Avenir Next": "Manrope",
+    "Montserrat": "Wix Madefor Display",
+    "Calibri": "Onest",
+    "Arial": "Golos Text",
+    "Georgia": "PT Serif",
+    "Times New Roman": "Brygada 1918"
+  }
+}

@@ -157,11 +157,31 @@ export class DcChart extends HTMLElement {
     const barDefault = spec.barColor || getCssVar(this, '--dc-chart-base', '#7FA7E5');
     const lineColor = spec.lineColor || accent;
 
+    const themeSeries = [];
+    for (let i = 1; i <= 6; i++) {
+      const sv = getCssVar(this, `--dc-chart-series-${i}`, '');
+      if (sv) themeSeries.push(sv);
+    }
+    const rawBarRad = getCssVar(this, '--dc-chart-bar-radius', '');
+    const barRadiusCap = rawBarRad !== '' && Number.isFinite(Number(rawBarRad))
+      ? Math.max(0, Number(rawBarRad))
+      : null;
+    const gridStyle = getCssVar(this, '--dc-chart-grid-style', 'solid');
+
     const palette = Array.isArray(spec.palette) && spec.palette.length
       ? spec.palette
       : type === 'line'
-        ? [lineColor, accent2, barDefault, ...DEFAULT_PALETTE.slice(3)]
-        : [barDefault, accent2, accent, ...DEFAULT_PALETTE.slice(3)];
+        ? [
+            lineColor,
+            accent2,
+            barDefault,
+            ...(themeSeries.length > 3 ? themeSeries.slice(3) : DEFAULT_PALETTE.slice(3)),
+          ]
+        : type === 'donut' && themeSeries.length >= 2
+          ? [accent, ...themeSeries.filter((c) => c.toLowerCase() !== accent.toLowerCase()), ...DEFAULT_PALETTE]
+          : themeSeries.length >= 2
+            ? [...themeSeries, ...DEFAULT_PALETTE.slice(themeSeries.length)]
+            : [barDefault, accent2, accent, ...DEFAULT_PALETTE.slice(3)];
 
     const rect = this.getBoundingClientRect();
     const W = Math.max(460, Math.round(rect.width || 720));
@@ -179,7 +199,7 @@ export class DcChart extends HTMLElement {
     }
 
     const svgH = spec.title || spec.unit ? Math.max(200, H - 36) : H;
-    const ctx = { spec, W, H: svgH, fg, muted, accent, accent2, border, barDefault, lineColor, palette };
+    const ctx = { spec, W, H: svgH, fg, muted, accent, accent2, border, barDefault, lineColor, palette, barRadiusCap, gridStyle };
 
     let svgBody = '';
     if (type === 'bar-horizontal') {
@@ -199,8 +219,9 @@ export class DcChart extends HTMLElement {
     this.innerHTML = `<div class="dc-chart-wrap" style="width:100%;height:100%;min-height:0;display:flex;flex-direction:column;"><!-- header -->${headerHtml}<svg class="dc-chart-svg" style="width:100%;flex:1 1 auto;min-height:0;display:block;" viewBox="0 0 ${W} ${svgH}" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg">${svgBody}</svg></div>`;
   }
 
-  _renderLegend(series, palette, W, y, fg) {
+  _renderLegend(series, palette, W, y, fg, barRadiusCap = null) {
     if (series.length <= 1) return '';
+    const swatchRx = barRadiusCap != null ? Math.min(3, barRadiusCap) : 3;
     let out = '';
     let cursorX = 16;
     let curY = y;
@@ -212,14 +233,14 @@ export class DcChart extends HTMLElement {
         cursorX = 16;
         curY += 22;
       }
-      out += `<rect x="${cursorX}" y="${curY - 10}" width="12" height="12" rx="3" fill="${col}"/>`;
+      out += `<rect x="${cursorX}" y="${curY - 10}" width="12" height="12" rx="${swatchRx}" fill="${col}"/>`;
       out += `<text x="${cursorX + 18}" y="${curY}" font-size="14" font-weight="500" fill="${fg}">${name}</text>`;
       cursorX += itemW;
     });
     return out;
   }
 
-  _renderBar({ spec, W, H, fg, muted, accent, barDefault, palette }) {
+  _renderBar({ spec, W, H, fg, muted, accent, barDefault, palette, barRadiusCap }) {
     const categories = spec.categories || [];
     const series = spec.series || [];
     const hasLegend = series.length > 1 && spec.showLegend !== false;
@@ -236,7 +257,7 @@ export class DcChart extends HTMLElement {
     const yZero = padT + (maxVal / range) * plotH;
 
     let svg = '';
-    if (hasLegend) svg += this._renderLegend(series, palette, W, 18, fg);
+    if (hasLegend) svg += this._renderLegend(series, palette, W, 18, fg, barRadiusCap);
 
     // Zero baseline
     svg += `<line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${W - padR}" y2="${yZero.toFixed(1)}" stroke="${fg}" stroke-opacity="0.18" stroke-width="1.5"/>`;
@@ -267,7 +288,8 @@ export class DcChart extends HTMLElement {
         const bx = gxCenter - totalGroupSpan * 0.5 + sIdx * (barW + gap);
         const hPx = Math.max(3, (Math.abs(val) / range) * plotH);
         const by = val >= 0 ? yZero - hPx : yZero;
-        const r = Math.min(8, barW * 0.16, hPx * 0.45);
+        const maxR = barRadiusCap != null ? barRadiusCap : 8;
+        const r = Math.min(maxR, barW * 0.16, hPx * 0.45);
 
         const path = val >= 0
           ? `M ${bx.toFixed(1)},${(by + r).toFixed(1)} Q ${bx.toFixed(1)},${by.toFixed(1)} ${(bx + r).toFixed(1)},${by.toFixed(1)} L ${(bx + barW - r).toFixed(1)},${by.toFixed(1)} Q ${(bx + barW).toFixed(1)},${by.toFixed(1)} ${(bx + barW).toFixed(1)},${(by + r).toFixed(1)} L ${(bx + barW).toFixed(1)},${yZero.toFixed(1)} L ${bx.toFixed(1)},${yZero.toFixed(1)} Z`
@@ -284,7 +306,7 @@ export class DcChart extends HTMLElement {
     return svg;
   }
 
-  _renderBarHorizontal({ spec, W, H, fg, muted, accent, barDefault }) {
+  _renderBarHorizontal({ spec, W, H, fg, muted, accent, barDefault, barRadiusCap }) {
     const categories = spec.categories || (spec.items || []).map((it) => it.label);
     const firstSeries = (spec.series && spec.series[0]) || {
       values: (spec.items || []).map((it) => it.value),
@@ -321,7 +343,8 @@ export class DcChart extends HTMLElement {
       const isHi = hiList.includes(idx);
       const itemColor = spec.items?.[idx]?.color;
       const fill = itemColor || (isHi ? hiCol : (firstSeries.color || barDefault));
-      const r = Math.min(6, barH * 0.22, bw * 0.4);
+      const maxR = barRadiusCap != null ? barRadiusCap : 6;
+      const r = Math.min(maxR, barH * 0.22, bw * 0.4);
 
       const path = `M ${padL},${by.toFixed(1)} L ${(padL + bw - r).toFixed(1)},${by.toFixed(1)} Q ${(padL + bw).toFixed(1)},${by.toFixed(1)} ${(padL + bw).toFixed(1)},${(by + r).toFixed(1)} L ${(padL + bw).toFixed(1)},${(by + barH - r).toFixed(1)} Q ${(padL + bw).toFixed(1)},${(by + barH).toFixed(1)} ${(padL + bw - r).toFixed(1)},${(by + barH).toFixed(1)} L ${padL},${(by + barH).toFixed(1)} Z`;
       svg += `<path d="${path}" fill="${fill}"/>`;
@@ -342,7 +365,7 @@ export class DcChart extends HTMLElement {
     return svg;
   }
 
-  _renderLine({ spec, W, H, fg, muted, palette }) {
+  _renderLine({ spec, W, H, fg, muted, palette, barRadiusCap, gridStyle }) {
     const categories = spec.categories || [];
     const series = spec.series || [];
     const hasLegend = series.length > 1 && spec.showLegend !== false;
@@ -361,12 +384,15 @@ export class DcChart extends HTMLElement {
     const yZero = minVal < 0 ? padT + (maxVal / range) * plotH : yBottom;
 
     let svg = '';
-    if (hasLegend) svg += this._renderLegend(series, palette, W, 18, fg);
+    if (hasLegend) svg += this._renderLegend(series, palette, W, 18, fg, barRadiusCap);
 
     // Subtle horizontal guide lines
-    for (let g = 1; g <= 2; g++) {
-      const gy = padT + (plotH * g) / 3;
-      svg += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="${fg}" stroke-opacity="0.08" stroke-width="1"/>`;
+    if (gridStyle !== 'none') {
+      const dashAttr = gridStyle === 'dashed' ? ' stroke-dasharray="4 4"' : '';
+      for (let g = 1; g <= 2; g++) {
+        const gy = padT + (plotH * g) / 3;
+        svg += `<line x1="${padL}" y1="${gy.toFixed(1)}" x2="${W - padR}" y2="${gy.toFixed(1)}" stroke="${fg}" stroke-opacity="0.08" stroke-width="1"${dashAttr}/>`;
+      }
     }
     svg += `<line x1="${padL}" y1="${yZero.toFixed(1)}" x2="${W - padR}" y2="${yZero.toFixed(1)}" stroke="${fg}" stroke-opacity="0.2" stroke-width="1.5"/>`;
 
@@ -406,7 +432,7 @@ export class DcChart extends HTMLElement {
     return svg;
   }
 
-  _renderStacked({ spec, W, H, fg, muted, palette }, is100) {
+  _renderStacked({ spec, W, H, fg, muted, palette, barRadiusCap }, is100) {
     const categories = spec.categories || [];
     const series = spec.series || [];
     const padL = 16;
@@ -422,7 +448,7 @@ export class DcChart extends HTMLElement {
     );
     const maxTotal = is100 ? 100 : Math.max(1e-6, ...totals);
 
-    let svg = this._renderLegend(series, palette, W, 18, fg);
+    let svg = this._renderLegend(series, palette, W, 18, fg, barRadiusCap);
     svg += `<line x1="${padL}" y1="${yBase.toFixed(1)}" x2="${W - padR}" y2="${yBase.toFixed(1)}" stroke="${fg}" stroke-opacity="0.18" stroke-width="1.5"/>`;
 
     const nCat = Math.max(1, categories.length);
@@ -443,7 +469,8 @@ export class DcChart extends HTMLElement {
         const sy = curY - segH;
         const col = s.color || palette[sIdx % palette.length];
         const isTop = sIdx === series.length - 1;
-        const r = isTop ? Math.min(6, barW * 0.14, segH * 0.4) : 0;
+        const maxR = barRadiusCap != null ? barRadiusCap : 6;
+        const r = isTop ? Math.min(maxR, barW * 0.14, segH * 0.4) : 0;
 
         if (r > 0) {
           const p = `M ${bx.toFixed(1)},${(sy + r).toFixed(1)} Q ${bx.toFixed(1)},${sy.toFixed(1)} ${(bx + r).toFixed(1)},${sy.toFixed(1)} L ${(bx + barW - r).toFixed(1)},${sy.toFixed(1)} Q ${(bx + barW).toFixed(1)},${sy.toFixed(1)} ${(bx + barW).toFixed(1)},${(sy + r).toFixed(1)} L ${(bx + barW).toFixed(1)},${curY.toFixed(1)} L ${bx.toFixed(1)},${curY.toFixed(1)} Z`;
@@ -470,7 +497,7 @@ export class DcChart extends HTMLElement {
     return svg;
   }
 
-  _renderWaterfall({ spec, W, H, fg, muted, accent, accent2 }) {
+  _renderWaterfall({ spec, W, H, fg, muted, accent, accent2, barRadiusCap }) {
     // Support both items:[{label, value, type}] and categories + series[0].values
     let steps = [];
     if (Array.isArray(spec.items) && spec.items.length) {
@@ -540,7 +567,8 @@ export class DcChart extends HTMLElement {
       const bh = Math.max(3, yBot - yTop);
       const isNeg = !b.isTotal && b.displayVal < 0;
       const fill = b.color || (b.isTotal ? totColor : (isNeg ? negColor : posColor));
-      const r = Math.min(6, barW * 0.14, bh * 0.4);
+      const maxR = barRadiusCap != null ? barRadiusCap : 6;
+      const r = Math.min(maxR, barW * 0.14, bh * 0.4);
 
       // Transparent base spacer conceptually; draw visible bar rect cleanly
       svg += `<rect x="${bx.toFixed(1)}" y="${yTop.toFixed(1)}" width="${barW.toFixed(1)}" height="${bh.toFixed(1)}" rx="${r.toFixed(1)}" fill="${fill}" class="dc-wf-bar"/>`;
@@ -568,16 +596,21 @@ export class DcChart extends HTMLElement {
     return svg;
   }
 
-  _renderDonut({ spec, W, H, fg, muted, palette }) {
+  _renderDonut({ spec, W, H, fg, muted, palette, barRadiusCap }) {
     let segs = [];
-    if (Array.isArray(spec.segments) && spec.segments.length) {
-      segs = spec.segments.map((s, i) => ({
-        label: s.label || `Segment ${i + 1}`,
+    const itemSegs = Array.isArray(spec.segments) && spec.segments.length
+      ? spec.segments
+      : Array.isArray(spec.items) && spec.items.length
+        ? spec.items
+        : null;
+    if (itemSegs) {
+      segs = itemSegs.map((s, i) => ({
+        label: s.label || s.name || `Segment ${i + 1}`,
         value: Math.max(0, Number(s.value) || 0),
         color: s.color || palette[i % palette.length],
       }));
     } else {
-      const cats = spec.categories || [];
+      const cats = spec.categories || spec.labels || [];
       const vals = spec.series?.[0]?.values || [];
       segs = cats.map((c, i) => ({
         label: c,
@@ -620,10 +653,11 @@ export class DcChart extends HTMLElement {
       const lx = Math.round(cx + radius + 38);
       const rowStep = Math.min(36, Math.max(24, (H - 32) / Math.max(1, segs.length)));
       const startY = Math.round(cy - ((segs.length - 1) * rowStep) * 0.5);
+      const swatchRx = barRadiusCap != null ? Math.min(3, barRadiusCap) : 3;
       segs.forEach((seg, idx) => {
         const ly = startY + idx * rowStep;
         const pctStr = `${Math.round((seg.value / total) * 100)}%`;
-        svg += `<rect x="${lx}" y="${ly - 10}" width="12" height="12" rx="3" fill="${seg.color}"/>`;
+        svg += `<rect x="${lx}" y="${ly - 10}" width="12" height="12" rx="${swatchRx}" fill="${seg.color}"/>`;
         svg += `<text x="${lx + 20}" y="${ly + 1}" font-size="16" font-weight="500" fill="${fg}">${escapeXml(seg.label)}</text>`;
         svg += `<text x="${W - 14}" y="${ly + 1}" text-anchor="end" font-size="16" font-weight="600" fill="${muted}" class="tabular">${escapeXml(pctStr)}</text>`;
       });
@@ -635,6 +669,13 @@ export class DcChart extends HTMLElement {
   getDeckData() {
     if (!this._spec) return null;
     const cs = getComputedStyle(this);
+    const chartScale = [];
+    for (let i = 1; i <= 6; i++) {
+      const sv = getCssVar(this, `--dc-chart-series-${i}`, '');
+      if (sv) chartScale.push(sv);
+    }
+    const rawBarRad = getCssVar(this, '--dc-chart-bar-radius', '');
+    const barRadius = rawBarRad !== '' && Number.isFinite(Number(rawBarRad)) ? Math.max(0, Number(rawBarRad)) : null;
     return {
       ...this._spec,
       type: this._spec.type || this.getAttribute('type') || 'bar',
@@ -645,6 +686,8 @@ export class DcChart extends HTMLElement {
         accent: getCssVar(this, '--dc-accent', '#FF0032'),
         accent2: getCssVar(this, '--dc-accent-2', '#1E5AA8'),
         baseBar: this._spec.barColor || getCssVar(this, '--dc-chart-base', '#7FA7E5'),
+        ...(chartScale.length ? { chartScale } : {}),
+        ...(barRadius != null ? { barRadius } : {}),
       },
     };
   }

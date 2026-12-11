@@ -3,6 +3,7 @@ import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import esbuild from 'esbuild';
 import { injectBrandChrome, loadBrandForPack } from './brand-chrome.mjs';
+import { loadVisualWorlds, resolveWorldForConfig } from './resolve-world.mjs';
 import { resolveStageSpec } from './stage-spec.mjs';
 
 export const ENGINE_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -127,8 +128,21 @@ export async function assembleCaptureHtml(deckDir, opts = {}) {
     config.chrome = { ...(config.chrome || {}), mode: opts.chromeMode };
   }
 
-  const packId = config.pack || 'editorial-swiss';
+  const requestedWorld = opts.world || config.world || null;
+  let packId = config.pack || null;
+  if (!packId && requestedWorld) {
+    const meta = await loadVisualWorlds();
+    const matched = meta.worlds.find((w) => w.id === requestedWorld);
+    packId = matched?.basePack || 'editorial-swiss';
+  }
+  packId = packId || 'editorial-swiss';
   const pack = await loadPack(packId);
+  const worldResult = (!pack.brand && requestedWorld)
+    ? await resolveWorldForConfig({ ...config, world: requestedWorld }, pack, { world: requestedWorld })
+    : null;
+  if (worldResult?.mergedTokens) {
+    pack.tokens = worldResult.mergedTokens;
+  }
   if (config.maxPptxSizeMb != null) {
     pack.tokens = { ...pack.tokens, maxPptxSizeMb: Number(config.maxPptxSizeMb) };
   }
@@ -174,6 +188,9 @@ export async function assembleCaptureHtml(deckDir, opts = {}) {
     `data-stage="${escapeHtml(stageSpec.format)}"`,
     config.variant ? `data-variant="${escapeHtml(config.variant)}"` : '',
     config.readingMode ? `data-reading="${escapeHtml(config.readingMode)}"` : '',
+    worldResult?.world ? `data-world="${escapeHtml(worldResult.world.id)}"` : '',
+    worldResult?.world ? `data-chrome="${escapeHtml(worldResult.world.chromeGrammar)}"` : '',
+    worldResult?.world ? `data-cover-sig="${escapeHtml(worldResult.world.coverSignature)}"` : '',
   ]
     .filter(Boolean)
     .join(' ');
@@ -196,6 +213,7 @@ export async function assembleCaptureHtml(deckDir, opts = {}) {
   <style>${baseCss}</style>
   <style>${stageVarsCss}</style>
   <style>${pack.css}</style>
+  ${worldResult?.worldCss ? `<style id="dc-world-tokens">${worldResult.worldCss}</style>` : ''}
   ${combinedDensityCss ? `<style>${combinedDensityCss}</style>` : ''}
   ${customCss ? `<style>${customCss}</style>` : ''}
 </head>
@@ -216,6 +234,7 @@ export async function assembleCaptureHtml(deckDir, opts = {}) {
   return {
     config,
     pack,
+    world: worldResult?.world || null,
     stageSpec,
     slides,
     chromeLayouts: chromeResult.chromeLayouts,
