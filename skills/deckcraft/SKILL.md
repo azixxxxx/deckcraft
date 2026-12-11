@@ -1,15 +1,24 @@
 ---
 name: deckcraft
 description: >-
-  Create modern visual presentations, pitch decks, analytical dossiers, one-pagers,
-  and keynotes from scratch with the deckcraft HTML/CSS/WebGL2/3D/ASCII/Charts engine,
-  image asset generation/cutouts, Smart Editorial Spectrum density control, --auto-fit
-  layout optimization, and automated DOM/OOXML QA. Use when asked to build a modern,
-  editorial, analytical, 3D, or ASCII presentation with editable PowerPoint and vector
-  PDF exports. Do NOT use for exact clone-and-edit of an existing binary .pptx template.
+  Build new presentation decks from scratch: pitch decks, board and investor dossiers,
+  analytical slide briefs, keynotes, and A4 one-pagers exported as editable layered PPTX,
+  vector PDF, and offline web. Powered by a 12-col HTML/CSS stage, design packs, charts,
+  3D/ASCII effects, --auto-fit layout optimization, and DOM/OOXML QA. Use when asked to
+  design and build a new deck or one-pager. Do NOT use to edit, fix, or extract text from
+  an existing .pptx (use pptx), and not for Word, Excel, or standalone PDF documents. If
+  a project or brand skill names a pack or profile, follow it.
 ---
 
 # DeckCraft — Grid-Driven Web-First Presentation Engine
+
+## Setup (CLI Runtime)
+Ensure the `deckcraft` CLI engine is available on `PATH` before running commands:
+```bash
+command -v deckcraft || npm install -g github:azixxxxx/deckcraft
+deckcraft doctor
+```
+*(Do NOT run bare `npx deckcraft` — that unscoped npm name belongs to a different project.)*
 
 Design and build presentations on a fixed vector stage (`1920×1080` 16:9 or `1191×1684` A4 portrait, both at exact `144 px/in`, `1 CSS px = 0.5 pt`), powered by a **12-column × modular vertical grid (`.dc-field` / `.dc-grid`)**, **even-px Optical Scale Ladder (`data-scale="T1".."T6"`)**, **real-DOM `--auto-fit` tuning**, and strict **Anti-Void & Physical QA**, then compile deterministically to **offline Web HTML**, **searchable Vector PDF**, and **Layered Editable PPTX** (native text, rich `<a:tbl>` tables with DOM-measured `rowH`, native `<c:chart>` charts, speaker notes, vector `<asvg:svgBlip>` brand marks, scrubbed metadata).
 

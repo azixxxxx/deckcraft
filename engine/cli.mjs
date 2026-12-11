@@ -495,6 +495,8 @@ async function cmdDoctor() {
     path.join(home, '.claude/skills/deckcraft'),
     path.join(home, '.codex/skills/deckcraft'),
     path.join(home, '.gemini/config/skills/deckcraft'),
+    path.join(home, '.agents/skills/deckcraft'),
+    path.join(home, '.config/opencode/skills/deckcraft'),
   ]) {
     try {
       const target = await fs.readlink(p);
@@ -518,14 +520,14 @@ async function main() {
   if (cmd === 'qa') return cmdQa(positionals, flags);
   if (cmd === 'doctor') return cmdDoctor();
 
-  console.log(`DeckCraft CLI v2.1.0
+  console.log(`DeckCraft CLI v2.2.0
 Usage:
-  deckcraft init [dir] --pack <pack> [--format 16x9|a4] [--reading present|hybrid|read] [--lang en|ru] [--variant <name>] [--register showcase|pitch|boardroom] [--track fast|flagship]
+  deckcraft init [dir] --pack <pack|abs-path> [--format 16x9|a4] [--reading present|hybrid|read] [--lang en|ru] [--variant <name>] [--register showcase|pitch|boardroom] [--track fast|flagship]
   deckcraft assets plan [--deck <dir>] [--json]
   deckcraft assets cutout <image-path> [--out <path>] [--trim]
   deckcraft assets sync [--deck <dir>] [--provider auto|openrouter]
   deckcraft fit [--deck <dir>] [--slides 1,2] [--scale auto] [--apply] [--json]
-  deckcraft build [--deck <dir>] [--slides 1,2] [--target web,pdf,pptx] [--format 16x9|a4] [--reading present|hybrid|read] [--variant <name>] [--auto-fit[=write|=off]] [--meta-profile blank|brand] [--qa] [--sheet] [--grid-overlay] [--verify-pptx] [--no-scrub]
+  deckcraft build [--deck <dir>] [--slides 1,2] [--target web,pdf,pptx] [--format 16x9|a4] [--reading present|hybrid|read] [--variant <name>] [--chrome-mode standard|az] [--auto-fit[=write|=off]] [--meta-profile blank|brand|profile] [--created-local <iso>] [--modified-local <iso>] [--qa] [--sheet] [--grid-overlay] [--verify-pptx] [--no-scrub]
   deckcraft qa [--deck <dir>]
   deckcraft doctor`);
 }

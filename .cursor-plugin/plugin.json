@@ -1,0 +1,14 @@
+{
+  "name": "deckcraft",
+  "displayName": "DeckCraft",
+  "version": "2.2.0",
+  "description": "Web-first presentation engine & AI skill compiling HTML/CSS/WebGL2/Charts to editable layered PPTX, vector PDF, and web.",
+  "author": {
+    "name": "azixxxxx",
+    "url": "https://github.com/azixxxxx"
+  },
+  "repository": "https://github.com/azixxxxx/deckcraft",
+  "license": "MIT",
+  "skills": "./skills/",
+  "icon": "./assets/deckcraft-icon.png"
+}

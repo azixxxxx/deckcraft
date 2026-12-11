@@ -31,12 +31,14 @@ async function main() {
   const binSrc = path.join(ROOT, 'bin', 'deckcraft');
   await fs.chmod(binSrc, 0o755);
 
-  const skillSrc = path.join(ROOT, 'skill');
+  const skillSrc = path.join(ROOT, 'skills', 'deckcraft');
 
   await ensureSymlink(binSrc, path.join(HOME, '.local', 'bin', 'deckcraft'));
   await ensureSymlink(skillSrc, path.join(HOME, '.claude', 'skills', 'deckcraft'));
   await ensureSymlink(skillSrc, path.join(HOME, '.codex', 'skills', 'deckcraft'));
   await ensureSymlink(skillSrc, path.join(HOME, '.gemini', 'config', 'skills', 'deckcraft'));
+  await ensureSymlink(skillSrc, path.join(HOME, '.agents', 'skills', 'deckcraft'));
+  await ensureSymlink(skillSrc, path.join(HOME, '.config', 'opencode', 'skills', 'deckcraft'));
 }
 
 main().catch((err) => {

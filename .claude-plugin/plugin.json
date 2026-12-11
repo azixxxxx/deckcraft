@@ -1,0 +1,22 @@
+{
+  "name": "deckcraft",
+  "version": "2.2.0",
+  "description": "Web-first presentation engine & AI skill: HTML/CSS/WebGL2/Charts to offline Web HTML, Vector PDF, and Layered Editable PPTX with --auto-fit and DOM/OOXML QA.",
+  "author": {
+    "name": "azixxxxx",
+    "url": "https://github.com/azixxxxx"
+  },
+  "homepage": "https://github.com/azixxxxx/deckcraft",
+  "repository": "https://github.com/azixxxxx/deckcraft",
+  "license": "MIT",
+  "keywords": [
+    "presentations",
+    "pptx",
+    "pdf",
+    "slides",
+    "deck",
+    "webgl2",
+    "charts",
+    "ooxml"
+  ]
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="dc-bg" x1="8" y1="6" x2="56" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E2433"/>
+      <stop offset="100%" stop-color="#090B12"/>
+    </linearGradient>
+    <linearGradient id="dc-rim" x1="10" y1="6" x2="54" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#94A3B8" stop-opacity="0.7"/>
+      <stop offset="50%" stop-color="#475569" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#E2E8F0" stop-opacity="0.5"/>
+    </linearGradient>
+    <linearGradient id="dc-beam" x1="16" y1="42" x2="46" y2="18" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="50%" stop-color="#4F8CFF"/>
+      <stop offset="100%" stop-color="#FF2E54"/>
+    </linearGradient>
+    <linearGradient id="dc-edge" x1="20" y1="14" x2="50" y2="28" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="55%" stop-color="#FF2E54"/>
+      <stop offset="100%" stop-color="#F8FAFC"/>
+    </linearGradient>
+  </defs>
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="url(#dc-bg)" stroke="url(#dc-rim)" stroke-width="2"/>
+  <path d="M14 40L32 30L50 40L32 50L14 40Z" fill="#1E293B" stroke="#64748B" stroke-opacity="0.6" stroke-width="1.4"/>
+  <path d="M14 32L32 22L50 32L32 42L14 32Z" fill="#334155" fill-opacity="0.78" stroke="#94A3B8" stroke-opacity="0.75" stroke-width="1.4"/>
+  <path d="M23 36V32M28 36V29M33 36V25M38 36V21" stroke="url(#dc-beam)" stroke-width="2.8" stroke-linecap="round"/>
+  <path d="M16 23L34 13L50 22L32 32L16 23Z" fill="#FFFFFF" fill-opacity="0.14" stroke="url(#dc-edge)" stroke-width="1.6"/>
+</svg>

@@ -1,0 +1,7 @@
+interface:
+  display_name: "DeckCraft"
+  short_description: "Web-first decks to editable PPTX, PDF, and web"
+  icon_small: "./assets/icon-small.svg"
+  icon_large: "./assets/icon-large.png"
+  brand_color: "#FF2E54"
+  default_prompt: "Use $deckcraft to design and build a presentation with editable PPTX, PDF, and web exports."

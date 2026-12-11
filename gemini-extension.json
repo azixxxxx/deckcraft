@@ -1,0 +1,5 @@
+{
+  "name": "deckcraft",
+  "version": "2.2.0",
+  "description": "Web-first presentation engine & AI skill compiling HTML/CSS/WebGL2/Charts to editable layered PPTX, vector PDF, and web."
+}

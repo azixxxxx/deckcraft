@@ -1,0 +1,43 @@
+{
+  "name": "deckcraft",
+  "version": "2.2.0",
+  "description": "Web-first presentation engine: design new decks from scratch to layered editable PPTX, vector PDF, and offline web with --auto-fit and QA.",
+  "author": {
+    "name": "azixxxxx",
+    "url": "https://github.com/azixxxxx"
+  },
+  "homepage": "https://github.com/azixxxxx/deckcraft",
+  "repository": "https://github.com/azixxxxx/deckcraft",
+  "license": "MIT",
+  "keywords": [
+    "presentations",
+    "pptx",
+    "pdf",
+    "slides",
+    "charts",
+    "ooxml"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "DeckCraft",
+    "shortDescription": "Decks to editable PPTX, PDF, and web",
+    "longDescription": "Build web-first presentations, executive dossiers, pitch decks, keynotes, and A4 one-pagers compiled into editable PowerPoint (.pptx), vector PDF, and offline web.",
+    "developerName": "azixxxxx",
+    "category": "Productivity",
+    "capabilities": [
+      "Interactive",
+      "Read",
+      "Write"
+    ],
+    "defaultPrompt": [
+      "Build a 6-slide investor pitch deck with editable PPTX, vector PDF, and web output."
+    ],
+    "brandColor": "#FF2E54",
+    "composerIcon": "./assets/deckcraft-small.svg",
+    "logo": "./assets/deckcraft-icon.png",
+    "screenshots": [
+      "./examples/showcase/01-orbital-keynote/preview.png",
+      "./examples/showcase/02-meridian-dossier/preview.png"
+    ]
+  }
+}

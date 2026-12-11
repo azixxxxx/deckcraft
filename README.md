@@ -1,6 +1,10 @@
+<p align="center">
+  <img src="assets/deckcraft-icon.png" alt="DeckCraft Icon" width="128" height="128" />
+</p>
+
 # DeckCraft
 
-**Web-first presentation engine & AI agent skill.** Author slides once on a fixed vector HTML/CSS/WebGL2/SVG stage (`1920x1080` 16:9 or `1191x1684` A4 Portrait at `144 px/in`) and compile deterministically to **standalone Web HTML**, **searchable Vector PDF**, and **Layered Editable PPTX** — complete with DOM-driven layout optimization (`--auto-fit`), physical anti-void QA, OOXML parity checks, and LibreOffice round-trip visual diffing.
+**Web-first presentation engine & cross-harness AI agent skill.** Author slides once on a fixed vector HTML/CSS/WebGL2/SVG stage (`1920x1080` 16:9 or `1191x1684` A4 Portrait at `144 px/in`) and compile deterministically to **standalone Web HTML**, **searchable Vector PDF**, and **Layered Editable PPTX** — complete with DOM-driven layout optimization (`--auto-fit`), physical anti-void QA, OOXML parity checks, and LibreOffice round-trip visual diffing.
 
 ## Why DeckCraft?
 
@@ -20,7 +24,7 @@
 
 ## Showcase Gallery
 
-All five showcase decks below live in [`examples/showcase/`](examples/showcase) and were authored cold from [`skill/SKILL.md`](skill/SKILL.md), built across **Web + PDF + PPTX**, and verified with `--auto-fit --qa --sheet --grid-overlay --verify-pptx` (0 DOM/PDF/OOXML QA errors).
+All five showcase decks below live in [`examples/showcase/`](examples/showcase) and were authored cold from [`skills/deckcraft/SKILL.md`](skills/deckcraft/SKILL.md), built across **Web + PDF + PPTX**, and verified with `--auto-fit --qa --sheet --grid-overlay --verify-pptx` (0 DOM/PDF/OOXML QA errors).
 
 ### 1. Spatial Dark 3D — Series B Keynote (`16x9`, `present` / `showcase`)
 **Helios Orbital: Photonic LEO Data Relays** ([`examples/showcase/01-orbital-keynote`](examples/showcase/01-orbital-keynote)) — Interactive Three.js orbital geometry (`<fx-3d-stage>` + `<fx-shader-bg>`), quadrant KPI belt (`<dc-kpi-strip>`), unit BOM `<dc-formula-chain>`, native `<dc-chart>` & `<dc-table>`, and Series B allocation board.
@@ -70,13 +74,30 @@ Need corporate brand compliance? Drop a custom folder under `packs/<your-brand>/
 - **Google Chrome** or Playwright Chromium (for DOM layout, `--auto-fit`, WebGL2 snapshots, PDF, and PNG contact sheets)
 - **LibreOffice (`soffice`)** + **Poppler (`pdftoppm`)** + **ImageMagick (`magick`)** *(optional, required only for `--verify-pptx` round-trip visual comparison)*
 
-### Install & Link CLI / AI Agent Skill
+### Install Everywhere (Cross-Harness Plugins & Skills)
+
+Install both the CLI engine (`@azixxxxx/deckcraft`) and the AI skill across Claude Code, Codex, Antigravity, Cursor, Gemini CLI, and OpenCode:
 
 ```bash
+# Option A: Universal skill installer (Claude Code, Codex, Cursor, OpenCode, Antigravity)
+npx skills add azixxxxx/deckcraft
+npm install -g github:azixxxxx/deckcraft
+
+# Option B: Claude Code Marketplace
+/plugin marketplace add azixxxxx/deckcraft
+/plugin install deckcraft@deckcraft
+
+# Option C: Codex Plugin
+codex plugin marketplace add azixxxxx/deckcraft
+
+# Option D: Local clone & symlinks (links bin/deckcraft + all 5 agent skill folders)
+git clone https://github.com/azixxxxx/deckcraft.git && cd deckcraft
 npm install
-node scripts/install.mjs   # Links bin/deckcraft and installs the skill into ~/.claude, ~/.codex, and ~/.gemini
+node scripts/install.mjs
 ./bin/deckcraft doctor     # Verify Chrome, LibreOffice, fonts, and symlinks
 ```
+
+*(Note: install the CLI from GitHub or `@azixxxxx/deckcraft`, not unscoped `npx deckcraft`.)*
 
 ### Initialize, Auto-Fit & Build a Deck
 
@@ -120,7 +141,11 @@ engine/
   qa/                            DOM lint (anti-void/APCA/overlap), copyfit, ooxml-lint, contact-sheet
 packs/                           5 built-in open-source design packs
 examples/showcase/               5 verified end-to-end showcase decks & preview sheets
-skill/                           AI agent skill workflow (SKILL.md + references/)
+skills/deckcraft/                  AI agent skill (SKILL.md, openai.yaml, references/)
+.claude-plugin/                  Claude Code plugin & marketplace manifests
+.codex-plugin/                   Codex plugin manifest (.agents/plugins/marketplace.json)
+.cursor-plugin/                  Cursor plugin manifest
+gemini-extension.json            Gemini CLI extension manifest
 tests/                           Node test suite (node:test) with synthetic Nova brand fixture
 ```
 
